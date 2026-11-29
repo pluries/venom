@@ -184,6 +184,13 @@
       "description": "Install the venom-pluries skill so that Claude Code sets Venom Pluries up in your project."
     },
     {
+      "slug": "examples",
+      "title": "Examples",
+      "source": "site/pages/examples.md",
+      "group": "Guides",
+      "description": "Two runnable examples of a first Venom Pluries suite: an HTTP API and a gRPC service."
+    },
+    {
       "slug": "contributing",
       "title": "Contributing",
       "source": "CONTRIBUTING.md",

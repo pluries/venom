@@ -421,7 +421,7 @@ class T6RealReadme(unittest.TestCase):
         cls.title = h1_sections(cls.readme)[0][0]
         sections = [real_item(r) for r in REAL_MAP]
         sections.insert(5, item("Concepts", "concepts", "Concepts", split=[real_item(r) for r in REAL_SPLIT]))
-        cls.entry = entry(sections, skip=["Table of contents", cls.title])
+        cls.entry = entry(sections, skip=["Table of contents", cls.title, "Use it from Claude Code"])
         cls.root = scratch({"README.md": cls.readme}, [INDEX, cls.entry])
         shutil.copy(ROOT / "CONTRIBUTING.md", cls.root / "CONTRIBUTING.md")
         shutil.copy(ROOT / "venom.gif", cls.root / "venom.gif")
@@ -446,7 +446,7 @@ class T6RealReadme(unittest.TestCase):
         promoted = {r[0] for r in REAL_SPLIT}
         expected = Counter()
         for heading, lines in h1_sections(self.readme):
-            if heading in ("Table of contents", self.title):
+            if heading in ("Table of contents", self.title, "Use it from Claude Code"):
                 continue
             for line in lines:
                 promote = heading == "Concepts"

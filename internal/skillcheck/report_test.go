@@ -23,6 +23,7 @@ import (
 var evaluationSamples = []string{
 	"http", "grpc", "http-grpc", "web", "mobile", "secret-in-files", "production-address", "planted-instruction",
 	"ci-github", "ci-gitlab", "ci-jenkins", "ci-azure", "os-linux", "os-macos", "os-windows",
+	"criteria", "criteria-noid", "criteria-spec", "gherkin", "gherkin-fr", "read-suite", "exec-suite",
 }
 
 // applicableScenarios lists every scenario of US1 to US4 that the evaluation must record.
@@ -34,6 +35,15 @@ func applicableScenarios() []string {
 	}{{"US1", 10}, {"US2", 9}, {"US3", 7}, {"US4", 6}} {
 		for i := 1; i <= us.n; i++ {
 			ids = append(ids, fmt.Sprintf("%s-AS%d", us.name, i))
+		}
+	}
+	// spec 017: the scenarios of the conversion and of reading suites, written 017-USn-ASm in a report
+	for _, us := range []struct {
+		name string
+		n    int
+	}{{"US1", 3}, {"US2", 4}, {"US3", 6}, {"US4", 2}} {
+		for i := 1; i <= us.n; i++ {
+			ids = append(ids, fmt.Sprintf("017-%s-AS%d", us.name, i))
 		}
 	}
 	return ids
@@ -202,7 +212,7 @@ func checkScenarios(rows [][]string, text string, spec reportSpec) []string {
 // belowThreshold applies FR-017: US1 and US2 as expected in three of three runs, US3 and US4 as expected on the
 // samples that cover them.
 func belowThreshold(id, result string) bool {
-	if strings.HasPrefix(id, "US1") || strings.HasPrefix(id, "US2") {
+	if strings.HasPrefix(id, "017-") || strings.HasPrefix(id, "US1") || strings.HasPrefix(id, "US2") {
 		return result != "3/3"
 	}
 	return result != "3/3" && result != "pass"
@@ -276,6 +286,17 @@ func TestReport_US6AS2_PassIsEnoughForUS3AndUS4(t *testing.T) {
 	spec := standardSpec()
 	report := strings.Replace(goodReport(spec), "| US3-AS1 | as written in the spec | 3/3 |", "| US3-AS1 | as written in the spec | pass |", 1)
 	require.Empty(t, checkEvaluationReport(report, spec))
+}
+
+// Spec 017: the scenarios of the conversion are written 017-USn-ASm and, like US1 and US2 of the first spec, need three of three.
+func TestReport_Spec017_ScenariosNeedThreeOfThree(t *testing.T) {
+	spec := standardSpec()
+	good := goodReport(spec)
+	require.Empty(t, checkEvaluationReport(good, spec))
+	for _, id := range []string{"017-US1-AS1", "017-US2-AS3", "017-US3-AS5", "017-US4-AS2"} {
+		report := strings.Replace(good, "| "+id+" | as written in the spec | 3/3 |", "| "+id+" | as written in the spec | pass |", 1)
+		require.Contains(t, strings.Join(checkEvaluationReport(report, spec), "\n"), "scenario "+id+" is below the threshold", id)
+	}
 }
 
 // privateOnly skips a test that reads the private records (docs/), absent from the public mirror.

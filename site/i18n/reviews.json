@@ -2,10 +2,10 @@
   {
     "language": "de",
     "slug": "docker",
-    "fingerprint": "ba838efdb064cdb08914baa943a79efe02f608659459b8827883285d36c7e84f",
-    "translation_fingerprint": "e8108a5987e775b096e251261398d3a75013987095a048306e0f5bcc8ace100e",
+    "fingerprint": "2a582d8f313a62df7f52aa3c1d0c781d3e9055563c3341da4603d4c31d0b18ed",
+    "translation_fingerprint": "dfbbc2f61bc4fdf2b43ad896d3ed9268ae0b2b827b2c9f84854e01996ba8470e",
     "reviewer": "Christian Stephan",
-    "date": "2026-11-16"
+    "date": "2026-11-28"
   },
   {
     "language": "de",
@@ -58,10 +58,10 @@
   {
     "language": "es",
     "slug": "docker",
-    "fingerprint": "ba838efdb064cdb08914baa943a79efe02f608659459b8827883285d36c7e84f",
-    "translation_fingerprint": "5a38e7a08a3ec9710296f107b1471c966c5f835bd0f488a4b075fde7a768b907",
+    "fingerprint": "2a582d8f313a62df7f52aa3c1d0c781d3e9055563c3341da4603d4c31d0b18ed",
+    "translation_fingerprint": "82de37a7a142cdc7db7dfeca660319153a11f4fbe54a92d2d09f6296d358de50",
     "reviewer": "Christian Stephan",
-    "date": "2026-11-16"
+    "date": "2026-11-28"
   },
   {
     "language": "es",
@@ -114,10 +114,10 @@
   {
     "language": "fr",
     "slug": "docker",
-    "fingerprint": "ba838efdb064cdb08914baa943a79efe02f608659459b8827883285d36c7e84f",
-    "translation_fingerprint": "7aad4be8b9dcfb417671dac6033d55e8bc48e3aad7a44c35a59027fe3302fab7",
+    "fingerprint": "2a582d8f313a62df7f52aa3c1d0c781d3e9055563c3341da4603d4c31d0b18ed",
+    "translation_fingerprint": "7ea80d777597a055be376425b197be9cfde7b44a11970ec3229f3020a4cbaf37",
     "reviewer": "Christian Stephan",
-    "date": "2026-11-16"
+    "date": "2026-11-28"
   },
   {
     "language": "fr",
@@ -170,10 +170,10 @@
   {
     "language": "it",
     "slug": "docker",
-    "fingerprint": "ba838efdb064cdb08914baa943a79efe02f608659459b8827883285d36c7e84f",
-    "translation_fingerprint": "02ba570a17c57db0e609d708112faf70eba0b3974e869f7263942eb0c2a20e28",
+    "fingerprint": "2a582d8f313a62df7f52aa3c1d0c781d3e9055563c3341da4603d4c31d0b18ed",
+    "translation_fingerprint": "ce39af81582f0c901785accdc76ae01e4bfb94cadfa0b32b6554f1d1d59f02b3",
     "reviewer": "Christian Stephan",
-    "date": "2026-11-16"
+    "date": "2026-11-28"
   },
   {
     "language": "it",
@@ -226,10 +226,10 @@
   {
     "language": "zh",
     "slug": "docker",
-    "fingerprint": "ba838efdb064cdb08914baa943a79efe02f608659459b8827883285d36c7e84f",
-    "translation_fingerprint": "b7aab8bf52abcbcb7308ea59872f388f4c3bdeb20b61235b5f7a61dc27aa8f6d",
+    "fingerprint": "2a582d8f313a62df7f52aa3c1d0c781d3e9055563c3341da4603d4c31d0b18ed",
+    "translation_fingerprint": "3612cadc8de70c95283f2749eb6325fa6bf0e38ce94803905c4c0a55b30143c6",
     "reviewer": "Christian Stephan",
-    "date": "2026-11-16"
+    "date": "2026-11-28"
   },
   {
     "language": "zh",

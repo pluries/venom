@@ -2,13 +2,13 @@
 translates: docker
 title: Immagine Docker
 description: Come eseguire venom da un'immagine Docker.
-fingerprint: ba838efdb064cdb08914baa943a79efe02f608659459b8827883285d36c7e84f
+fingerprint: 2a582d8f313a62df7f52aa3c1d0c781d3e9055563c3341da4603d4c31d0b18ed
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-11-28
 status: reviewed
 reviewed_by: Christian Stephan
-reviewed_on: 2026-11-16
-reviewed_fingerprint: ba838efdb064cdb08914baa943a79efe02f608659459b8827883285d36c7e84f
+reviewed_on: 2026-11-28
+reviewed_fingerprint: 2a582d8f313a62df7f52aa3c1d0c781d3e9055563c3341da4603d4c31d0b18ed
 ---
 # Immagine Docker {#docker-image}
 
@@ -23,3 +23,5 @@ $ docker run --mount type=bind,source=$(pwd)/tests,target=/workdir/tests --mount
 ```
 
 Ogni release ha anche un proprio tag di immagine, ad esempio `ghcr.io/pluries/venom:v1.5.0-pluries.1`. Usa un tag di release in una pipeline, così l'immagine non cambia sotto i tuoi piedi.
+
+L'immagine gira come root di proposito. Le cartelle `tests` e `results` sono montate dalla vostra macchina (bind mount), e un utente senza diritti di root non potrebbe scrivere in una cartella che non gli appartiene.

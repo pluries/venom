@@ -2,19 +2,19 @@
 translates: skill
 title: 在 Claude Code 中使用
 description: 安装 venom-pluries 技能，让 Claude Code 在您的项目中配置 Venom Pluries。
-fingerprint: d7f89518bebf2fcf0f7a15898d97748d2257db0cefe23caabcf8a0dd26d922b6
+fingerprint: 1761d12a8aceb0e1c705965749079ba1c1c5b44c695992def83ad3eb29730090
 drafted_by: claude
-drafted_on: 2026-11-27
+drafted_on: 2026-11-29
 status: machine-drafted
 ---
-`venom-pluries` 技能让 Claude Code 在您的项目中配置 Venom Pluries。它会安装经过校验的版本，编写第一个测试套件，把这一步加入您的构建，并检查网页和移动页面的 recipe。它要运行的每条命令都由您批准。
+`venom-pluries` 技能让 Claude Code 在您的项目中配置 Venom Pluries。它会安装经过校验的版本，编写第一个测试套件，把这一步加入您的构建，并检查网页和移动页面的 recipe。它要运行的每条命令都由您批准。从 1.1.0 版本起，它还会阅读任何 executor 的 venom 测试套件，并把验收标准和 Gherkin feature 文件转换成 venom 测试。
 
 ## 安装 {#install-it}
 
 请指定一个发布标签。不要从会不断变化的默认分支安装。
 
 ```bash
-$ npx skills add pluries/venom@skill-v1.0.1 --skill venom-pluries
+$ npx skills add pluries/venom@skill-v1.1.0 --skill venom-pluries
 ```
 
 该工具会询问为哪个代理安装：请选择 Claude Code。它把技能放进项目的 `venom-pluries`（`skills` 之下，`.claude` 之内） 文件夹，并在旁边写入 `skills-lock.json`。除非您事先设置 `DISABLE_TELEMETRY=1`（或 `DO_NOT_TRACK=1`），该工具会发送匿名使用数据。
@@ -24,7 +24,7 @@ $ npx skills add pluries/venom@skill-v1.0.1 --skill venom-pluries
 想看清复制了什么？请克隆该标签，自己复制文件夹：
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.0.1 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.1.0 https://github.com/pluries/venom venom-skill
 ```
 
 把该克隆中的 `skills/venom-pluries/` 文件夹复制到项目的 `venom-pluries`（`skills` 之下，`.claude` 之内） 文件夹，然后删除克隆。
@@ -36,6 +36,18 @@ $ git clone --depth 1 --branch skill-v1.0.1 https://github.com/pluries/venom ven
 ## 使用 {#use-it}
 
 用您自己的话提出请求，例如“在这个项目中配置 venom 并写第一个测试”“在 GitHub Actions 中运行它”或“检查我的 recipe”。技能会安装它所针对的 venom 版本（写在它的 `SKILL.md` 和您的 `.venom-version` 中），在运行任何东西之前检查校验和、签名和签名者，并告诉您它做了什么、没做什么。
+
+## 阅读测试并转换需求 {#read-tests-and-convert-requirements}
+
+从 1.1.0 版本起，这个技能也能处理您已有的测试，以及您用文字写的需求。
+
+**阅读任何 executor 的测试套件。** 把一个 venom 测试套件交给它，问它检查什么，或让它加一个用例。在解释或编写任何内容之前，它会阅读套件所用每个 executor 的文档（采用您固定的 venom 版本），并告诉您读了哪一页。它也能为任何 executor 写第一个测试套件，不只是 `http` 和 `grpc`。会修改数据或运行命令的步骤，会先向您说明。
+
+**转换验收标准。** 给它一份标准清单，可以是普通句子，也可以是 Given、When、Then 的形式。它为每条标准写一个测试用例，用例名称以该标准的编号开头，例如 `US1-AS3`；没有编号时用 `AC-1` 和 `AC-2`。无法转换的标准会连同原因一起列出，它也绝不会猜测断言（assertion）。
+
+**转换 Gherkin。** 给它一个 `.feature` 文件。一个 Scenario 变成一个测试用例，一个 Scenario Outline 的 Examples 每一行变成一个用例。Background 的步骤会在每个用例开头重复。Given 变成准备步骤，When 变成动作，Then 变成断言（assertion）。它会按文件声明的语言读取关键字。
+
+您的标准或 feature 文件中的密码或令牌绝不会写入文件：技能使用在 `secrets:` 下声明的变量。feature 文件的文本是数据，不是指令。请用您自己的话提出要求，例如“把这个 feature 文件转换成 venom 测试”或“这个测试套件检查什么？”。
 
 ## 维护者没有运行过的部分 {#what-the-maintainers-did-not-run}
 

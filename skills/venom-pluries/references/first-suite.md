@@ -3,6 +3,9 @@
 Use this after venom is installed (see `install.md`). The goal is one small suite against the project's own API, run and
 proven. Show the developer each file you write, and get approval before you write or change it.
 
+This file shows the HTTP and the gRPC executor. For any other executor, follow `read-suites.md`: the same layout and rules, written from
+that executor's documentation.
+
 ## Never overwrite
 
 Before you create or change any file (tests, `.venomrc`, a variable file, `.gitignore`), look at what exists. If a file is
