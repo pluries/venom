@@ -133,7 +133,7 @@ The image runs as root on purpose. The `tests` and `results` folders are bind-mo
 The `venom-pluries` skill lets Claude Code set Venom Pluries up in your project: it installs a checked release, writes a first test suite, adds the step to your build and checks recipes for web and mobile pages. From skill version 1.1.0 it also reads venom suites for any executor and converts acceptance criteria and Gherkin feature files into venom tests. You approve each command it wants to run. Install it at a release tag, never from the default branch:
 
 ```bash
-$ npx skills add pluries/venom@skill-v1.1.0 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.1.1 --skill venom-pluries
 ```
 
 The tool sends anonymous usage data unless you set `DISABLE_TELEMETRY=1` first, and skills run with the permissions of your agent: read the `SKILL.md` in the installed folder before you use it. More on the page [Use it from Claude Code](https://venom.pluries.dev/skill.html).
