@@ -2,9 +2,9 @@
 translates: executors-concept
 title: Executors
 description: Qué es un executor y cuáles incluye venom.
-fingerprint: a4853e15b94adabbd472d94df4fa4fe4dded85edb7b601378c3188c9b5214206
+fingerprint: 7aba1f008780bf4d0f7a7556b8efa9f0f5996e1c964e3780eee01ceff635b584
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-11-30
 status: machine-drafted
 ---
 # Executors {#executors}
@@ -78,6 +78,15 @@ Observe la variable `alljson`. Todas las variables declaradas en output se convi
 
 Venom cargará los executors definidos por el usuario desde el directorio `lib/` relativo a la ruta de la suite de pruebas. Puede añadir rutas de origen de executors con la opción `--lib-dir`. 
 Tenga en cuenta que todas las carpetas indicadas con `--lib-dir` se analizarán de forma recursiva para encontrar archivos `.yml` como executors de usuario.
+
+Los executors definidos por el usuario siguen siendo rápidos en casos de prueba largos. Medido en una máquina contra el último código upstream (un caso de prueba de 2.000 pasos, cada uno llama a un executor definido por el usuario que llama a un segundo, que llama a un tercero, que lee un archivo pequeño):
+
+| Variables de la suite | Upstream | Este fork |
+|---|---|---|
+| pequeñas | de 102 a 122 s | de 4,8 a 5,5 s |
+| una variable de suite de 90 KB | de 62 a 134 s | de 4,9 a 6,4 s |
+
+Con 300 pasos los dos estaban cerca, así que la diferencia viene de los casos de prueba largos. Es un solo escenario, no una afirmación general de velocidad, y no se ha establecido la causa de la lentitud de upstream.
 
 Un reintento no recupera un paso de executor de usuario tras el fallo de uno de sus pasos internos. Con `retry: 2` en un paso que usa un executor de usuario, un paso interno que falla en el primer intento mantiene el paso como fallido, aunque todos los intentos posteriores se superen (con o sin `timeout`). Un executor integrado se comporta de otra manera: solo decide el último intento. Para reintentar algo inestable, ponga `retry` en el paso interno dentro del executor de usuario, o use un executor integrado para ello.
 

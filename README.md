@@ -130,7 +130,18 @@ The image runs as root on purpose. The `tests` and `results` folders are bind-mo
 
 # Use it from Claude Code
 
-The `venom-pluries` skill lets Claude Code set Venom Pluries up in your project: it installs a checked release, writes a first test suite, adds the step to your build and checks recipes for web and mobile pages. From skill version 1.1.0 it also reads venom suites for any executor and converts acceptance criteria and Gherkin feature files into venom tests. You approve each command it wants to run. Install it at a release tag, never from the default branch:
+The `venom-pluries` skill lets Claude Code work with Venom Pluries in your project, step by step, and it asks which of these you want before it starts:
+
+- **Install a checked release.** The install script checks the checksum, the signature and the signer's fingerprint before it installs anything.
+- **Write a first suite for your own service.** Read calls only, a variable for every address and credential, the secrets declared, then a run, then a proof that the suite can fail. Any executor works, not only HTTP and gRPC: the skill reads that executor's documentation at your pinned version first.
+- **Add it to CI** for GitHub Actions, GitLab CI, Jenkins or Azure Pipelines.
+- **Write and check web or mobile recipes** with `venom recipe check`.
+- **Read a suite you already have** (from skill version 1.1.0): it explains what each step checks and proposes a new case as a difference, which it writes only after your answer.
+- **Convert acceptance criteria or a Gherkin feature file** (from skill version 1.1.0): one test case per criterion or scenario, named with its id; a Scenario Outline gives one case per Examples row. What it cannot convert is listed with the reason, and it never guesses an assertion.
+
+You approve every command that downloads or runs something. It never puts a credential in a file and refuses what looks like a production address.
+
+Install it at a release tag, never from the default branch:
 
 ```bash
 $ npx skills add pluries/venom#skill-v1.1.1 --skill venom-pluries
@@ -537,6 +548,15 @@ Notice the variable `alljson`. All variables declared in output are automaticall
 
 Venom will load user-defined executors from the directory `lib/` relative to the testsuite path. You can add executor source paths using the flag `--lib-dir`. 
 Note that all folders listed with `--lib-dir` will be scanned recursively to find `.yml` files as user executors.
+
+User executors stay fast on long test cases. Measured on one machine against the latest upstream code (a test case of 2,000 steps, each calling a user executor that calls a second one that calls a third, which reads a small file):
+
+| Suite variables | Upstream | This fork |
+|---|---|---|
+| small | 102 to 122 s | 4.8 to 5.5 s |
+| one 90 KB suite variable | 62 to 134 s | 4.9 to 6.4 s |
+
+With 300 steps the two were close, so the difference comes from long test cases. This is one scenario, not a general speed claim, and the cause of the upstream slowdown has not been established.
 
 A retry does not recover a user executor step from a failure of one of its inner steps. With `retry: 2` on a step that uses a user executor, an inner step that fails on the first attempt keeps the step failed, even if every later attempt passes (with or without a `timeout`). A built-in executor behaves differently: only the last attempt decides. To retry something flaky, put `retry` on the inner step inside the user executor, or use a built-in executor for it.
 

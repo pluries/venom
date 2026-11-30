@@ -616,6 +616,16 @@ def render_group_cards(config: dict, pages: list["Page"], ui: dict | None = None
     return f'<div class="cards group-cards">{"".join(cards)}</div>'
 
 
+_HOME_CARD = re.compile(r"(<li><a [^>]*>[^<]*</a>)\s*[:：]\s*([^<]+)</li>")
+
+
+def home_card_descriptions(page_html: str) -> str:
+    """The home page lists its sections as cards, a link and a sentence after it. The source sentence starts with a separator that reads
+    well in Markdown (": " in English, " :" in French, a full-width colon in Chinese); on a card the link is a block, so the separator
+    would stand alone at the start of the second line. Turn the sentence into the card's description and drop the separator."""
+    return _HOME_CARD.sub(lambda m: f"{m.group(1)}<em>{m.group(2).strip()}</em></li>", page_html)
+
+
 def render_menu_button(slug: str, ui: dict | None = None) -> str:
     """The button that opens the sidebar on a phone; the home page has no sidebar."""
     if slug == "index":
@@ -1236,7 +1246,7 @@ class SiteBuild:
             "toc": render_toc(rendered, self.ui),
             "prev_next": render_pager(self.pages, page.slug, self.ui),
             "menu_button": render_menu_button(page.slug, self.ui),
-            "content": rendered.html.replace("{{", "{&#123;"),
+            "content": (home_card_descriptions(rendered.html) if page.slug == "index" else rendered.html).replace("{{", "{&#123;"),
             "source": html.escape(page.source),
             "source_url": html.escape(f"{self.config['repo'].rstrip('/')}/blob/{self.config['branch']}/{page.source}"),
             **self.language_values(page),

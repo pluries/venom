@@ -2,9 +2,9 @@
 translates: executors-concept
 title: Executors
 description: Ce qu'est un executor et lesquels sont fournis avec venom.
-fingerprint: a4853e15b94adabbd472d94df4fa4fe4dded85edb7b601378c3188c9b5214206
+fingerprint: 7aba1f008780bf4d0f7a7556b8efa9f0f5996e1c964e3780eee01ceff635b584
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-11-30
 status: machine-drafted
 ---
 # Executors {#executors}
@@ -78,6 +78,15 @@ Remarquez la variable `alljson`. Toutes les variables déclarées dans output so
 
 Venom charge les executors définis par l'utilisateur depuis le répertoire `lib/`, relatif au chemin de la testsuite. Vous pouvez ajouter des chemins de sources d'executors avec l'option `--lib-dir`. 
 Notez que tous les dossiers listés avec `--lib-dir` sont parcourus récursivement pour trouver les fichiers `.yml` qui servent d'executors utilisateur.
+
+Les executors utilisateur restent rapides sur les longs cas de test. Mesuré sur une machine contre le dernier code amont (un cas de test de 2 000 étapes, chacune appelant un executor utilisateur qui en appelle un deuxième, qui en appelle un troisième, lequel lit un petit fichier) :
+
+| Variables de la suite | Amont | Ce fork |
+|---|---|---|
+| petites | 102 à 122 s | 4,8 à 5,5 s |
+| une variable de suite de 90 Ko | 62 à 134 s | 4,9 à 6,4 s |
+
+Avec 300 étapes, les deux étaient proches : la différence vient donc des longs cas de test. C'est un seul scénario, pas une affirmation générale de vitesse, et la cause du ralentissement de l'amont n'a pas été établie.
 
 Un retry ne permet pas à une étape d'un executor utilisateur de se rétablir après l'échec d'une de ses étapes internes. Avec `retry: 2` sur une étape qui utilise un executor utilisateur, une étape interne qui échoue à la première tentative laisse l'étape en échec, même si toutes les tentatives suivantes réussissent (avec ou sans `timeout`). Un executor intégré se comporte autrement : seule la dernière tentative décide. Pour relancer quelque chose d'instable, placez `retry` sur l'étape interne, à l'intérieur de l'executor utilisateur, ou utilisez pour cela un executor intégré.
 

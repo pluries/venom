@@ -2,9 +2,9 @@
 translates: executors-concept
 title: Executor
 description: executor 是什么，以及 venom 自带哪些 executor。
-fingerprint: a4853e15b94adabbd472d94df4fa4fe4dded85edb7b601378c3188c9b5214206
+fingerprint: 7aba1f008780bf4d0f7a7556b8efa9f0f5996e1c964e3780eee01ceff635b584
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-11-30
 status: machine-drafted
 ---
 # Executor {#executors}
@@ -78,6 +78,15 @@ testcases:
 
 Venom 会从相对于测试套件路径的 `lib/` 目录加载用户自定义 executor。您可以用 `--lib-dir` 标志添加 executor 的源码路径。
 请注意，`--lib-dir` 列出的所有文件夹都会被递归扫描，以找到作为用户 executor 的 `.yml` 文件。
+
+用户自定义 executor 在很长的测试用例中依然很快。在同一台机器上与最新的上游代码对比测量（一个包含 2000 个步骤的测试用例，每个步骤调用一个用户自定义 executor，它再调用第二个，第二个调用第三个，第三个读取一个小文件）：
+
+| 测试套件变量 | 上游 | 本 fork |
+|---|---|---|
+| 小 | 102 至 122 秒 | 4.8 至 5.5 秒 |
+| 一个 90 KB 的套件变量 | 62 至 134 秒 | 4.9 至 6.4 秒 |
+
+只有 300 个步骤时两者很接近，所以差异来自很长的测试用例。这只是一个场景，不是对速度的普遍结论，上游变慢的原因也尚未查明。
 
 重试无法使用户 executor 的步骤从其内部步骤的失败中恢复。对使用用户 executor 的步骤设置 `retry: 2` 时，如果某个内部步骤在第一次尝试中失败，该步骤就一直保持失败，即使之后的每次尝试都通过（无论有没有 `timeout`）。内置 executor 的行为则不同：只有最后一次尝试起决定作用。要重试不稳定的操作，请把 `retry` 放在用户 executor 内部的那个步骤上，或者改用内置 executor。
 

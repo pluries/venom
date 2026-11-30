@@ -2,9 +2,9 @@
 translates: executors-concept
 title: Executor
 description: Cos'è un executor e quali sono inclusi in venom.
-fingerprint: a4853e15b94adabbd472d94df4fa4fe4dded85edb7b601378c3188c9b5214206
+fingerprint: 7aba1f008780bf4d0f7a7556b8efa9f0f5996e1c964e3780eee01ceff635b584
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-11-30
 status: machine-drafted
 ---
 # Executor {#executors}
@@ -79,6 +79,15 @@ Nota la variabile `alljson`. Tutte le variabili dichiarate in output vengono con
 
 Venom carica gli executor definiti dall'utente dalla directory `lib/` relativa al percorso della testsuite. Puoi aggiungere percorsi di origine degli executor con il flag `--lib-dir`. 
 Nota che tutte le cartelle elencate con `--lib-dir` vengono scansionate ricorsivamente per trovare i file `.yml` da usare come executor utente.
+
+Gli executor definiti dall'utente restano veloci sui casi di test lunghi. Misurato su una macchina contro l'ultimo codice upstream (un caso di test di 2.000 passi, ognuno dei quali chiama un executor definito dall'utente che ne chiama un secondo, che ne chiama un terzo, che legge un piccolo file):
+
+| Variabili della suite | Upstream | Questo fork |
+|---|---|---|
+| piccole | da 102 a 122 s | da 4,8 a 5,5 s |
+| una variabile di suite da 90 KB | da 62 a 134 s | da 4,9 a 6,4 s |
+
+Con 300 passi i due erano vicini, quindi la differenza nasce dai casi di test lunghi. È un solo scenario, non un'affermazione generale di velocità, e la causa del rallentamento di upstream non è stata stabilita.
 
 Un retry non recupera lo step di un executor utente dal fallimento di uno dei suoi step interni. Con `retry: 2` su uno step che usa un executor utente, uno step interno che fallisce al primo tentativo mantiene lo step in errore, anche se tutti i tentativi successivi passano (con o senza `timeout`). Un executor integrato si comporta in modo diverso: decide solo l'ultimo tentativo. Per ritentare qualcosa di instabile, metti `retry` sullo step interno dentro l'executor utente, oppure usa per quel caso un executor integrato.
 

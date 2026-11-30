@@ -2,9 +2,9 @@
 translates: executors-concept
 title: Executors
 description: Was ein executor ist und welche mit venom ausgeliefert werden.
-fingerprint: a4853e15b94adabbd472d94df4fa4fe4dded85edb7b601378c3188c9b5214206
+fingerprint: 7aba1f008780bf4d0f7a7556b8efa9f0f5996e1c964e3780eee01ceff635b584
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-11-30
 status: machine-drafted
 ---
 # Executors {#executors}
@@ -78,6 +78,15 @@ Beachten Sie die Variable `alljson`. Alle in output deklarierten Variablen werde
 
 Venom lädt benutzerdefinierte Executors aus dem Verzeichnis `lib/` relativ zum Pfad der Testsuite. Mit dem Flag `--lib-dir` können Sie weitere Quellpfade für Executors angeben.
 Beachten Sie, dass alle mit `--lib-dir` aufgeführten Ordner rekursiv nach `.yml`-Dateien durchsucht werden, die als benutzerdefinierte Executors geladen werden.
+
+Benutzerdefinierte Executors bleiben bei langen Testfällen schnell. Gemessen auf einer Maschine gegen den neuesten Upstream-Code (ein Testfall mit 2.000 Schritten, jeder ruft einen benutzerdefinierten Executor auf, der einen zweiten aufruft, der einen dritten aufruft, der eine kleine Datei liest):
+
+| Suite-Variablen | Upstream | Dieser Fork |
+|---|---|---|
+| klein | 102 bis 122 s | 4,8 bis 5,5 s |
+| eine Suite-Variable mit 90 KB | 62 bis 134 s | 4,9 bis 6,4 s |
+
+Bei 300 Schritten lagen beide nah beieinander, der Unterschied entsteht also bei langen Testfällen. Das ist ein einzelnes Szenario, keine allgemeine Geschwindigkeitsaussage, und die Ursache der Verlangsamung im Upstream ist nicht geklärt.
 
 Ein Retry stellt einen Schritt mit benutzerdefiniertem executor nicht wieder her, wenn einer seiner inneren Schritte fehlschlägt. Bei `retry: 2` an einem Schritt, der einen benutzerdefinierten executor verwendet, bleibt der Schritt fehlgeschlagen, wenn ein innerer Schritt beim ersten Versuch fehlschlägt, selbst wenn alle späteren Versuche bestehen (mit oder ohne `timeout`). Ein eingebauter executor verhält sich anders: Dort entscheidet nur der letzte Versuch. Um etwas Unzuverlässiges zu wiederholen, setzen Sie `retry` auf den inneren Schritt im benutzerdefinierten executor oder verwenden Sie dafür einen eingebauten executor.
 
