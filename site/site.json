@@ -188,7 +188,7 @@
       "title": "Examples",
       "source": "site/pages/examples.md",
       "group": "Guides",
-      "description": "Two runnable examples of a first Venom Pluries suite: an HTTP API and a gRPC service."
+      "description": "Runnable examples of Venom Pluries suites: an HTTP API, a gRPC service, a web recipe and a mobile recipe."
     },
     {
       "slug": "contributing",

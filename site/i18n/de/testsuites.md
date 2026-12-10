@@ -2,9 +2,9 @@
 translates: testsuites
 title: Test-Suites
 description: Wie eine Test-Suite und ihre Testfälle geschrieben werden.
-fingerprint: 692000e4f0fd4c5e632c7755229552c8524f88d83321a5f7cb777257e8c3018a
+fingerprint: 27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # Test-Suites {#testsuites}
@@ -64,7 +64,7 @@ testcases:
 
 ### HTTP-Multipart-Formular {#http-multipart-form}
 
-`multipart_form` sendet den Request-Body als `multipart/form-data`. Es kann nicht mit `body` oder `bodyFile` kombiniert werden. Die vollständige Liste der Felder finden Sie im [HTTP executor](https://github.com/ovh/venom/tree/master/executors/http).
+`multipart_form` sendet den Request-Body als `multipart/form-data`. Es kann nicht mit `body` oder `bodyFile` kombiniert werden. Die vollständige Liste der Felder finden Sie im [HTTP executor](https://github.com/pluries/venom/tree/master/executors/http).
 
 Jeder Schlüssel ist ein Formularfeld. Ein Wert ist entweder ein einzelner String oder eine Liste von Strings,
 mit der derselbe Feldname einmal pro Eintrag gesendet wird (zum Beispiel ein wiederholter Teil `files` für einen Upload mehrerer Dateien).

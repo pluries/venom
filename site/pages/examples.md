@@ -1,4 +1,4 @@
-Two small examples show what a first Venom Pluries suite looks like. Each one is its own Go module with the service under test, a first suite and a README that says how to run it. The data in them is made up.
+Small examples show what Venom Pluries suites look like: a first suite for an HTTP API and for a gRPC service, and a recipe for a web page and for a mobile app. Each one is its own folder with a README that says how to run it. The data in them is made up.
 
 ## An HTTP API
 
@@ -25,6 +25,29 @@ $ go run .
 $ venom run tests/venom/first.yml --var grpc_address=127.0.0.1:50051
 ```
 
+## A web recipe
+
+A tiny web page with a heading, an input, an Add button and a list, its four scenarios in a spec, and a recipe that proves them with the `web` executor, which runs on Playwright. Each test case starts with the id of its scenario. The elements are found by test id, and the address of the page is a variable. You need Go and a Playwright browser, installed once per machine. [Open the example on GitHub](https://github.com/pluries/venom/tree/master/examples/web-recipe).
+
+```bash
+$ go run .
+$ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081
+$ venom recipe check --specs-dir specs --coverage items-page tests/venom
+```
+
+The run took about 7 seconds on one machine. To prove that the recipe can fail, change one expected value in a copy and run the copy; the README says how. The check lists every scenario as proven.
+
+## A mobile recipe
+
+The recipe of the Flutter counter app, with its two scenarios and variable examples for Android and iOS. The `mobile` executor drives the app through an Appium 3 server. You provide the server, the device and, for an iOS simulator, a Mac reached over SSH; venom installs and starts none of it. [Open the example on GitHub](https://github.com/pluries/venom/tree/master/examples/mobile-recipe).
+
+```bash
+$ venom recipe check --specs-dir specs --coverage counter-app tests/venom
+$ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
+```
+
+The check needs no device. The recipe was run on iOS 26.5 and Android 14 on 2026-11-18, and was not run again for this example.
+
 ## Set it up in your own project
 
-To have Claude Code write a first suite like these for your own service, install the `venom-pluries` skill. The page [Use it from Claude Code](skill.html) shows how.
+To have Claude Code write a first suite like these for your own service, install the `venom-pluries` skill. The page [Use it from Claude Code](skill.html) shows how. Claude Code can also check a new feature in the running app and keep the check as a recipe: see the same page.

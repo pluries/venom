@@ -2,9 +2,9 @@
 translates: testsuites
 title: TestSuites
 description: Come si scrivono una test suite e i suoi test case.
-fingerprint: 692000e4f0fd4c5e632c7755229552c8524f88d83321a5f7cb777257e8c3018a
+fingerprint: 27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # TestSuites {#testsuites}
@@ -64,7 +64,7 @@ testcases:
 
 ### Form multipart HTTP {#http-multipart-form}
 
-`multipart_form` invia il corpo della richiesta come `multipart/form-data`. Non può essere combinato con `body` né con `bodyFile`. Per l'elenco completo dei campi vedi l'[executor HTTP](https://github.com/ovh/venom/tree/master/executors/http).
+`multipart_form` invia il corpo della richiesta come `multipart/form-data`. Non può essere combinato con `body` né con `bodyFile`. Per l'elenco completo dei campi vedi l'[executor HTTP](https://github.com/pluries/venom/tree/master/executors/http).
 
 Ogni chiave è un campo del form. Un valore è una singola stringa, oppure un elenco di stringhe
 per inviare lo stesso nome di campo una volta per ogni elemento (ad esempio una parte `files` ripetuta per il caricamento di più file).

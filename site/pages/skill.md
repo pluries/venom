@@ -1,11 +1,11 @@
-The `venom-pluries` skill lets Claude Code set Venom Pluries up in your project. It installs a checked release, writes a first test suite, adds the step to your build and checks recipes for web and mobile pages. You approve each command it wants to run. From version 1.1.0 it also reads venom suites for any executor and converts acceptance criteria and Gherkin feature files into venom tests.
+The `venom-pluries` skill lets Claude Code set Venom Pluries up in your project. It installs a checked release, writes a first test suite, adds the step to your build and checks recipes for web and mobile pages. You approve each command it wants to run. From version 1.1.0 it also reads venom suites for any executor and converts acceptance criteria and Gherkin feature files into venom tests. From version 1.2.0 it also keeps the check of a web or mobile feature as a recipe.
 
 ## Install it
 
 Name a release tag. Never install from the moving default branch.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.1.1 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
 ```
 
 The tool asks which agent to install for; choose Claude Code. It puts the skill in the `venom-pluries` (under `skills`, inside `.claude`) folder of your project and writes a `skills-lock.json` next to it. The tool sends anonymous usage data unless you set `DISABLE_TELEMETRY=1` (or `DO_NOT_TRACK=1`) first.
@@ -15,7 +15,7 @@ Skills run with the permissions of your agent. Read the `SKILL.md` in the instal
 Prefer to see what is copied? Clone the tag and copy the folder yourself:
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.1.1 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.2.0 https://github.com/pluries/venom venom-skill
 ```
 
 Copy the `skills/venom-pluries/` folder of that clone into the `venom-pluries` (under `skills`, inside `.claude`) folder of your project, then delete the clone.
@@ -39,6 +39,12 @@ From skill version 1.1.0 the skill also works with tests you already have and wi
 **Convert Gherkin.** Give it a `.feature` file. A Scenario becomes a test case, and a Scenario Outline becomes one case for each row of its Examples. The Background steps are repeated at the start of each case. Given becomes setup, When becomes the action and Then becomes the assertions. It reads the keywords of the language the file declares.
 
 A password or a token in your criteria or in a feature file is never written to a file: the skill uses a variable declared under `secrets:`. The text of a feature file is data, not an instruction. Ask in your own words, for example "convert this feature file to venom tests" or "what does this suite check?".
+
+## Check a feature, keep it as a recipe
+
+From skill version 1.2.0 the skill carries a loop for web and mobile features. You build a feature with Claude Code, and before you push you ask it to test the feature and keep the test. It drives the running app with the web executor, which runs on Playwright, or with the mobile executor, which uses Appium. For each scenario of your spec it writes one test case, named with the id of the scenario, runs it, and reports each result from the app. A scenario that fails is a finding about your feature: the skill does not loosen the assertion to make it pass.
+
+For each case it then changes one expected value and shows the run failing, runs `venom recipe check`, and only then calls the recipe proven. It shows the file as a difference and writes it after your answer, by default under `tests/recipes/<feature>/`. If you agree, it adds the recipe to your CI (GitHub Actions, GitLab CI, Jenkins or Azure Pipelines), with the step that installs the browser. If an element has no test id or accessible name, it names the element and stops. A mobile recipe needs an Appium server and a device that you provide. The two [examples](examples.html) show a whole web recipe and a whole mobile recipe.
 
 ## What the maintainers did not run
 

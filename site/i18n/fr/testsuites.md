@@ -2,9 +2,9 @@
 translates: testsuites
 title: Suites de tests
 description: Comment écrire une suite de tests et ses cas de test.
-fingerprint: 692000e4f0fd4c5e632c7755229552c8524f88d83321a5f7cb777257e8c3018a
+fingerprint: 27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # Suites de tests {#testsuites}
@@ -64,7 +64,7 @@ testcases:
 
 ### Formulaire HTTP multipart {#http-multipart-form}
 
-`multipart_form` envoie le corps de la requête en `multipart/form-data`. Il ne peut pas être combiné avec `body` ni avec `bodyFile`. Voir l'[executor HTTP](https://github.com/ovh/venom/tree/master/executors/http) pour la liste complète des champs.
+`multipart_form` envoie le corps de la requête en `multipart/form-data`. Il ne peut pas être combiné avec `body` ni avec `bodyFile`. Voir l'[executor HTTP](https://github.com/pluries/venom/tree/master/executors/http) pour la liste complète des champs.
 
 Chaque clé est un champ du formulaire. Une valeur est soit une simple chaîne, soit une liste de chaînes
 pour envoyer le même nom de champ une fois par élément (par exemple une partie `files` répétée pour un envoi de plusieurs fichiers).

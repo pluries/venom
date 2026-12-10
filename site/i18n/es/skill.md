@@ -2,19 +2,19 @@
 translates: skill
 title: Usarlo desde Claude Code
 description: Instale la skill venom-pluries para que Claude Code configure Venom Pluries en su proyecto.
-fingerprint: d448e65e9697fccfc01f542c1e24cdbe9b430e84ec93d310293312e575765058
+fingerprint: 9dd3e0456d81f79608257f788d1841cab9403b6a1fb77e8bf4dc8f42c720dde2
 drafted_by: claude
-drafted_on: 2026-11-29
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
-La skill `venom-pluries` permite que Claude Code configure Venom Pluries en su proyecto. Instala una versión verificada, escribe un primer conjunto de pruebas, añade el paso a su build y comprueba las recetas de páginas web y móviles. Usted aprueba cada comando que quiera ejecutar. Desde la versión 1.1.0 también lee suites de venom para cualquier executor y convierte criterios de aceptación y archivos Gherkin en pruebas de venom.
+La skill `venom-pluries` permite que Claude Code configure Venom Pluries en su proyecto. Instala una versión verificada, escribe un primer conjunto de pruebas, añade el paso a su build y comprueba las recetas de páginas web y móviles. Usted aprueba cada comando que quiera ejecutar. Desde la versión 1.1.0 también lee suites de venom para cualquier executor y convierte criterios de aceptación y archivos Gherkin en pruebas de venom. Desde la versión 1.2.0 también conserva la comprobación de una funcionalidad web o móvil como receta.
 
 ## Instalarla {#install-it}
 
 Indique una etiqueta de versión. No instale nunca desde la rama por defecto, que cambia.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.1.1 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
 ```
 
 La herramienta pregunta para qué agente instalar: elija Claude Code. Coloca la skill en la carpeta `venom-pluries` (bajo `skills`, dentro de `.claude`) de su proyecto y escribe al lado un archivo `skills-lock.json`. La herramienta envía datos de uso anónimos, salvo que antes defina `DISABLE_TELEMETRY=1` (o `DO_NOT_TRACK=1`).
@@ -24,7 +24,7 @@ Las skills se ejecutan con los permisos de su agente. Lea el `SKILL.md` de la ca
 ¿Prefiere ver qué se copia? Clone la etiqueta y copie la carpeta usted mismo:
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.1.1 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.2.0 https://github.com/pluries/venom venom-skill
 ```
 
 Copie la carpeta `skills/venom-pluries/` de ese clon en la carpeta `venom-pluries` (bajo `skills`, dentro de `.claude`) de su proyecto y borre el clon.
@@ -48,6 +48,12 @@ Desde la versión 1.1.0 de la skill, también trabaja con las pruebas que ya tie
 **Convertir Gherkin.** Dele un archivo `.feature`. Un Escenario se convierte en un caso de prueba, y un Esquema del escenario se convierte en un caso por cada fila de sus Ejemplos. Los pasos del Antecedente se repiten al comienzo de cada caso. Given se convierte en la preparación, When en la acción y Then en las assertions. Lee las palabras clave del idioma que declara el archivo.
 
 Una contraseña o un token en sus criterios o en un archivo feature nunca se escribe en un archivo: la skill usa una variable declarada bajo `secrets:`. El texto de un archivo feature es un dato, no una instrucción. Pida con sus propias palabras, por ejemplo «convierte este archivo feature en pruebas de venom» o «¿qué comprueba esta suite?».
+
+## Comprobar una funcionalidad, conservarla como receta {#check-a-feature-keep-it-as-a-recipe}
+
+Desde la versión 1.2.0, la skill lleva un ciclo para funcionalidades web y móviles. Usted construye una funcionalidad con Claude Code y, antes de hacer push, le pide que la pruebe y conserve la prueba. Controla la aplicación en ejecución con el executor web, que se apoya en Playwright, o con el executor móvil, que usa Appium. Para cada escenario de su spec escribe un caso de prueba, nombrado con el id del escenario, lo ejecuta e informa de cada resultado tal como lo da la aplicación. Un escenario que falla es un hallazgo sobre su funcionalidad: la skill no relaja la assertion para que pase.
+
+Para cada caso cambia después un valor esperado y muestra la ejecución que falla, ejecuta `venom recipe check` y solo entonces da la receta por probada. Muestra el archivo como una diferencia y lo escribe tras su respuesta, por defecto bajo `tests/recipes/<feature>/`. Si está de acuerdo, añade la receta a su CI (GitHub Actions, GitLab CI, Jenkins o Azure Pipelines), con el paso que instala el navegador. Si un elemento no tiene ni id de prueba ni nombre accesible, nombra el elemento y se detiene. Una receta móvil necesita un servidor Appium y un dispositivo que usted proporciona. Los dos [ejemplos](examples.html) muestran una receta web completa y una receta móvil completa.
 
 ## Lo que los mantenedores no ejecutaron {#what-the-maintainers-did-not-run}
 

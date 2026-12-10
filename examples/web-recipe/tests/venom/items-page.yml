@@ -1,0 +1,111 @@
+name: Items page
+# The recipe of the page served by main.go (specs/items-page/spec.md). Each test case starts with the id of the scenario it proves.
+#   venom run tests/venom/items-page.yml --var appUrl=<the address the app listens on>
+# The address of the page is the variable appUrl; the recipe holds no other address.
+vars:
+  spec: items-page
+  appUrl: ""          # given at run time
+  web:
+    driver: chrome
+    headless: true
+testcases:
+- name: US1-AS1 the page shows its title and heading
+  steps:
+  - type: web
+    action:
+      navigate:
+        url: "{{.appUrl}}"
+    assertions:
+    - result.title ShouldEqual Items
+  - type: web
+    action:
+      find:
+        locator: TESTID
+        selector: heading
+    assertions:
+    - result.find ShouldEqual 1
+    - result.text ShouldEqual Items
+
+- name: US1-AS2 an item typed in the input is added to the list
+  steps:
+  - type: web
+    action:
+      navigate:
+        url: "{{.appUrl}}"
+  - type: web
+    action:
+      fill:
+      - find:
+          locator: TESTID
+          selector: item-input
+        text: milk
+  - type: web
+    action:
+      click:
+        find:
+          locator: TESTID
+          selector: add-button
+  - type: web
+    action:
+      find:
+        locator: TESTID
+        selector: item
+    assertions:
+    - result.find ShouldEqual 1
+    - result.text ShouldEqual milk
+  - type: web
+    action:
+      find:
+        locator: TESTID
+        selector: empty
+    assertions:
+    - result.find ShouldEqual 0
+
+- name: US1-AS3 the list is empty before anything is added
+  steps:
+  - type: web
+    action:
+      navigate:
+        url: "{{.appUrl}}"
+  - type: web
+    action:
+      find:
+        locator: TESTID
+        selector: item
+    assertions:
+    - result.find ShouldEqual 0
+  - type: web
+    action:
+      find:
+        locator: TESTID
+        selector: empty
+    assertions:
+    - result.find ShouldEqual 1
+    - result.text ShouldEqual "No items yet"
+
+- name: US1-AS4 an empty input adds no item
+  steps:
+  - type: web
+    action:
+      navigate:
+        url: "{{.appUrl}}"
+  - type: web
+    action:
+      click:
+        find:
+          locator: TESTID
+          selector: add-button
+  - type: web
+    action:
+      find:
+        locator: TESTID
+        selector: item
+    assertions:
+    - result.find ShouldEqual 0
+  - type: web
+    action:
+      find:
+        locator: TESTID
+        selector: empty
+    assertions:
+    - result.find ShouldEqual 1

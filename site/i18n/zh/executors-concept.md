@@ -2,34 +2,34 @@
 translates: executors-concept
 title: Executor
 description: executor 是什么，以及 venom 自带哪些 executor。
-fingerprint: 7aba1f008780bf4d0f7a7556b8efa9f0f5996e1c964e3780eee01ceff635b584
+fingerprint: b94ed4c1fdd7ae181bd93adaa702254e8d427ad08e62a57b9f58d95761a5b7d0
 drafted_by: claude
-drafted_on: 2026-11-30
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # Executor {#executors}
 
-* **amqp**: https://github.com/ovh/venom/tree/master/executors/amqp
-* **couchbase**: https://github.com/ovh/venom/tree/master/executors/couchbase
-* **dbfixtures**: https://github.com/ovh/venom/tree/master/executors/dbfixtures
-* **exec**: https://github.com/ovh/venom/tree/master/executors/exec `exec` 是步骤的默认类型
-* **grpc**: https://github.com/ovh/venom/tree/master/executors/grpc
-* **http**: https://github.com/ovh/venom/tree/master/executors/http
-* **imap**: https://github.com/ovh/venom/tree/master/executors/imap
-* **kafka** https://github.com/ovh/venom/tree/master/executors/kafka
-* **mcp**: https://github.com/ovh/venom/tree/master/executors/mcp
-* **mobile**: https://github.com/ovh/venom/tree/master/executors/mobile
-* **mongo**: https://github.com/ovh/venom/tree/master/executors/mongo
-* **mqtt** https://github.com/ovh/venom/tree/master/executors/mqtt
-* **odbc**: https://github.com/ovh/venom/tree/master/executors/plugins/odbc
-* **ovhapi**: https://github.com/ovh/venom/tree/master/executors/ovhapi
-* **rabbitmq**: https://github.com/ovh/venom/tree/master/executors/rabbitmq
-* **readfile**: https://github.com/ovh/venom/tree/master/executors/readfile
-* **redis**: https://github.com/ovh/venom/tree/master/executors/redis
-* **smtp**: https://github.com/ovh/venom/tree/master/executors/smtp
-* **sql**: https://github.com/ovh/venom/tree/master/executors/sql
-* **ssh**: https://github.com/ovh/venom/tree/master/executors/ssh
-* **web**: https://github.com/ovh/venom/tree/master/executors/web
+* **amqp**: https://github.com/pluries/venom/tree/master/executors/amqp
+* **couchbase**: https://github.com/pluries/venom/tree/master/executors/couchbase
+* **dbfixtures**: https://github.com/pluries/venom/tree/master/executors/dbfixtures
+* **exec**: https://github.com/pluries/venom/tree/master/executors/exec `exec` 是步骤的默认类型
+* **grpc**: https://github.com/pluries/venom/tree/master/executors/grpc
+* **http**: https://github.com/pluries/venom/tree/master/executors/http
+* **imap**: https://github.com/pluries/venom/tree/master/executors/imap
+* **kafka** https://github.com/pluries/venom/tree/master/executors/kafka
+* **mcp**: https://github.com/pluries/venom/tree/master/executors/mcp
+* **mobile**: https://github.com/pluries/venom/tree/master/executors/mobile
+* **mongo**: https://github.com/pluries/venom/tree/master/executors/mongo
+* **mqtt** https://github.com/pluries/venom/tree/master/executors/mqtt
+* **odbc**: https://github.com/pluries/venom/tree/master/executors/plugins/odbc
+* **ovhapi**: https://github.com/pluries/venom/tree/master/executors/ovhapi
+* **rabbitmq**: https://github.com/pluries/venom/tree/master/executors/rabbitmq
+* **readfile**: https://github.com/pluries/venom/tree/master/executors/readfile
+* **redis**: https://github.com/pluries/venom/tree/master/executors/redis
+* **smtp**: https://github.com/pluries/venom/tree/master/executors/smtp
+* **sql**: https://github.com/pluries/venom/tree/master/executors/sql
+* **ssh**: https://github.com/pluries/venom/tree/master/executors/ssh
+* **web**: https://github.com/pluries/venom/tree/master/executors/web
 
 `odbc` 和您自己的 `lib/*.so` executor 都是 Go 插件：它们只能加载到与其构建时完全相同的 venom 和 Go 版本中，因此每次升级后都要重新构建（参见 [executors/plugins](executors/plugins/README.md)）。
 

@@ -2,14 +2,14 @@
 translates: hacking
 title: Hacking
 description: So arbeiten Sie an venom selbst.
-fingerprint: 14fa6d0c590f57d86e6112e8fe3972d3ef1a258de0438f7d48aaaa38eca8425f
+fingerprint: 282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # Hacking {#hacking}
 
-[Wie schreibe ich einen eigenen Executor?](https://github.com/ovh/venom/tree/master/executors#venom-executor)
+[Wie schreibe ich einen eigenen Executor?](https://github.com/pluries/venom/tree/master/executors#venom-executor)
 
 ## Wie wird kompiliert? {#how-to-compile}
 ```bash

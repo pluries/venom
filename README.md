@@ -138,13 +138,16 @@ The `venom-pluries` skill lets Claude Code work with Venom Pluries in your proje
 - **Write and check web or mobile recipes** with `venom recipe check`.
 - **Read a suite you already have** (from skill version 1.1.0): it explains what each step checks and proposes a new case as a difference, which it writes only after your answer.
 - **Convert acceptance criteria or a Gherkin feature file** (from skill version 1.1.0): one test case per criterion or scenario, named with its id; a Scenario Outline gives one case per Examples row. What it cannot convert is listed with the reason, and it never guesses an assertion.
+- **Check a feature, keep it as a recipe** (from skill version 1.2.0): before you push a web or mobile feature, it drives the running app with the web executor (Playwright) or the mobile executor (Appium), writes one test case per scenario of your spec, proves each case can fail, runs `venom recipe check`, and offers to run the recipe in your CI.
+
+Two complete examples are in the repository: [`examples/web-recipe`](https://github.com/pluries/venom/tree/master/examples/web-recipe) (a small page, its spec and a recipe you can run) and [`examples/mobile-recipe`](https://github.com/pluries/venom/tree/master/examples/mobile-recipe) (a recipe for the Flutter counter app, checked without a device).
 
 You approve every command that downloads or runs something. It never puts a credential in a file and refuses what looks like a production address.
 
 Install it at a release tag, never from the default branch:
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.1.1 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
 ```
 
 The tool sends anonymous usage data unless you set `DISABLE_TELEMETRY=1` first, and skills run with the permissions of your agent: read the `SKILL.md` in the installed folder before you use it. More on the page [Use it from Claude Code](https://venom.pluries.dev/skill.html).
@@ -449,7 +452,7 @@ testcases:
 
 ### HTTP multipart form
 
-`multipart_form` sends the request body as `multipart/form-data`. It cannot be combined with `body` or `bodyFile`. See the [HTTP executor](https://github.com/ovh/venom/tree/master/executors/http) for the full field list.
+`multipart_form` sends the request body as `multipart/form-data`. It cannot be combined with `body` or `bodyFile`. See the [HTTP executor](https://github.com/pluries/venom/tree/master/executors/http) for the full field list.
 
 Each key is a form field. A value is either a single string, or a list of strings
 to send the same field name once per item (e.g. a repeated `files` part for a multi-file upload).
@@ -478,27 +481,27 @@ it defaults to `application/octet-stream`. This mirrors curl's `-F field=@path;t
 
 ## Executors
 
-* **amqp**: https://github.com/ovh/venom/tree/master/executors/amqp
-* **couchbase**: https://github.com/ovh/venom/tree/master/executors/couchbase
-* **dbfixtures**: https://github.com/ovh/venom/tree/master/executors/dbfixtures
-* **exec**: https://github.com/ovh/venom/tree/master/executors/exec `exec` is the default type for a step
-* **grpc**: https://github.com/ovh/venom/tree/master/executors/grpc
-* **http**: https://github.com/ovh/venom/tree/master/executors/http
-* **imap**: https://github.com/ovh/venom/tree/master/executors/imap
-* **kafka** https://github.com/ovh/venom/tree/master/executors/kafka
-* **mcp**: https://github.com/ovh/venom/tree/master/executors/mcp
-* **mobile**: https://github.com/ovh/venom/tree/master/executors/mobile
-* **mongo**: https://github.com/ovh/venom/tree/master/executors/mongo
-* **mqtt** https://github.com/ovh/venom/tree/master/executors/mqtt
-* **odbc**: https://github.com/ovh/venom/tree/master/executors/plugins/odbc
-* **ovhapi**: https://github.com/ovh/venom/tree/master/executors/ovhapi
-* **rabbitmq**: https://github.com/ovh/venom/tree/master/executors/rabbitmq
-* **readfile**: https://github.com/ovh/venom/tree/master/executors/readfile
-* **redis**: https://github.com/ovh/venom/tree/master/executors/redis
-* **smtp**: https://github.com/ovh/venom/tree/master/executors/smtp
-* **sql**: https://github.com/ovh/venom/tree/master/executors/sql
-* **ssh**: https://github.com/ovh/venom/tree/master/executors/ssh
-* **web**: https://github.com/ovh/venom/tree/master/executors/web
+* **amqp**: https://github.com/pluries/venom/tree/master/executors/amqp
+* **couchbase**: https://github.com/pluries/venom/tree/master/executors/couchbase
+* **dbfixtures**: https://github.com/pluries/venom/tree/master/executors/dbfixtures
+* **exec**: https://github.com/pluries/venom/tree/master/executors/exec `exec` is the default type for a step
+* **grpc**: https://github.com/pluries/venom/tree/master/executors/grpc
+* **http**: https://github.com/pluries/venom/tree/master/executors/http
+* **imap**: https://github.com/pluries/venom/tree/master/executors/imap
+* **kafka** https://github.com/pluries/venom/tree/master/executors/kafka
+* **mcp**: https://github.com/pluries/venom/tree/master/executors/mcp
+* **mobile**: https://github.com/pluries/venom/tree/master/executors/mobile
+* **mongo**: https://github.com/pluries/venom/tree/master/executors/mongo
+* **mqtt** https://github.com/pluries/venom/tree/master/executors/mqtt
+* **odbc**: https://github.com/pluries/venom/tree/master/executors/plugins/odbc
+* **ovhapi**: https://github.com/pluries/venom/tree/master/executors/ovhapi
+* **rabbitmq**: https://github.com/pluries/venom/tree/master/executors/rabbitmq
+* **readfile**: https://github.com/pluries/venom/tree/master/executors/readfile
+* **redis**: https://github.com/pluries/venom/tree/master/executors/redis
+* **smtp**: https://github.com/pluries/venom/tree/master/executors/smtp
+* **sql**: https://github.com/pluries/venom/tree/master/executors/sql
+* **ssh**: https://github.com/pluries/venom/tree/master/executors/ssh
+* **web**: https://github.com/pluries/venom/tree/master/executors/web
 
 `odbc` and your own `lib/*.so` executors are Go plugins: they only load into the exact venom and Go version they were
 built with, so rebuild them after every upgrade (see [executors/plugins](executors/plugins/README.md)).
@@ -711,7 +714,7 @@ Available helpers and some examples:
 - `b64dec` {{.result.bodyjson | b64enc}}
 - `escape`: replace ‘_‘, ‘/’, ‘.’ by ‘-’
 
-More examples are available [here](https://github.com/ovh/venom/tree/master/variable_helpers.md)
+More examples are available [here](https://github.com/pluries/venom/tree/master/variable_helpers.md)
 
 ## Use outputs from a test step as input of another test step
 
@@ -815,58 +818,58 @@ When a step can print a secret in another form, avoid printing it, or declare th
 
 ### Keywords
 
-* ShouldEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldEqual.yml)
-* ShouldNotEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotEqual.yml)
-* ShouldAlmostEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldAlmostEqual.yml)
-* ShouldNotAlmostEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotAlmostEqual.yml)
-* ShouldBeNil - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeNil.yml)
-* ShouldNotBeNil - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotBeNil.yml)
-* ShouldBeTrue - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeTrue.yml)
-* ShouldBeFalse - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeFalse.yml)
-* ShouldBeZeroValue - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeZeroValue.yml)
-* ShouldBeGreaterThan - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeGreaterThan.yml)
-* ShouldBeGreaterThanOrEqualTo - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeGreaterThanOrEqualTo.yml)
-* ShouldBeLessThan - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeLessThan.yml)
-* ShouldBeLessThanOrEqualTo - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeLessThanOrEqualTo.yml)
-* ShouldBeBetween - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeBetween.yml)
-* ShouldNotBeBetween - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotBeBetween.yml)
-* ShouldBeBetweenOrEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeBetweenOrEqual.yml)
-* ShouldNotBeBetweenOrEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotBeBetweenOrEqual.yml)
-* ShouldContain - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldContain.yml)
-* ShouldNotContain - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotContain.yml)
-* ShouldJSONContain - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldJSONContain.yml)
-* ShouldNotJSONContain - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotJSONContain.yml)
-* ShouldJSONContainWithKey - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldJSONContainWithKey.yml)
-* ShouldJSONContainAllWithKey - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldJSONContainAllWithKey.yml)
-* ShouldNotJSONContainWithKey - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotJSONContainWithKey.yml)
-* ShouldContainKey - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldContainKey.yml)
-* ShouldNotContainKey - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotContainKey.yml)
-* ShouldBeIn - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeIn.yml)
-* ShouldNotBeIn - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotBeIn.yml)
-* ShouldBeEmpty - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeEmpty.yml)
-* ShouldNotBeEmpty - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotBeEmpty.yml)
-* ShouldBeArray - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeArray.yml)
-* ShouldBeMap - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeMap.yml)
-* ShouldHaveLength - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldHaveLength.yml)
-* ShouldStartWith - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldStartWith.yml)
-* ShouldNotStartWith - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotStartWith.yml)
-* ShouldEndWith - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldEndWith.yml)
-* ShouldNotEndWith - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotEndWith.yml)
-* ShouldBeBlank - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldBeBlank.yml)
-* ShouldNotBeBlank - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotBeBlank.yml)
-* ShouldContainSubstring - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldContainSubstring.yml)
-* ShouldNotContainSubstring - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotContainSubstring.yml)
-* ShouldEqualTrimSpace - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldEqualTrimSpace.yml)
-* ShouldNotExist - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotExist.yml)
-* ShouldHappenBefore - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldHappenBefore.yml)
-* ShouldHappenOnOrBefore - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldHappenOnOrBefore.yml)
-* ShouldHappenAfter - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldHappenAfter.yml)
-* ShouldHappenOnOrAfter - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldHappenOnOrAfter.yml)
-* ShouldHappenBetween - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldHappenBetween.yml)
-* ShouldTimeEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldTimeEqual.yml)
-* ShouldMatchRegex - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldMatchRegex.yml)
-* ShouldJSONEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldJSONEqual.yml)
-* ShouldNotJSONEqual - [example](https://github.com/ovh/venom/tree/master/tests/assertions/ShouldNotJSONEqual.yml)
+* ShouldEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldEqual.yml)
+* ShouldNotEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotEqual.yml)
+* ShouldAlmostEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldAlmostEqual.yml)
+* ShouldNotAlmostEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotAlmostEqual.yml)
+* ShouldBeNil - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeNil.yml)
+* ShouldNotBeNil - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotBeNil.yml)
+* ShouldBeTrue - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeTrue.yml)
+* ShouldBeFalse - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeFalse.yml)
+* ShouldBeZeroValue - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeZeroValue.yml)
+* ShouldBeGreaterThan - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeGreaterThan.yml)
+* ShouldBeGreaterThanOrEqualTo - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeGreaterThanOrEqualTo.yml)
+* ShouldBeLessThan - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeLessThan.yml)
+* ShouldBeLessThanOrEqualTo - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeLessThanOrEqualTo.yml)
+* ShouldBeBetween - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeBetween.yml)
+* ShouldNotBeBetween - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotBeBetween.yml)
+* ShouldBeBetweenOrEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeBetweenOrEqual.yml)
+* ShouldNotBeBetweenOrEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotBeBetweenOrEqual.yml)
+* ShouldContain - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldContain.yml)
+* ShouldNotContain - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotContain.yml)
+* ShouldJSONContain - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldJSONContain.yml)
+* ShouldNotJSONContain - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotJSONContain.yml)
+* ShouldJSONContainWithKey - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldJSONContainWithKey.yml)
+* ShouldJSONContainAllWithKey - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldJSONContainAllWithKey.yml)
+* ShouldNotJSONContainWithKey - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotJSONContainWithKey.yml)
+* ShouldContainKey - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldContainKey.yml)
+* ShouldNotContainKey - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotContainKey.yml)
+* ShouldBeIn - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeIn.yml)
+* ShouldNotBeIn - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotBeIn.yml)
+* ShouldBeEmpty - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeEmpty.yml)
+* ShouldNotBeEmpty - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotBeEmpty.yml)
+* ShouldBeArray - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeArray.yml)
+* ShouldBeMap - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeMap.yml)
+* ShouldHaveLength - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldHaveLength.yml)
+* ShouldStartWith - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldStartWith.yml)
+* ShouldNotStartWith - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotStartWith.yml)
+* ShouldEndWith - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldEndWith.yml)
+* ShouldNotEndWith - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotEndWith.yml)
+* ShouldBeBlank - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldBeBlank.yml)
+* ShouldNotBeBlank - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotBeBlank.yml)
+* ShouldContainSubstring - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldContainSubstring.yml)
+* ShouldNotContainSubstring - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotContainSubstring.yml)
+* ShouldEqualTrimSpace - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldEqualTrimSpace.yml)
+* ShouldNotExist - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotExist.yml)
+* ShouldHappenBefore - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldHappenBefore.yml)
+* ShouldHappenOnOrBefore - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldHappenOnOrBefore.yml)
+* ShouldHappenAfter - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldHappenAfter.yml)
+* ShouldHappenOnOrAfter - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldHappenOnOrAfter.yml)
+* ShouldHappenBetween - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldHappenBetween.yml)
+* ShouldTimeEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldTimeEqual.yml)
+* ShouldMatchRegex - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldMatchRegex.yml)
+* ShouldJSONEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldJSONEqual.yml)
+* ShouldNotJSONEqual - [example](https://github.com/pluries/venom/tree/master/tests/assertions/ShouldNotJSONEqual.yml)
 
 #### `Must` keywords
 
@@ -1209,7 +1212,7 @@ To display properly the venom output, you probably will have to export the envir
 
 # Hacking
 
-[How to write your own executor?](https://github.com/ovh/venom/tree/master/executors#venom-executor)
+[How to write your own executor?](https://github.com/pluries/venom/tree/master/executors#venom-executor)
 
 ## How to compile?
 ```bash

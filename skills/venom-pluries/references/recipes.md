@@ -1,5 +1,7 @@
 # Web and mobile recipes
 
+To check a new feature in the running app and keep the check as a recipe, follow `record-recipes.md` after this file.
+
 A recipe is an ordinary venom suite whose steps drive a web page (`type: web`) or a mobile app (`type: mobile`). Use this
 part only when the project has a web or mobile feature to test. The Recipes page of the documentation, at
 `https://venom.pluries.dev/recipes.html`, shows how to lay recipes out and name them; read it before you write one. If your fetch tool is not allowed to read it, show the

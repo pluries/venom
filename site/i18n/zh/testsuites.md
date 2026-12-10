@@ -2,9 +2,9 @@
 translates: testsuites
 title: 测试套件
 description: 如何编写测试套件及其测试用例。
-fingerprint: 692000e4f0fd4c5e632c7755229552c8524f88d83321a5f7cb777257e8c3018a
+fingerprint: 27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # 测试套件 {#testsuites}
@@ -64,7 +64,7 @@ testcases:
 
 ### HTTP multipart form {#http-multipart-form}
 
-`multipart_form` 会把请求体作为 `multipart/form-data` 发送。它不能与 `body` 或 `bodyFile` 同时使用。完整的字段列表请参阅 [HTTP executor](https://github.com/ovh/venom/tree/master/executors/http)。
+`multipart_form` 会把请求体作为 `multipart/form-data` 发送。它不能与 `body` 或 `bodyFile` 同时使用。完整的字段列表请参阅 [HTTP executor](https://github.com/pluries/venom/tree/master/executors/http)。
 
 每个键是一个表单字段。值可以是单个字符串，也可以是字符串列表，列表中的每一项都会以同一个字段名各发送一次（例如多文件上传时重复出现的 `files` 部分）。
 

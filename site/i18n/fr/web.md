@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Comment utiliser l'executor Web dans une suite de tests venom.
-fingerprint: d700bc6151e18429c9339fb06ffe6bc6b56b451abd92c6c1328ee3c6cbec08f8
+fingerprint: 17a91879296369554ef1278f4778fc41c3265ade9fd01484560f791dd558b381
 drafted_by: claude
-drafted_on: 2026-11-19
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -603,7 +603,7 @@ Il en va de même pour une URL que le navigateur accepte et que venom ne sait pa
 ```
 
 
-Plus d'informations sur les actions (https://github.com/ovh/venom/tree/master/executors/web/types.go)
+Plus d'informations sur les actions (https://github.com/pluries/venom/tree/master/executors/web/types.go)
 Pour une action, vous pouvez prendre une capture d'écran du navigateur avec la commande suivante : `screenshot: [fileName].png`
 
 ## Simuler des appels réseau {#mock-network-calls}

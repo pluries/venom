@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Items</title>
+</head>
+<body>
+<h1 data-testid="heading">Items</h1>
+<input type="text" data-testid="item-input" placeholder="New item" aria-label="New item">
+<button type="button" data-testid="add-button">Add</button>
+<p data-testid="empty">No items yet</p>
+<ul data-testid="list"></ul>
+<script>
+var input = document.querySelector('[data-testid="item-input"]');
+var list = document.querySelector('[data-testid="list"]');
+var empty = document.querySelector('[data-testid="empty"]');
+document.querySelector('[data-testid="add-button"]').addEventListener('click', function () {
+  if (input.value === '') {
+    return;
+  }
+  var item = document.createElement('li');
+  item.dataset.testid = 'item';
+  item.textContent = input.value;
+  list.appendChild(item);
+  input.value = '';
+  empty.remove();
+});
+</script>
+</body>
+</html>

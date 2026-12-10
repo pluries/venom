@@ -1,0 +1,42 @@
+name: Flutter counter app, find, tap, read
+# The recipe of the Flutter counter app (specs/counter-app/spec.md). Run it with the variables of a platform:
+#   venom run --var-from-file android.vars.yml tests/venom/counter.yml
+# Check it without a device: venom recipe check --specs-dir specs tests/venom
+vars:
+  spec: counter-app
+testcases:
+  - name: US1-AS1 the increment button is found by its accessibility id
+    steps:
+      - type: mobile
+        action: waitFor
+        accessibilityId: Increment
+        syncTimeout: 240
+        assertions:
+          - result.found ShouldBeTrue
+      - type: mobile
+        action: read
+        accessibilityId: Increment
+        assertions:
+          - result.found ShouldBeTrue
+  - name: US1-AS2 the counter shows 1 after one tap
+    steps:
+      - type: mobile
+        action: waitFor
+        accessibilityId: Increment
+        syncTimeout: 240
+        assertions:
+          - result.found ShouldBeTrue
+      - type: mobile
+        action: tap
+        accessibilityId: Increment
+      - type: mobile
+        action: waitFor
+        accessibilityId: "1"
+        assertions:
+          - result.found ShouldBeTrue
+      - type: mobile
+        action: read
+        accessibilityId: "1"
+        attribute: "{{.readattr}}"
+        assertions:
+          - result.value ShouldEqual 1

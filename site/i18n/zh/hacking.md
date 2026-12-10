@@ -2,14 +2,14 @@
 translates: hacking
 title: 参与开发
 description: 如何参与 venom 本身的开发。
-fingerprint: 14fa6d0c590f57d86e6112e8fe3972d3ef1a258de0438f7d48aaaa38eca8425f
+fingerprint: 282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # 参与开发 {#hacking}
 
-[如何编写您自己的 executor？](https://github.com/ovh/venom/tree/master/executors#venom-executor)
+[如何编写您自己的 executor？](https://github.com/pluries/venom/tree/master/executors#venom-executor)
 
 ## 如何编译？ {#how-to-compile}
 ```bash

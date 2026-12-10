@@ -1,13 +1,13 @@
 ---
 translates: examples
 title: Ejemplos
-description: Dos ejemplos ejecutables de una primera suite de Venom Pluries: una API HTTP y un servicio gRPC.
-fingerprint: c368a4530c7e868bc76a3aa3c2c5fbb717ab66100a9bc375fe48d5bd7f42fcd7
+description: Ejemplos ejecutables de suites de Venom Pluries: una API HTTP, un servicio gRPC, una receta web y una receta móvil.
+fingerprint: 32255f72fe5fccb81ce8d535b0b1fbf44d2962758cc8c676adb80982ecaf6683
 drafted_by: claude
-drafted_on: 2026-11-28
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
-Dos pequeños ejemplos muestran cómo es una primera suite de Venom Pluries. Cada uno es su propio módulo de Go con el servicio a probar, una primera suite y un README que explica cómo ejecutarlo. Los datos son inventados.
+Pequeños ejemplos muestran cómo son las suites de Venom Pluries: una primera suite para una API HTTP y para un servicio gRPC, y una receta para una página web y para una app móvil. Cada uno es su propia carpeta con un README que explica cómo ejecutarlo. Los datos son inventados.
 
 ## Una API HTTP {#an-http-api}
 
@@ -34,6 +34,29 @@ $ go run .
 $ venom run tests/venom/first.yml --var grpc_address=127.0.0.1:50051
 ```
 
+## Una receta web {#a-web-recipe}
+
+Una diminuta página web con un título, un campo, un botón Add y una lista, sus cuatro escenarios en una spec y una receta que los prueba con el executor `web`, que se apoya en Playwright. Cada caso de prueba empieza con el id de su escenario. Los elementos se encuentran por id de prueba y la dirección de la página es una variable. Necesita Go y un navegador de Playwright, instalado una vez por máquina. [Abrir el ejemplo en GitHub](https://github.com/pluries/venom/tree/master/examples/web-recipe).
+
+```bash
+$ go run .
+$ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081
+$ venom recipe check --specs-dir specs --coverage items-page tests/venom
+```
+
+La ejecución tardó unos 7 segundos en una máquina. Para probar que la receta puede fallar, cambie un valor esperado en una copia y ejecute la copia; el README explica cómo. La comprobación lista cada escenario como probado.
+
+## Una receta móvil {#a-mobile-recipe}
+
+La receta de la app contador de Flutter, con sus dos escenarios y ejemplos de variables para Android e iOS. El executor `mobile` controla la app mediante un servidor Appium 3. Usted proporciona el servidor, el dispositivo y, para un simulador de iOS, un Mac al que se llega por SSH; venom no instala ni inicia nada de eso. [Abrir el ejemplo en GitHub](https://github.com/pluries/venom/tree/master/examples/mobile-recipe).
+
+```bash
+$ venom recipe check --specs-dir specs --coverage counter-app tests/venom
+$ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
+```
+
+La comprobación no necesita un dispositivo. La receta se ejecutó en iOS 26.5 y Android 14 el 2026-11-18 y no se volvió a ejecutar para este ejemplo.
+
 ## Configurarla en su propio proyecto {#set-it-up-in-your-own-project}
 
-Para que Claude Code escriba una primera suite como estas para su propio servicio, instale la skill `venom-pluries`. La página [Usarlo desde Claude Code](skill.html) explica cómo.
+Para que Claude Code escriba una primera suite como estas para su propio servicio, instale la skill `venom-pluries`. La página [Usarlo desde Claude Code](skill.html) explica cómo. Claude Code también puede comprobar una nueva funcionalidad en la aplicación en ejecución y conservar la comprobación como receta: vea la misma página.

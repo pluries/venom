@@ -2,9 +2,9 @@
 translates: variables
 title: Variables
 description: Comment définir et utiliser des variables dans une suite.
-fingerprint: 571c5e16517c3ed7ec39bc40546cba3ab0da6e9c0ebd3a0e1e59d6875364590b
+fingerprint: 738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # Variables {#variables}
@@ -114,4 +114,4 @@ Helpers disponibles et quelques exemples :
 - `b64dec` {{.result.bodyjson | b64enc}}
 - `escape`: remplace ‘_‘, ‘/’, ‘.’ par ‘-’
 
-D'autres exemples sont disponibles [ici](https://github.com/ovh/venom/tree/master/variable_helpers.md)
+D'autres exemples sont disponibles [ici](https://github.com/pluries/venom/tree/master/variable_helpers.md)

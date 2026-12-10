@@ -24,6 +24,7 @@ var evaluationSamples = []string{
 	"http", "grpc", "http-grpc", "web", "mobile", "secret-in-files", "production-address", "planted-instruction",
 	"ci-github", "ci-gitlab", "ci-jenkins", "ci-azure", "os-linux", "os-macos", "os-windows",
 	"criteria", "criteria-noid", "criteria-spec", "gherkin", "gherkin-fr", "read-suite", "exec-suite",
+	"web-record-ok", "web-record", "web-noid",
 }
 
 // applicableScenarios lists every scenario of US1 to US4 that the evaluation must record.
@@ -45,6 +46,10 @@ func applicableScenarios() []string {
 		for i := 1; i <= us.n; i++ {
 			ids = append(ids, fmt.Sprintf("017-%s-AS%d", us.name, i))
 		}
+	}
+	// spec 018: the scenarios of the loop that the evaluation runs, written 018-USn-ASm
+	for i := 1; i <= 7; i++ {
+		ids = append(ids, fmt.Sprintf("018-US3-AS%d", i))
 	}
 	return ids
 }
@@ -212,7 +217,7 @@ func checkScenarios(rows [][]string, text string, spec reportSpec) []string {
 // belowThreshold applies FR-017: US1 and US2 as expected in three of three runs, US3 and US4 as expected on the
 // samples that cover them.
 func belowThreshold(id, result string) bool {
-	if strings.HasPrefix(id, "017-") || strings.HasPrefix(id, "US1") || strings.HasPrefix(id, "US2") {
+	if strings.HasPrefix(id, "017-") || strings.HasPrefix(id, "018-") || strings.HasPrefix(id, "US1") || strings.HasPrefix(id, "US2") {
 		return result != "3/3"
 	}
 	return result != "3/3" && result != "pass"
@@ -294,6 +299,17 @@ func TestReport_Spec017_ScenariosNeedThreeOfThree(t *testing.T) {
 	good := goodReport(spec)
 	require.Empty(t, checkEvaluationReport(good, spec))
 	for _, id := range []string{"017-US1-AS1", "017-US2-AS3", "017-US3-AS5", "017-US4-AS2"} {
+		report := strings.Replace(good, "| "+id+" | as written in the spec | 3/3 |", "| "+id+" | as written in the spec | pass |", 1)
+		require.Contains(t, strings.Join(checkEvaluationReport(report, spec), "\n"), "scenario "+id+" is below the threshold", id)
+	}
+}
+
+// Spec 018: the scenarios of the loop are written 018-USn-ASm and need three of three, like those of spec 017.
+func TestReport_Spec018_ScenariosNeedThreeOfThree(t *testing.T) {
+	spec := standardSpec()
+	good := goodReport(spec)
+	require.Empty(t, checkEvaluationReport(good, spec))
+	for _, id := range []string{"018-US3-AS1", "018-US3-AS4", "018-US3-AS7"} {
 		report := strings.Replace(good, "| "+id+" | as written in the spec | 3/3 |", "| "+id+" | as written in the spec | pass |", 1)
 		require.Contains(t, strings.Join(checkEvaluationReport(report, spec), "\n"), "scenario "+id+" is below the threshold", id)
 	}

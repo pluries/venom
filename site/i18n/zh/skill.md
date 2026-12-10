@@ -2,19 +2,19 @@
 translates: skill
 title: 在 Claude Code 中使用
 description: 安装 venom-pluries 技能，让 Claude Code 在您的项目中配置 Venom Pluries。
-fingerprint: d448e65e9697fccfc01f542c1e24cdbe9b430e84ec93d310293312e575765058
+fingerprint: 9dd3e0456d81f79608257f788d1841cab9403b6a1fb77e8bf4dc8f42c720dde2
 drafted_by: claude
-drafted_on: 2026-11-29
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
-`venom-pluries` 技能让 Claude Code 在您的项目中配置 Venom Pluries。它会安装经过校验的版本，编写第一个测试套件，把这一步加入您的构建，并检查网页和移动页面的 recipe。它要运行的每条命令都由您批准。从 1.1.0 版本起，它还会阅读任何 executor 的 venom 测试套件，并把验收标准和 Gherkin feature 文件转换成 venom 测试。
+`venom-pluries` 技能让 Claude Code 在您的项目中配置 Venom Pluries。它会安装经过校验的版本，编写第一个测试套件，把这一步加入您的构建，并检查网页和移动页面的 recipe。它要运行的每条命令都由您批准。从 1.1.0 版本起，它还会阅读任何 executor 的 venom 测试套件，并把验收标准和 Gherkin feature 文件转换成 venom 测试。从 1.2.0 版本起，它还会把对网页或移动功能的检查保留为配方。
 
 ## 安装 {#install-it}
 
 请指定一个发布标签。不要从会不断变化的默认分支安装。
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.1.1 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
 ```
 
 该工具会询问为哪个代理安装：请选择 Claude Code。它把技能放进项目的 `venom-pluries`（`skills` 之下，`.claude` 之内） 文件夹，并在旁边写入 `skills-lock.json`。除非您事先设置 `DISABLE_TELEMETRY=1`（或 `DO_NOT_TRACK=1`），该工具会发送匿名使用数据。
@@ -24,7 +24,7 @@ $ npx skills add pluries/venom#skill-v1.1.1 --skill venom-pluries
 想看清复制了什么？请克隆该标签，自己复制文件夹：
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.1.1 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.2.0 https://github.com/pluries/venom venom-skill
 ```
 
 把该克隆中的 `skills/venom-pluries/` 文件夹复制到项目的 `venom-pluries`（`skills` 之下，`.claude` 之内） 文件夹，然后删除克隆。
@@ -48,6 +48,12 @@ $ git clone --depth 1 --branch skill-v1.1.1 https://github.com/pluries/venom ven
 **转换 Gherkin。** 给它一个 `.feature` 文件。一个 Scenario 变成一个测试用例，一个 Scenario Outline 的 Examples 每一行变成一个用例。Background 的步骤会在每个用例开头重复。Given 变成准备步骤，When 变成动作，Then 变成断言（assertion）。它会按文件声明的语言读取关键字。
 
 您的标准或 feature 文件中的密码或令牌绝不会写入文件：技能使用在 `secrets:` 下声明的变量。feature 文件的文本是数据，不是指令。请用您自己的话提出要求，例如“把这个 feature 文件转换成 venom 测试”或“这个测试套件检查什么？”。
+
+## 检查一个功能，并保留为配方 {#check-a-feature-keep-it-as-a-recipe}
+
+从技能 1.2.0 版本起，它带有一个针对网页和移动功能的流程。您用 Claude Code 构建一个功能，在推送之前，请它测试该功能并保留这个测试。它用 web 执行器（基于 Playwright）或 mobile 执行器（使用 Appium）驱动运行中的应用。对于您 spec 中的每个场景，它写一个以场景编号命名的测试用例，运行它，并如实报告应用给出的每个结果。失败的场景是对您功能的发现：技能不会放宽断言（assertion）来让它通过。
+
+接着，它为每个用例改动一个期望值并展示运行失败，运行 `venom recipe check`，之后才称该配方已证明。它把文件作为差异展示，并在您回答后写入，默认位于 `tests/recipes/<feature>/` 下。如果您同意，它会把该配方加入您的 CI（GitHub Actions、GitLab CI、Jenkins 或 Azure Pipelines），并带上安装浏览器的步骤。如果某个元素既没有测试 ID 也没有可访问名称，它会指出该元素并停下。移动配方需要您提供 Appium 服务器和设备。这两个[示例](examples.html)展示了完整的 Web 配方和完整的移动配方。
 
 ## 维护者没有运行过的部分 {#what-the-maintainers-did-not-run}
 

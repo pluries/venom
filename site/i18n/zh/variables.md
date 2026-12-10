@@ -2,9 +2,9 @@
 translates: variables
 title: 变量
 description: 如何在套件中定义和使用变量。
-fingerprint: 571c5e16517c3ed7ec39bc40546cba3ab0da6e9c0ebd3a0e1e59d6875364590b
+fingerprint: 738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # 变量 {#variables}
@@ -105,4 +105,4 @@ step #2: unknown variable(s) "nmae"
 - `b64dec` {{.result.bodyjson | b64enc}}
 - `escape`: 把 ‘_‘、‘/’、‘.’ 替换为 ‘-’
 
-更多示例见[此处](https://github.com/ovh/venom/tree/master/variable_helpers.md)
+更多示例见[此处](https://github.com/pluries/venom/tree/master/variable_helpers.md)

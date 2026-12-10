@@ -601,7 +601,7 @@ So does a URL that the browser accepts and venom cannot read, such as one with a
 ```
 
 
-More information about actions (https://github.com/ovh/venom/tree/master/executors/web/types.go)
+More information about actions (https://github.com/pluries/venom/tree/master/executors/web/types.go)
 For an action, you can take screenshot of browser with following command: `screenshot: [fileName].png`
 
 ## Mock network calls

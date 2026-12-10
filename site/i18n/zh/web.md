@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: 如何在 venom 测试套件中使用 Web executor。
-fingerprint: d700bc6151e18429c9339fb06ffe6bc6b56b451abd92c6c1328ee3c6cbec08f8
+fingerprint: 17a91879296369554ef1278f4778fc41c3265ade9fd01484560f791dd558b381
 drafted_by: claude
-drafted_on: 2026-11-19
+drafted_on: 2026-12-10
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -590,7 +590,7 @@ HTTPS 证书错误默认会被忽略，与该 executor 之前使用的 WebDriver
 ```
 
 
-有关动作的更多信息 (https://github.com/ovh/venom/tree/master/executors/web/types.go)
+有关动作的更多信息 (https://github.com/pluries/venom/tree/master/executors/web/types.go)
 对于动作，您可以用以下命令对浏览器截图：`screenshot: [fileName].png`
 
 ## 模拟网络调用 {#mock-network-calls}
