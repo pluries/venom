@@ -78,6 +78,43 @@ class T9LanguagesTests(unittest.TestCase):
         self.assertRegex(read_real(), r"(?m)^COPY\s+site/\s+site/\s*$")
 
 
+class T10PageImagesTests(unittest.TestCase):
+    """Spec 021 (D-005): a page that shows a picture from the repository outside `site/` needs that picture in the build stage.
+    Builds #24 and #25 of `venom-publish` failed at the image check because the Examples page names
+    `examples/web-recipe/report.png` and the Dockerfile copied no `examples/`: the site build refused the dead link."""
+
+    def repo_images(self) -> set[str]:
+        found = set()
+        pages = [ROOT / "site" / "pages" / "examples.md"] + sorted((ROOT / "site" / "i18n").glob("*/examples.md"))
+        for page in pages:
+            for target in re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
+                resolved = (ROOT / "site" / "pages" / target).resolve()
+                try:
+                    rel = resolved.relative_to(ROOT).as_posix()
+                except ValueError:
+                    continue
+                if not rel.startswith("site/"):
+                    found.add(rel)
+        return found
+
+    def copied_sources(self) -> list[str]:
+        sources = []
+        for line in read_real().splitlines():
+            parts = line.split()
+            if parts and parts[0].upper() == "COPY" and not any(x.startswith("--from") for x in parts):
+                sources.extend(x.rstrip("/") for x in parts[1:-1])
+        return sources
+
+    def test_the_pages_name_at_least_one_repository_image(self):
+        self.assertIn("examples/web-recipe/report.png", self.repo_images())
+
+    def test_every_repository_image_a_page_names_is_copied_into_the_build_stage(self):
+        sources = self.copied_sources()
+        for image in sorted(self.repo_images()):
+            covered = any(image == s or image.startswith(s + "/") for s in sources)
+            self.assertTrue(covered, f"{image} is named by a page but no COPY line of {DOCKERFILE} brings it into the build stage")
+
+
 class T2StagesTests(unittest.TestCase):
     KINDS = ("stages", "copy", "add")
 

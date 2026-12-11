@@ -6,6 +6,7 @@ COPY scripts/ scripts/
 COPY executors/ executors/
 COPY README.md CONTRIBUTING.md LICENSE venom.gif ./
 COPY tests/assertions_operators.yml tests/ranged.yml tests/couchbase.yml tests/imap.yml tests/mongo.yml tests/
+COPY examples/web-recipe/report.png examples/web-recipe/report.png
 COPY deploy/site/nginx.conf deploy/site/nginx.conf
 RUN python3 scripts/build_site.py --out /out
 
