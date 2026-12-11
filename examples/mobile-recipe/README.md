@@ -28,6 +28,17 @@ it names your host, your key and your app. Then, from this folder:
 venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
+## The HTML report
+
+Add `--html-report --output-dir results` to the run command to get a single-file report that you can open in a browser or send to a colleague: the suites, the cases
+with their result and the tabs of each step. The file is `results/test_results.html`, and git ignores the `results` folder.
+
+```bash
+venom run --var-from-file ios.vars.yml tests/venom/counter.yml --html-report --output-dir results
+```
+
+The report needs a run, and the run needs your device, so this example has no screenshot.
+
 ## Check the recipe without a device
 
 The check reads the files; it needs no Appium and no device:

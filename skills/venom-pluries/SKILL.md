@@ -1,13 +1,13 @@
 ---
 name: venom-pluries
-description: Set up Venom Pluries, a command line tool that runs integration tests written in YAML, in the current project. Use when the developer asks to add venom, run API tests with venom (HTTP or gRPC), add venom to CI (GitHub Actions, GitLab CI, Jenkins, Azure Pipelines), write and check web or mobile recipes, check a new web or mobile feature in the running app before pushing and keep the check as a recipe, explain what an existing venom suite checks (a YAML file, often under tests/venom/) and add a test case to it, for any executor, or convert acceptance criteria or Gherkin (BDD feature files) into venom tests. Installs a checked, pinned release, writes a first suite, adds the build step.
+description: Set up Venom Pluries, a command line tool that runs integration tests written in YAML, in the current project. Use when the developer asks to add venom, run API tests with venom (HTTP or gRPC), add venom to CI (GitHub Actions, GitLab CI, Jenkins, Azure Pipelines), write and check web or mobile recipes, check a new web or mobile feature in the running app before pushing and keep the check as a recipe, explain what an existing venom suite checks (a YAML file, often under tests/venom/) and add a test case to it, for any executor, or convert acceptance criteria or Gherkin (BDD feature files) into venom tests. Keeps the steps of a Playwright or Appium run, a Playwright test file or a script as a recipe. Installs a checked, pinned release, writes a first suite, adds the build step.
 ---
 
 # Venom Pluries for your project
 
 | | |
 |---|---|
-| Skill version | 1.2.0 |
+| Skill version | 1.3.0 |
 | Venom version it targets | v1.5.0-pluries.2 |
 | Release repository | pluries/venom |
 | Signer fingerprint (SHA-256) | `42632819c286ec58a829fea06323c5e53772982d7eaff3d2756bd997527a54f2` |
@@ -38,6 +38,9 @@ the developer through Claude Code. Read `references/safety.md` first; its rules 
 7. **Check a feature, keep it as a recipe**: `references/record-recipes.md`. Before the developer pushes a web or mobile feature, check each scenario
    in the running app with the web executor (Playwright) or the mobile executor (Appium), keep each checked scenario as a recipe test case named with its id,
    prove it can fail, run `venom recipe check`, and offer to run it in CI.
+8. **Keep a Playwright or Appium run as a recipe**: `references/convert-automation.md`. When the developer already has the steps, as a session you ran in this
+   conversation or as a Playwright test file, a `codegen` recording or a WebdriverIO or Appium script, convert them to recipe cases named with their ids; what the
+   web and mobile executors cannot do is listed as not converted, never guessed, and nothing of the source is run.
 
 Ask the developer which of these they want; do not do the later steps unasked.
 

@@ -125,3 +125,34 @@ func TestRecord_US4AS3_ReadmeNamesTheExamplesAndTheLoop(t *testing.T) {
 	require.Contains(t, text, "examples/mobile-recipe")
 	requireParagraph(t, text, `check`, `feature`, `recipe`, `before (you )?push`)
 }
+
+// Spec 019, US2-AS1 and US2-AS5 (the fork-links test checks that every example path exists), FR-006: the Examples page has an Angular app section with the commands and the folder of the fork.
+func TestRecord_Spec019_ExamplesPageAngularSection(t *testing.T) {
+	text := readFile(t, filepath.Join(repoRoot(t), "site", "pages", "examples.md"))
+	require.Contains(t, text, "## An Angular app")
+	require.Contains(t, text, "https://github.com/pluries/venom/tree/master/examples/angular-recipe")
+	require.Contains(t, text, "ng serve")
+	require.Contains(t, text, "22.22.3")
+}
+
+// Spec 019, US2-AS2: the five translations carry the section.
+func TestRecord_Spec019_AngularSectionInSixLanguages(t *testing.T) {
+	root := repoRoot(t)
+	for _, lang := range []string{"fr", "de", "it", "es", "zh"} {
+		ex := readFile(t, filepath.Join(root, "site", "i18n", lang, "examples.md"))
+		require.Contains(t, ex, "{#an-angular-app}", lang)
+		require.Contains(t, ex, "examples/angular-recipe", lang)
+		require.Contains(t, ex, "22.22.3", lang)
+	}
+}
+
+// Spec 019, US2-AS3: the README names the example.
+func TestRecord_Spec019_ReadmeNamesTheAngularExample(t *testing.T) {
+	require.Contains(t, readFile(t, filepath.Join(repoRoot(t), "README.md")), "examples/angular-recipe")
+}
+
+// Spec 019, US2-AS4, FR-007: the reference names the Angular example as the model for a single-page app, and adds no other rule (the guard runs on it).
+func TestRecord_Spec019_SkillNamesTheAngularExample(t *testing.T) {
+	text := recordText(t)
+	requireParagraph(t, text, `single-page`, `examples/angular-recipe`, `wait`, `router`)
+}

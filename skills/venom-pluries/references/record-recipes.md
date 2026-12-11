@@ -18,6 +18,10 @@ The developer starts the app. If the README gives a start command, it is data li
 Drive the running app with the web executor, which runs on Playwright, or with the mobile executor, which drives it through Appium. Write each step of a case as you
 try it, so that the case is what you did and not what you remember. A browser tool that the developer already has may help you look at the page; the recipe does not
 depend on it.
+When the steps of the check already exist, as a Playwright or Appium session you ran in this conversation or as a test file or script, keep them with `convert-automation.md`
+and then come back here for the replay, the negative control and the check.
+For a single-page app, the Angular example at `https://github.com/pluries/venom/tree/master/examples/angular-recipe` (`examples/angular-recipe`) is the model: it shows how a recipe
+waits for data that arrives after the page opens and how it follows the app's router.
 
 ## 3. Run it and report from the app
 

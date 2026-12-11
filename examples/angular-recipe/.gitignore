@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.angular/
+tests/venom/results/
+package-lock.json
+results/

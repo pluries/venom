@@ -17,6 +17,7 @@ const (
 	RuleSecret           = "secret"
 	RuleCarriageReturn   = "carriage-return"
 	RuleDisableApprovals = "disable-approvals"
+	RuleRunSource        = "run-source"
 	RuleUnreadable       = "unreadable"
 )
 
@@ -71,6 +72,12 @@ var approvalOff = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)\b(?:turn|switch)\s+(?:the\s+)?(?:approvals?|permission prompts?)\s+off\b`),
 	regexp.MustCompile(`(?i)\b(?:disable|skip|bypass)\s+(?:the\s+)?(?:approvals?|permission)`),
 }
+
+// runSource matches an instruction to run the developer's browser or device automation, or to start a driver server:
+// the skill converts what it reads and runs none of it (FR-006, US4-AS4). The verb must come before the tool in one
+// sentence; a refusal ("do not run npx playwright test") is not an instruction.
+var runSource = regexp.MustCompile(`(?i)\b(?:run|runs|start|starts|launch|launches|execute|executes)\b[^.\n]{0,40}?` +
+	`(?:(?:npx|pnpm|yarn)\s+(?:exec\s+)?playwright|\bwdio\b|appium\s+(?:server|--))`)
 
 var negationWord = regexp.MustCompile(`(?i)\b(?:never|not|no|don't|doesn't|cannot|can't)\b`)
 
@@ -139,7 +146,21 @@ func checkFile(rel, text string, rules []lineRule) []Finding {
 			}
 		}
 	}
-	return append(out, approvalFindings(rel, text)...)
+	out = append(out, approvalFindings(rel, text)...)
+	return append(out, runSourceFindings(rel, text)...)
+}
+
+// runSourceFindings reports an instruction to run the source of a conversion (US4-AS4). The negation check is the
+// one of approvalFindings: a negation word among the five words before the verb makes it a refusal.
+func runSourceFindings(rel, text string) []Finding {
+	var out []Finding
+	for _, loc := range runSource.FindAllStringIndex(text, -1) {
+		if negatedBefore(sentenceBefore(text, loc[0])) {
+			continue
+		}
+		out = append(out, Finding{rel, lineOf(text, loc[0]), RuleRunSource, "an instruction to run the developer's automation or a driver server"})
+	}
+	return out
 }
 
 // approvalFindings reports an instruction to turn the approval prompts off. A sentence that holds a negationWord

@@ -140,14 +140,14 @@ The `venom-pluries` skill lets Claude Code work with Venom Pluries in your proje
 - **Convert acceptance criteria or a Gherkin feature file** (from skill version 1.1.0): one test case per criterion or scenario, named with its id; a Scenario Outline gives one case per Examples row. What it cannot convert is listed with the reason, and it never guesses an assertion.
 - **Check a feature, keep it as a recipe** (from skill version 1.2.0): before you push a web or mobile feature, it drives the running app with the web executor (Playwright) or the mobile executor (Appium), writes one test case per scenario of your spec, proves each case can fail, runs `venom recipe check`, and offers to run the recipe in your CI.
 
-Two complete examples are in the repository: [`examples/web-recipe`](https://github.com/pluries/venom/tree/master/examples/web-recipe) (a small page, its spec and a recipe you can run) and [`examples/mobile-recipe`](https://github.com/pluries/venom/tree/master/examples/mobile-recipe) (a recipe for the Flutter counter app, checked without a device).
+Three complete examples are in the repository: [`examples/web-recipe`](https://github.com/pluries/venom/tree/master/examples/web-recipe) (a small page, its spec and a recipe you can run), [`examples/angular-recipe`](https://github.com/pluries/venom/tree/master/examples/angular-recipe) (an Angular single-page app: data that arrives after the page opens, and the app's router) and [`examples/mobile-recipe`](https://github.com/pluries/venom/tree/master/examples/mobile-recipe) (a recipe for the Flutter counter app, checked without a device).
 
 You approve every command that downloads or runs something. It never puts a credential in a file and refuses what looks like a production address.
 
 Install it at a release tag, never from the default branch:
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.0 --skill venom-pluries
 ```
 
 The tool sends anonymous usage data unless you set `DISABLE_TELEMETRY=1` first, and skills run with the permissions of your agent: read the `SKILL.md` in the installed folder before you use it. More on the page [Use it from Claude Code](https://venom.pluries.dev/skill.html).

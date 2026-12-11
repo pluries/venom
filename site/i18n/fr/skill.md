@@ -2,9 +2,9 @@
 translates: skill
 title: L'utiliser depuis Claude Code
 description: Installez la compétence venom-pluries pour que Claude Code configure Venom Pluries dans votre projet.
-fingerprint: 9dd3e0456d81f79608257f788d1841cab9403b6a1fb77e8bf4dc8f42c720dde2
+fingerprint: 7a409387db4e1c01f5b7322af4ff3af726c7034cd4af263e4e9edbdbaebfe525
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
 La compétence `venom-pluries` permet à Claude Code de configurer Venom Pluries dans votre projet. Elle installe une version vérifiée, écrit une première suite de tests, ajoute l'étape à votre build et vérifie les recettes des pages web et mobiles. Vous approuvez chaque commande qu'elle veut exécuter. Depuis la version 1.1.0, elle lit aussi des suites venom pour n'importe quel executor et convertit des critères d'acceptation et des fichiers Gherkin en tests venom. Depuis la version 1.2.0, elle conserve aussi la vérification d'une fonctionnalité web ou mobile comme recette.
@@ -14,7 +14,7 @@ La compétence `venom-pluries` permet à Claude Code de configurer Venom Pluries
 Indiquez une étiquette de version. N'installez jamais depuis la branche par défaut, qui bouge.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.0 --skill venom-pluries
 ```
 
 L'outil demande pour quel agent installer : choisissez Claude Code. Il place la compétence dans le dossier `venom-pluries` (sous `skills`, dans `.claude`) de votre projet et écrit un fichier `skills-lock.json` à côté. L'outil envoie des données d'usage anonymes, sauf si vous définissez d'abord `DISABLE_TELEMETRY=1` (ou `DO_NOT_TRACK=1`).
@@ -24,7 +24,7 @@ Les compétences s'exécutent avec les droits de votre agent. Lisez le `SKILL.md
 Vous préférez voir ce qui est copié ? Clonez l'étiquette et copiez le dossier vous-même :
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.2.0 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.0 https://github.com/pluries/venom venom-skill
 ```
 
 Copiez le dossier `skills/venom-pluries/` de ce clone dans le dossier `venom-pluries` (sous `skills`, dans `.claude`) de votre projet, puis supprimez le clone.
@@ -54,6 +54,12 @@ Un mot de passe ou un jeton dans vos critères ou dans un fichier feature n'est 
 Depuis la version 1.2.0, la compétence porte une boucle pour les fonctionnalités web et mobiles. Vous construisez une fonctionnalité avec Claude Code et, avant de pousser, vous lui demandez de tester la fonctionnalité et de garder le test. Elle pilote l'application en cours d'exécution avec l'executor web, qui s'appuie sur Playwright, ou avec l'executor mobile, qui utilise Appium. Pour chaque scénario de votre spec, elle écrit un cas de test nommé avec l'identifiant du scénario, l'exécute et rapporte chaque résultat tel que l'application le donne. Un scénario qui échoue est un constat sur votre fonctionnalité : la compétence n'assouplit pas l'assertion pour le faire passer.
 
 Pour chaque cas, elle change ensuite une valeur attendue et montre l'exécution qui échoue, lance `venom recipe check`, et ne déclare la recette prouvée qu'après. Elle montre le fichier comme une différence et l'écrit après votre réponse, par défaut sous `tests/recipes/<feature>/`. Si vous êtes d'accord, elle ajoute la recette à votre CI (GitHub Actions, GitLab CI, Jenkins ou Azure Pipelines), avec l'étape qui installe le navigateur. Si un élément n'a ni identifiant de test ni nom accessible, elle nomme l'élément et s'arrête. Une recette mobile demande un serveur Appium et un appareil que vous fournissez. Les deux [exemples](examples.html) montrent une recette web complète et une recette mobile complète.
+
+## Garder une exécution Playwright ou Appium comme recette {#convert-automation}
+
+À partir de la version 1.3.0, la skill peut partir d'étapes qui existent déjà, pour le web avec Playwright et pour une application mobile avec Appium. Il y a deux sources. La première est une session que Claude Code a menée avec vous : il reprend les étapes de ses propres appels d'outils et des instantanés de page qu'ils ont renvoyés, et écrit un cas de test par scénario de votre spec, dans l'ordre où les étapes ont été jouées. La seconde est un fichier que vous avez déjà : un fichier de test Playwright (`.spec.ts`, `.spec.js` ou Python), un enregistrement `codegen`, ou un script client WebdriverIO ou Appium. Elle lit le fichier et ne l'exécute jamais. Chaque localisateur devient le localisateur correspondant du executor web (rôle, texte, label, placeholder ou test id), ou l'accessibility id du executor mobile, et chaque `expect` devient une assertion sur un résultat lu dans l'application.
+
+Elle ne convertit que ce que les executors web et mobile savent faire. Une route simulée, une fixture de connexion, plusieurs contextes de navigateur, un pincement ou un vrai appareil sont listés comme non convertis, avec la ligne citée et la raison, et ne sont jamais devinés. Un enregistrement n'a pas d'assertion : la skill vous demande donc le résultat attendu. Un test ignoré est listé comme ignoré. Chaque cas est ensuite rejoué, mis en échec une fois et vérifié, comme dans la boucle ci-dessus. Une recette mobile est vérifiée, et son exécution demande votre appareil.
 
 ## Ce que les mainteneurs n'ont pas exécuté {#what-the-maintainers-did-not-run}
 

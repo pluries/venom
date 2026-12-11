@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "examples" / "web-recipe"
 MOBILE = ROOT / "examples" / "mobile-recipe"
+ANGULAR = ROOT / "examples" / "angular-recipe"
 SCENARIO = re.compile(r"\bUS\d+-AS\d+\b")
 VENOM_BIN = os.environ.get("VENOM_BIN")
 
@@ -116,6 +117,134 @@ class MobileRecipeExample(unittest.TestCase):
             self.assertIn(m.group(1), scenarios, name)
 
 
+class AngularRecipeExample(unittest.TestCase):
+    """Spec 019: a recipe for a single-page app (Angular): data that arrives after the page opens, and the app's own router.
+
+    Scenarios: US1-AS1 (the folder, the names, the handles and the waits: the static tests below; the run itself is the maker's,
+    recorded in the README), US1-AS2 (the negative control: the README names it and the run was done 2026-12-10), US1-AS3 (the check:
+    test_spec_019_us1_as3 with VENOM_BIN), US1-AS4 (the README says what was run: test_fr_005)."""
+
+    def test_us1_as1_the_folder_has_the_app_the_spec_the_recipe_and_the_readme(self):
+        for rel in ("package.json", "angular.json", "tsconfig.json", "tsconfig.app.json", ".gitignore", "README.md",
+                    "src/index.html", "src/main.ts", "src/app/app.ts", "src/app/app.routes.ts"):
+            self.assertTrue((ANGULAR / rel).is_file(), rel)
+        self.assertTrue(list((ANGULAR / "specs").glob("*/spec.md")), "a spec of the app")
+        self.assertTrue(recipe_files(ANGULAR), "a recipe in tests/venom")
+        self.assertIn("node_modules", read(ANGULAR / ".gitignore"))
+
+    def test_fr_001_the_app_has_two_routes_and_angular_22(self):
+        routes = read(ANGULAR / "src" / "app" / "app.routes.ts")
+        self.assertRegex(routes, r"path:\s*'tasks'")
+        self.assertRegex(routes, r"path:\s*'about'")
+        package = read(ANGULAR / "package.json")
+        for needle in ('"@angular/core": "^22', '"@angular/router": "^22', '"@angular/build": "^22', '"@angular/cli": "^22'):
+            self.assertIn(needle, package)
+
+    def test_fr_001_the_readme_gives_the_node_version_and_the_commands(self):
+        text = read(ANGULAR / "README.md")
+        for needle in ("22.22.3", "npm install", "ng serve", "venom run", "venom recipe check", "--coverage", "--specs-dir"):
+            self.assertIn(needle, text)
+        self.assertRegex(text.lower(), r"negative control")
+        self.assertRegex(text.lower(), r"change one\s+expected value")
+
+    def test_fr_001_every_case_name_starts_with_a_scenario_id_of_the_spec(self):
+        scenarios = spec_scenarios(ANGULAR)
+        self.assertGreaterEqual(len(scenarios), 6)
+        names = [n for f in recipe_files(ANGULAR) for n in case_names(f)]
+        self.assertEqual(len(names), len(scenarios))
+        for name in names:
+            m = re.match(r"(US\d+-AS\d+)\b", name)
+            self.assertTrue(m, name)
+            self.assertIn(m.group(1), scenarios, name)
+        joined = " ".join(names)
+        for scenario in scenarios:
+            self.assertRegex(joined, rf"\b{scenario}\b")
+
+    def test_fr_002_fr_003_the_recipe_waits_for_data_follows_the_router_and_uses_stable_handles(self):
+        for recipe in recipe_files(ANGULAR):
+            text = read(recipe)
+            self.assertRegex(text, r'(?m)^\s*appUrl:\s*""')
+            self.assertNotRegex(text, r"https?://|localhost|127\.0\.0\.1")
+            self.assertRegex(text, r"waitFor:")
+            self.assertRegex(text, r"syncTimeout:")
+            self.assertRegex(text, r"result\.url\s+ShouldEndWith")
+            self.assertRegex(text, r"result\.title\s+ShouldEqual")
+            self.assertRegex(text, r"historyAction:\s*back")
+            self.assertRegex(text, r"locator:\s*TESTID")
+            self.assertRegex(text, r"locator:\s*ROLE")
+            self.assertNotRegex(text, r"locator:\s*(CSS|XPATH)")
+            self.assertRegex(text, r"(?m)^\s*spec:\s*\S+")
+
+    def test_fr_005_the_readme_says_what_was_run_and_when(self):
+        text = read(ANGULAR / "README.md")
+        self.assertIn("## What was run", text)
+        self.assertRegex(text, r"2026-12-1\d")
+
+    def test_the_example_points_to_nothing_outside_its_own_folder(self):
+        """No absolute path of a machine and no link into another checkout: the folder is public and must stand alone."""
+        machine_path = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]|/home/|/Users/|\.\./")
+        for path in ANGULAR.rglob("*"):
+            if path.is_file() and "node_modules" not in path.parts:
+                text = path.read_text(encoding="utf-8", errors="ignore")
+                self.assertIsNone(machine_path.search(text), str(path.relative_to(ANGULAR)))
+
+
+class HtmlReportInTheExamples(unittest.TestCase):
+    """Spec 021: every example says how to get venom's HTML report, the web recipe README shows a real one, and the page too.
+
+    Scenarios: US1-AS1 (the command in each README), US1-AS2 (each example ignores its results folder), US1-AS3 (the screenshot
+    and its README caption), US1-AS4 and NFR-001 (the file is a small PNG with no text chunk), US2-AS1 and US2-AS2 (the page in six
+    languages), US2-AS3 (a missing image fails the build: test_site_*, the existing rule)."""
+
+    EXAMPLES = ("http-api", "grpc-service", "web-recipe", "angular-recipe", "mobile-recipe")
+    PAGES = ["site/pages/examples.md"] + [f"site/i18n/{lang}/examples.md" for lang in ("fr", "de", "it", "es", "zh")]
+    PNG = ROOT / "examples" / "web-recipe" / "report.png"
+
+    def test_us1_as1_each_readme_gives_the_report_command(self):
+        for name in self.EXAMPLES:
+            text = read(ROOT / "examples" / name / "README.md")
+            for needle in ("--html-report", "--output-dir results", "results/test_results.html"):
+                self.assertIn(needle, text, f"{name}: {needle}")
+
+    def test_us1_as2_each_example_ignores_its_results_folder(self):
+        for name in self.EXAMPLES:
+            lines = [ln.strip() for ln in read(ROOT / "examples" / name / ".gitignore").splitlines()]
+            self.assertIn("results/", lines, name)
+
+    def test_fr_005_no_generated_report_is_committed(self):
+        for name in self.EXAMPLES:
+            self.assertEqual([], list((ROOT / "examples" / name).rglob("test_results*")), name)
+            self.assertFalse((ROOT / "examples" / name / "results").exists(), name)
+
+    def test_us1_as3_the_web_readme_shows_the_screenshot_with_version_and_date(self):
+        text = read(ROOT / "examples" / "web-recipe" / "README.md")
+        self.assertRegex(text, r"!\[[^\]]+\]\(report\.png\)")
+        self.assertRegex(text, r"v1\.5\.0-pluries\.\d")
+        self.assertRegex(text, r"2026-12-\d\d")
+        self.assertIn("neutral folder", text)
+        self.assertTrue(self.PNG.is_file())
+
+    def test_us1_as4_and_nfr_001_the_screenshot_is_a_small_png_with_no_text_chunk(self):
+        data = self.PNG.read_bytes()
+        self.assertEqual(b"\x89PNG\r\n\x1a\n", data[:8])
+        self.assertLessEqual(len(data), 200_000)
+        width = int.from_bytes(data[16:20], "big")
+        self.assertGreaterEqual(width, 1000)
+        for chunk in (b"tEXt", b"iTXt", b"zTXt"):
+            self.assertNotIn(chunk, data)
+
+    def test_us2_as1_and_as2_the_page_has_the_section_in_six_languages(self):
+        for rel in self.PAGES:
+            text = read(ROOT / rel)
+            if rel == "site/pages/examples.md":
+                self.assertIn("## The HTML report", text, rel)
+            else:
+                self.assertIn("{#the-html-report}", text, rel)
+            self.assertIn("--html-report", text, rel)
+            self.assertIn("test_results.html", text, rel)
+            self.assertRegex(text, r"!\[[^\]]+\]\([./]*examples/web-recipe/report\.png\)", rel)
+
+
 @unittest.skipUnless(VENOM_BIN and Path(VENOM_BIN).is_file(), "set VENOM_BIN to a venom executable to run the checks")
 class RecipeCheckOnTheExamples(unittest.TestCase):
     def run_check(self, folder, spec):
@@ -135,6 +264,14 @@ class RecipeCheckOnTheExamples(unittest.TestCase):
         result = subprocess.run([VENOM_BIN, "recipe", "check", "--specs-dir", "specs", "tests/venom"], cwd=MOBILE,
                                 capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, spec + result.stdout + result.stderr)
+
+    def test_spec_019_us1_as3_the_angular_recipe_is_clean_and_every_scenario_is_proven(self):
+        spec = next((ANGULAR / "specs").glob("*/spec.md")).parent.name
+        result = self.run_check(ANGULAR, spec)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("not proven", result.stdout)
+        for scenario in spec_scenarios(ANGULAR):
+            self.assertIn(f"{scenario} proven", result.stdout)
 
     def test_us1_as4_a_case_with_an_id_the_spec_does_not_have_is_reported(self):
         import shutil

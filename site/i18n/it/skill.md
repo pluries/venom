@@ -2,9 +2,9 @@
 translates: skill
 title: Usarla da Claude Code
 description: Installate la skill venom-pluries perché Claude Code configuri Venom Pluries nel vostro progetto.
-fingerprint: 9dd3e0456d81f79608257f788d1841cab9403b6a1fb77e8bf4dc8f42c720dde2
+fingerprint: 7a409387db4e1c01f5b7322af4ff3af726c7034cd4af263e4e9edbdbaebfe525
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
 La skill `venom-pluries` permette a Claude Code di configurare Venom Pluries nel vostro progetto. Installa una versione verificata, scrive una prima suite di test, aggiunge il passaggio alla vostra build e controlla le ricette per le pagine web e mobili. Voi approvate ogni comando che vuole eseguire. Dalla versione 1.1.0 legge anche suite venom per qualsiasi executor e converte criteri di accettazione e file Gherkin in test venom. Dalla versione 1.2.0 conserva anche la verifica di una funzionalità web o mobile come ricetta.
@@ -14,7 +14,7 @@ La skill `venom-pluries` permette a Claude Code di configurare Venom Pluries nel
 Indicate un tag di versione. Non installate mai dal ramo predefinito, che si muove.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.0 --skill venom-pluries
 ```
 
 Lo strumento chiede per quale agente installare: scegliete Claude Code. Mette la skill nella cartella `venom-pluries` (sotto `skills`, dentro `.claude`) del vostro progetto e scrive accanto un file `skills-lock.json`. Lo strumento invia dati d'uso anonimi, a meno che prima non impostiate `DISABLE_TELEMETRY=1` (oppure `DO_NOT_TRACK=1`).
@@ -24,7 +24,7 @@ Le skill girano con i permessi del vostro agente. Leggete il `SKILL.md` della ca
 Preferite vedere cosa viene copiato? Clonate il tag e copiate la cartella voi stessi:
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.2.0 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.0 https://github.com/pluries/venom venom-skill
 ```
 
 Copiate la cartella `skills/venom-pluries/` di quel clone nella cartella `venom-pluries` (sotto `skills`, dentro `.claude`) del vostro progetto, poi eliminate il clone.
@@ -54,6 +54,12 @@ Una password o un token nei vostri criteri o in un file feature non viene mai sc
 Dalla versione 1.2.0 la skill porta un ciclo per le funzionalità web e mobile. Costruite una funzionalità con Claude Code e, prima di fare push, gli chiedete di testarla e di tenere il test. Pilota l'applicazione in esecuzione con l'executor web, che si basa su Playwright, o con l'executor mobile, che usa Appium. Per ogni scenario della vostra spec scrive un caso di test, chiamato con l'id dello scenario, lo esegue e riporta ogni risultato così come lo dà l'applicazione. Uno scenario che fallisce è un rilievo sulla vostra funzionalità: la skill non allenta l'assertion per farla passare.
 
 Per ogni caso cambia poi un valore atteso e mostra l'esecuzione che fallisce, esegue `venom recipe check` e solo dopo dichiara provata la ricetta. Mostra il file come differenza e lo scrive dopo la vostra risposta, per impostazione predefinita sotto `tests/recipes/<feature>/`. Se siete d'accordo, aggiunge la ricetta alla vostra CI (GitHub Actions, GitLab CI, Jenkins o Azure Pipelines), con il passo che installa il browser. Se un elemento non ha né un id di test né un nome accessibile, nomina l'elemento e si ferma. Una ricetta mobile richiede un server Appium e un dispositivo che fornite voi. I due [esempi](examples.html) mostrano una ricetta web completa e una ricetta mobile completa.
+
+## Conservare un'esecuzione Playwright o Appium come ricetta {#convert-automation}
+
+Dalla versione 1.3.0 la skill può partire da passi che esistono già, per il web con Playwright e per un'app mobile con Appium. Ci sono due fonti. La prima è una sessione che Claude Code ha svolto con voi: prende i passi dalle proprie chiamate di strumento e dagli snapshot di pagina che hanno restituito, e scrive un caso di test per ogni scenario della vostra spec, nell'ordine in cui i passi sono stati eseguiti. La seconda è un file che avete già: un file di test Playwright (`.spec.ts`, `.spec.js` o Python), una registrazione `codegen`, oppure uno script client WebdriverIO o Appium. Legge il file e non lo esegue mai. Ogni locatore diventa il locatore corrispondente del executor web (ruolo, testo, label, placeholder o test id), o l'accessibility id del executor mobile, e ogni `expect` diventa una assertion su un risultato letto dall'app.
+
+Converte solo ciò che gli executor web e mobile sanno fare. Una route simulata, una fixture di accesso, più contesti del browser, un pinch o un dispositivo reale sono elencati come non convertiti, con la riga citata e il motivo, e non vengono mai indovinati. Una registrazione non ha assertion, quindi la skill vi chiede il risultato atteso. Un test saltato è elencato come saltato. Ogni caso viene poi rieseguito, fatto fallire una volta e controllato, come nel ciclo qui sopra. Una ricetta mobile viene controllata, e l'esecuzione richiede il vostro dispositivo.
 
 ## Cosa i manutentori non hanno eseguito {#what-the-maintainers-did-not-run}
 

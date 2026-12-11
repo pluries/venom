@@ -1,13 +1,13 @@
 ---
 translates: examples
 title: Beispiele
-description: Lauffähige Beispiele für Venom-Pluries-Suiten: eine HTTP-API, ein gRPC-Dienst, ein Web-Rezept und ein Mobil-Rezept.
-fingerprint: 32255f72fe5fccb81ce8d535b0b1fbf44d2962758cc8c676adb80982ecaf6683
+description: Lauffähige Beispiele für Venom-Pluries-Suiten: eine HTTP-API, ein gRPC-Dienst, ein Web-Rezept, ein Rezept für eine Angular-App und ein Mobil-Rezept.
+fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
-Kleine Beispiele zeigen, wie Venom-Pluries-Suiten aussehen: eine erste Suite für eine HTTP-API und für einen gRPC-Dienst sowie ein Rezept für eine Webseite und für eine mobile App. Jedes ist ein eigener Ordner mit einer README, die erklärt, wie man es ausführt. Die Daten sind erfunden.
+Kleine Beispiele zeigen, wie Venom-Pluries-Suiten aussehen: eine erste Suite für eine HTTP-API und für einen gRPC-Dienst sowie ein Rezept für eine Webseite, für eine Angular-Single-Page-App und für eine mobile App. Jedes ist ein eigener Ordner mit einer README, die erklärt, wie man es ausführt. Die Daten sind erfunden.
 
 ## Eine HTTP-API {#an-http-api}
 
@@ -46,6 +46,19 @@ $ venom recipe check --specs-dir specs --coverage items-page tests/venom
 
 Der Lauf dauerte auf einer Maschine etwa 7 Sekunden. Um zu beweisen, dass das Rezept fehlschlagen kann, ändern Sie in einer Kopie einen erwarteten Wert und führen die Kopie aus; die README erklärt wie. Die Prüfung listet jedes Szenario als bewiesen.
 
+## Eine Angular-App {#an-angular-app}
+
+Eine kleine Angular-Single-Page-App mit zwei Routen und einer Aufgabenliste, die nach dem Öffnen der Seite eintrifft, ihre sechs Szenarien in einer Spec und ein Rezept, das sie beweist. Der Inhalt wird im Browser gezeichnet, daher wartet das Rezept mit `waitFor` auf die Daten, findet Elemente über Rolle, zugänglichen Namen und Test-Kennung, folgt dem Router der App, prüft Adresse und Titel und geht in der Historie zurück. Sie brauchen Node 22.22.3 oder neuer, wie es die Angular-22-Befehlszeile verlangt, und einen Playwright-Browser. [Das Beispiel auf GitHub öffnen](https://github.com/pluries/venom/tree/master/examples/angular-recipe).
+
+```bash
+$ npm install
+$ npx ng serve
+$ venom run tests/venom/tasks-app.yml --var appUrl=http://127.0.0.1:4200
+$ venom recipe check --specs-dir specs --coverage tasks-app tests/venom
+```
+
+Jeder der sechs Fälle ist an seiner eigenen negativen Kontrolle gescheitert, und die Prüfung listet jedes Szenario als bewiesen. Die README sagt, was ausgeführt wurde und an welchem Datum.
+
 ## Ein Mobil-Rezept {#a-mobile-recipe}
 
 Das Rezept der Flutter-Zähler-App, mit seinen zwei Szenarien und Variablenbeispielen für Android und iOS. Der Executor `mobile` steuert die App über einen Appium-3-Server. Sie stellen den Server, das Gerät und für einen iOS-Simulator einen per SSH erreichten Mac bereit; venom installiert und startet nichts davon. [Das Beispiel auf GitHub öffnen](https://github.com/pluries/venom/tree/master/examples/mobile-recipe).
@@ -56,6 +69,18 @@ $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
 Die Prüfung braucht kein Gerät. Das Rezept lief am 2026-11-18 auf iOS 26.5 und Android 14 und wurde für dieses Beispiel nicht erneut ausgeführt.
+
+## Der HTML-Bericht {#the-html-report}
+
+Venom kann sein Ergebnis in eine einzige HTML-Datei schreiben. Hängen Sie `--html-report --output-dir results` an den Startbefehl an und öffnen Sie `results/test_results.html` in einem Browser: links die Suiten, daneben die Fälle mit ihrem Ergebnis und die Reiter jedes Schritts. Eine einzelne Datei lässt sich leicht an Kollegen schicken oder mit einem Build aufbewahren. Die Hilfe von `--format` führt ihn nicht auf, und `--format html` wird abgelehnt: Der Bericht hat einen eigenen Schalter.
+
+```bash
+$ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081 --html-report --output-dir results
+```
+
+![Der HTML-Bericht des Web-Rezepts: vier Fälle, alle bestanden](../../examples/web-recipe/report.png)
+
+Das ist der Bericht des Web-Rezepts oben, aufgenommen am 2026-12-11 aus einem neutralen Ordner.
 
 ## In Ihrem eigenen Projekt einrichten {#set-it-up-in-your-own-project}
 

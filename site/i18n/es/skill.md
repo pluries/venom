@@ -2,9 +2,9 @@
 translates: skill
 title: Usarlo desde Claude Code
 description: Instale la skill venom-pluries para que Claude Code configure Venom Pluries en su proyecto.
-fingerprint: 9dd3e0456d81f79608257f788d1841cab9403b6a1fb77e8bf4dc8f42c720dde2
+fingerprint: 7a409387db4e1c01f5b7322af4ff3af726c7034cd4af263e4e9edbdbaebfe525
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
 La skill `venom-pluries` permite que Claude Code configure Venom Pluries en su proyecto. Instala una versión verificada, escribe un primer conjunto de pruebas, añade el paso a su build y comprueba las recetas de páginas web y móviles. Usted aprueba cada comando que quiera ejecutar. Desde la versión 1.1.0 también lee suites de venom para cualquier executor y convierte criterios de aceptación y archivos Gherkin en pruebas de venom. Desde la versión 1.2.0 también conserva la comprobación de una funcionalidad web o móvil como receta.
@@ -14,7 +14,7 @@ La skill `venom-pluries` permite que Claude Code configure Venom Pluries en su p
 Indique una etiqueta de versión. No instale nunca desde la rama por defecto, que cambia.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.0 --skill venom-pluries
 ```
 
 La herramienta pregunta para qué agente instalar: elija Claude Code. Coloca la skill en la carpeta `venom-pluries` (bajo `skills`, dentro de `.claude`) de su proyecto y escribe al lado un archivo `skills-lock.json`. La herramienta envía datos de uso anónimos, salvo que antes defina `DISABLE_TELEMETRY=1` (o `DO_NOT_TRACK=1`).
@@ -24,7 +24,7 @@ Las skills se ejecutan con los permisos de su agente. Lea el `SKILL.md` de la ca
 ¿Prefiere ver qué se copia? Clone la etiqueta y copie la carpeta usted mismo:
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.2.0 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.0 https://github.com/pluries/venom venom-skill
 ```
 
 Copie la carpeta `skills/venom-pluries/` de ese clon en la carpeta `venom-pluries` (bajo `skills`, dentro de `.claude`) de su proyecto y borre el clon.
@@ -54,6 +54,12 @@ Una contraseña o un token en sus criterios o en un archivo feature nunca se esc
 Desde la versión 1.2.0, la skill lleva un ciclo para funcionalidades web y móviles. Usted construye una funcionalidad con Claude Code y, antes de hacer push, le pide que la pruebe y conserve la prueba. Controla la aplicación en ejecución con el executor web, que se apoya en Playwright, o con el executor móvil, que usa Appium. Para cada escenario de su spec escribe un caso de prueba, nombrado con el id del escenario, lo ejecuta e informa de cada resultado tal como lo da la aplicación. Un escenario que falla es un hallazgo sobre su funcionalidad: la skill no relaja la assertion para que pase.
 
 Para cada caso cambia después un valor esperado y muestra la ejecución que falla, ejecuta `venom recipe check` y solo entonces da la receta por probada. Muestra el archivo como una diferencia y lo escribe tras su respuesta, por defecto bajo `tests/recipes/<feature>/`. Si está de acuerdo, añade la receta a su CI (GitHub Actions, GitLab CI, Jenkins o Azure Pipelines), con el paso que instala el navegador. Si un elemento no tiene ni id de prueba ni nombre accesible, nombra el elemento y se detiene. Una receta móvil necesita un servidor Appium y un dispositivo que usted proporciona. Los dos [ejemplos](examples.html) muestran una receta web completa y una receta móvil completa.
+
+## Conservar una ejecución de Playwright o Appium como receta {#convert-automation}
+
+Desde la versión 1.3.0 la skill puede partir de pasos que ya existen, para la web con Playwright y para una app móvil con Appium. Hay dos fuentes. La primera es una sesión que Claude Code realizó con usted: toma los pasos de sus propias llamadas de herramienta y de las instantáneas de página que devolvieron, y escribe un caso de prueba por cada escenario de su spec, en el orden en que se ejecutaron los pasos. La segunda es un archivo que ya tiene: un archivo de prueba de Playwright (`.spec.ts`, `.spec.js` o Python), una grabación `codegen`, o un script cliente de WebdriverIO o Appium. Lee el archivo y nunca lo ejecuta. Cada localizador pasa a ser el localizador correspondiente del executor web (rol, texto, label, placeholder o test id), o el accessibility id del executor móvil, y cada `expect` pasa a ser una assertion sobre un resultado leído de la app.
+
+Solo convierte lo que los executors web y móvil pueden hacer. Una ruta simulada, una fixture de inicio de sesión, varios contextos de navegador, un pellizco o un dispositivo real se listan como no convertidos, con la línea citada y el motivo, y nunca se adivinan. Una grabación no tiene assertions, así que la skill le pide el resultado esperado. Una prueba omitida se lista como omitida. Después cada caso se repite, se hace fallar una vez y se comprueba, como en el bucle de arriba. Una receta móvil se comprueba, y la ejecución necesita su dispositivo.
 
 ## Lo que los mantenedores no ejecutaron {#what-the-maintainers-did-not-run}
 

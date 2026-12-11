@@ -5,7 +5,7 @@ The `venom-pluries` skill lets Claude Code set Venom Pluries up in your project.
 Name a release tag. Never install from the moving default branch.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.2.0 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.0 --skill venom-pluries
 ```
 
 The tool asks which agent to install for; choose Claude Code. It puts the skill in the `venom-pluries` (under `skills`, inside `.claude`) folder of your project and writes a `skills-lock.json` next to it. The tool sends anonymous usage data unless you set `DISABLE_TELEMETRY=1` (or `DO_NOT_TRACK=1`) first.
@@ -15,7 +15,7 @@ Skills run with the permissions of your agent. Read the `SKILL.md` in the instal
 Prefer to see what is copied? Clone the tag and copy the folder yourself:
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.2.0 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.0 https://github.com/pluries/venom venom-skill
 ```
 
 Copy the `skills/venom-pluries/` folder of that clone into the `venom-pluries` (under `skills`, inside `.claude`) folder of your project, then delete the clone.
@@ -45,6 +45,12 @@ A password or a token in your criteria or in a feature file is never written to 
 From skill version 1.2.0 the skill carries a loop for web and mobile features. You build a feature with Claude Code, and before you push you ask it to test the feature and keep the test. It drives the running app with the web executor, which runs on Playwright, or with the mobile executor, which uses Appium. For each scenario of your spec it writes one test case, named with the id of the scenario, runs it, and reports each result from the app. A scenario that fails is a finding about your feature: the skill does not loosen the assertion to make it pass.
 
 For each case it then changes one expected value and shows the run failing, runs `venom recipe check`, and only then calls the recipe proven. It shows the file as a difference and writes it after your answer, by default under `tests/recipes/<feature>/`. If you agree, it adds the recipe to your CI (GitHub Actions, GitLab CI, Jenkins or Azure Pipelines), with the step that installs the browser. If an element has no test id or accessible name, it names the element and stops. A mobile recipe needs an Appium server and a device that you provide. The two [examples](examples.html) show a whole web recipe and a whole mobile recipe.
+
+## Keep a Playwright or Appium run as a recipe {#convert-automation}
+
+From skill version 1.3.0 the skill can start from steps that already exist, for the web with Playwright and for a mobile app with Appium. There are two sources. The first is a session that Claude Code ran with you: it takes the steps from its own tool calls and from the page snapshots they returned, and writes one test case for each scenario of your spec, in the order the steps ran. The second is a file you already have: a Playwright test file (`.spec.ts`, `.spec.js` or Python), a `codegen` recording, or a WebdriverIO or Appium client script. It reads the file and never runs it. Each locator becomes the matching role, text, label, placeholder or test id locator of the web executor, or the accessibility id of the mobile executor, and each `expect` becomes an assertion on a result read from the app.
+
+It converts only what the web and mobile executors can do. A mocked route, a login fixture, several browser contexts, a pinch or a real device is listed as not converted, with the quoted line and the reason, and is never guessed. A recording has no assertions, so the skill asks you for the expected result. A skipped test is listed as skipped. Each case is then replayed, made to fail once and checked, as in the loop above. A mobile recipe is checked, and the run needs your device.
 
 ## What the maintainers did not run
 

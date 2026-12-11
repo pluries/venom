@@ -1,13 +1,13 @@
 ---
 translates: examples
 title: Ejemplos
-description: Ejemplos ejecutables de suites de Venom Pluries: una API HTTP, un servicio gRPC, una receta web y una receta móvil.
-fingerprint: 32255f72fe5fccb81ce8d535b0b1fbf44d2962758cc8c676adb80982ecaf6683
+description: Ejemplos ejecutables de suites de Venom Pluries: una API HTTP, un servicio gRPC, una receta web, una receta de app Angular y una receta móvil.
+fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
-Pequeños ejemplos muestran cómo son las suites de Venom Pluries: una primera suite para una API HTTP y para un servicio gRPC, y una receta para una página web y para una app móvil. Cada uno es su propia carpeta con un README que explica cómo ejecutarlo. Los datos son inventados.
+Pequeños ejemplos muestran cómo son las suites de Venom Pluries: una primera suite para una API HTTP y para un servicio gRPC, y una receta para una página web, para una app Angular de una sola página y para una app móvil. Cada uno es su propia carpeta con un README que explica cómo ejecutarlo. Los datos son inventados.
 
 ## Una API HTTP {#an-http-api}
 
@@ -46,6 +46,19 @@ $ venom recipe check --specs-dir specs --coverage items-page tests/venom
 
 La ejecución tardó unos 7 segundos en una máquina. Para probar que la receta puede fallar, cambie un valor esperado en una copia y ejecute la copia; el README explica cómo. La comprobación lista cada escenario como probado.
 
+## Una app Angular {#an-angular-app}
+
+Una pequeña app Angular de una sola página con dos rutas y una lista de tareas que llega después de abrir la página, sus seis escenarios en una spec y una receta que los prueba. El contenido se dibuja en el navegador, así que la receta espera los datos con `waitFor`, encuentra los elementos por rol, nombre accesible e id de prueba, sigue el enrutador de la app, comprueba la dirección y el título y vuelve atrás en el historial. Necesita Node 22.22.3 o posterior, como exige la línea de comandos de Angular 22, y un navegador de Playwright. [Abrir el ejemplo en GitHub](https://github.com/pluries/venom/tree/master/examples/angular-recipe).
+
+```bash
+$ npm install
+$ npx ng serve
+$ venom run tests/venom/tasks-app.yml --var appUrl=http://127.0.0.1:4200
+$ venom recipe check --specs-dir specs --coverage tasks-app tests/venom
+```
+
+Cada uno de los seis casos falló en su propio control negativo, y la comprobación lista cada escenario como probado. El README dice qué se ejecutó y en qué fecha.
+
 ## Una receta móvil {#a-mobile-recipe}
 
 La receta de la app contador de Flutter, con sus dos escenarios y ejemplos de variables para Android e iOS. El executor `mobile` controla la app mediante un servidor Appium 3. Usted proporciona el servidor, el dispositivo y, para un simulador de iOS, un Mac al que se llega por SSH; venom no instala ni inicia nada de eso. [Abrir el ejemplo en GitHub](https://github.com/pluries/venom/tree/master/examples/mobile-recipe).
@@ -56,6 +69,18 @@ $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
 La comprobación no necesita un dispositivo. La receta se ejecutó en iOS 26.5 y Android 14 el 2026-11-18 y no se volvió a ejecutar para este ejemplo.
+
+## El informe HTML {#the-html-report}
+
+Venom puede escribir su resultado en un solo archivo HTML. Añada `--html-report --output-dir results` al comando de ejecución y abra `results/test_results.html` en un navegador: las suites a la izquierda, los casos con su resultado y las pestañas de cada paso. Un solo archivo es fácil de enviar a un colega o de guardar con una compilación. La ayuda de `--format` no lo lista y `--format html` se rechaza: el informe tiene su propia opción.
+
+```bash
+$ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081 --html-report --output-dir results
+```
+
+![El informe HTML de la receta web: cuatro casos, todos superados](../../examples/web-recipe/report.png)
+
+Este es el informe de la receta web de arriba, tomado el 2026-12-11 desde una carpeta neutra.
 
 ## Configurarla en su propio proyecto {#set-it-up-in-your-own-project}
 

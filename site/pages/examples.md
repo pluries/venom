@@ -1,4 +1,4 @@
-Small examples show what Venom Pluries suites look like: a first suite for an HTTP API and for a gRPC service, and a recipe for a web page and for a mobile app. Each one is its own folder with a README that says how to run it. The data in them is made up.
+Small examples show what Venom Pluries suites look like: a first suite for an HTTP API and for a gRPC service, and a recipe for a web page, for an Angular single-page app and for a mobile app. Each one is its own folder with a README that says how to run it. The data in them is made up.
 
 ## An HTTP API
 
@@ -37,6 +37,19 @@ $ venom recipe check --specs-dir specs --coverage items-page tests/venom
 
 The run took about 7 seconds on one machine. To prove that the recipe can fail, change one expected value in a copy and run the copy; the README says how. The check lists every scenario as proven.
 
+## An Angular app
+
+A small Angular single-page app with two routes and a task list that arrives after the page opens, its six scenarios in a spec, and a recipe that proves them. The content is drawn in the browser, so the recipe waits for the data with `waitFor`, finds elements by role, accessible name and test id, follows the app's own router and asserts on the address and the title, and goes back in the history. You need Node 22.22.3 or newer, which the Angular 22 command line requires, and a Playwright browser. [Open the example on GitHub](https://github.com/pluries/venom/tree/master/examples/angular-recipe).
+
+```bash
+$ npm install
+$ npx ng serve
+$ venom run tests/venom/tasks-app.yml --var appUrl=http://127.0.0.1:4200
+$ venom recipe check --specs-dir specs --coverage tasks-app tests/venom
+```
+
+Each of the six cases failed on its own negative control, and the check lists every scenario as proven. The README says what was run and on what date.
+
 ## A mobile recipe
 
 The recipe of the Flutter counter app, with its two scenarios and variable examples for Android and iOS. The `mobile` executor drives the app through an Appium 3 server. You provide the server, the device and, for an iOS simulator, a Mac reached over SSH; venom installs and starts none of it. [Open the example on GitHub](https://github.com/pluries/venom/tree/master/examples/mobile-recipe).
@@ -47,6 +60,18 @@ $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
 The check needs no device. The recipe was run on iOS 26.5 and Android 14 on 2026-11-18, and was not run again for this example.
+
+## The HTML report
+
+Venom can write its result as one HTML file. Add `--html-report --output-dir results` to the run command and open `results/test_results.html` in a browser: the suites on the left, the cases with their result and the tabs of each step. One file is easy to send to a colleague or to keep with a build. The `--format` help does not list it, and `--format html` is refused: the report has its own flag.
+
+```bash
+$ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081 --html-report --output-dir results
+```
+
+![The HTML report of the web recipe: four cases, all passing](../../examples/web-recipe/report.png)
+
+This is the report of the web recipe above, taken on 2026-12-11 from a neutral folder.
 
 ## Set it up in your own project
 

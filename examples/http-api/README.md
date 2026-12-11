@@ -17,3 +17,12 @@ venom run tests/venom/first.yml --var base_url=http://127.0.0.1:8080
 The suite takes the address and the token as variables, declares the token under `secrets:` so reports hide it, and uses only
 read calls. `.venomrc` turns on `strict_variables`, so a typo in a variable name fails the step. The token here is a made-up
 value for the example; never write a real credential into a suite.
+
+## The HTML report
+
+Add `--html-report --output-dir results` to the run command to get a single-file report that you can open in a browser or send to a colleague: the suites, the cases
+with their result and the tabs of each step. The file is `results/test_results.html`, and git ignores the `results` folder.
+
+```bash
+venom run tests/venom/first.yml --var base_url=http://127.0.0.1:8080 --html-report --output-dir results
+```

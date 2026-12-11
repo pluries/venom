@@ -1,13 +1,13 @@
 ---
 translates: examples
 title: 示例
-description: Venom Pluries 测试套件的可运行示例：一个 HTTP API、一个 gRPC 服务、一个 Web 配方和一个移动配方。
-fingerprint: 32255f72fe5fccb81ce8d535b0b1fbf44d2962758cc8c676adb80982ecaf6683
+description: Venom Pluries 测试套件的可运行示例：一个 HTTP API、一个 gRPC 服务、一个 Web 配方、一个 Angular 应用配方和一个移动配方。
+fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
-几个小示例展示了 Venom Pluries 测试套件的样子：针对 HTTP API 和 gRPC 服务的第一个测试套件，以及针对网页和移动应用的配方。每个示例都是独立的文件夹，附带说明运行方法的 README。其中的数据都是虚构的。
+几个小示例展示了 Venom Pluries 测试套件的样子：针对 HTTP API 和 gRPC 服务的第一个测试套件，以及针对网页、Angular 单页应用和移动应用的配方。每个示例都是独立的文件夹，附带说明运行方法的 README。其中的数据都是虚构的。
 
 ## 一个 HTTP API {#an-http-api}
 
@@ -36,7 +36,7 @@ $ venom run tests/venom/first.yml --var grpc_address=127.0.0.1:50051
 
 ## 一个 Web 配方 {#a-web-recipe}
 
-一个很小的网页，有标题、输入框、Add 按钮和列表，它的四个场景写在一份 spec 中，还有一个用 `web` 执行器（基于 Playwright）证明它们的配方。每个测试用例都以其场景的编号开头。元素通过测试 ID 查找，页面地址是一个变量。您需要 Go 和 Playwright 浏览器，每台机器安装一次。[在 GitHub 上打开示例](https://github.com/pluries/venom/tree/master/examples/web-recipe)。
+一个很小的网页，有标题、输入框、Add 按钮和列表，它的四个场景写在一份 spec 中，还有一个用 `web` executor（基于 Playwright）证明它们的配方。每个测试用例都以其场景的编号开头。元素通过测试 ID 查找，页面地址是一个变量。您需要 Go 和 Playwright 浏览器，每台机器安装一次。[在 GitHub 上打开示例](https://github.com/pluries/venom/tree/master/examples/web-recipe)。
 
 ```bash
 $ go run .
@@ -46,9 +46,22 @@ $ venom recipe check --specs-dir specs --coverage items-page tests/venom
 
 运行在一台机器上用了约 7 秒。要证明配方会失败，请在副本中改动一个期望值并运行该副本；README 说明了方法。检查会把每个场景列为已证明。
 
+## 一个 Angular 应用 {#an-angular-app}
+
+一个小型 Angular 单页应用，有两条路由和一个在页面打开后才到达的任务列表，它的六个场景写在一份 spec 中，还有证明它们的配方。内容在浏览器中绘制，因此配方用 `waitFor` 等待数据，按角色、可访问名称和测试 ID 查找元素，跟随应用自己的路由器，并断言地址和标题，还会在历史记录中后退。您需要 Node 22.22.3 或更新版本（Angular 22 命令行要求），以及 Playwright 浏览器。[在 GitHub 上打开示例](https://github.com/pluries/venom/tree/master/examples/angular-recipe)。
+
+```bash
+$ npm install
+$ npx ng serve
+$ venom run tests/venom/tasks-app.yml --var appUrl=http://127.0.0.1:4200
+$ venom recipe check --specs-dir specs --coverage tasks-app tests/venom
+```
+
+六个用例中的每一个都在自己的反向对照中失败了，检查会把每个场景列为已证明。README 说明了运行了什么以及日期。
+
 ## 一个移动配方 {#a-mobile-recipe}
 
-Flutter 计数器应用的配方，包含它的两个场景以及 Android 和 iOS 的变量示例。`mobile` 执行器通过 Appium 3 服务器驱动应用。服务器、设备以及（iOS 模拟器所需的）通过 SSH 访问的 Mac 都由您提供；venom 不会安装或启动其中任何一项。[在 GitHub 上打开示例](https://github.com/pluries/venom/tree/master/examples/mobile-recipe)。
+Flutter 计数器应用的配方，包含它的两个场景以及 Android 和 iOS 的变量示例。`mobile` executor通过 Appium 3 服务器驱动应用。服务器、设备以及（iOS 模拟器所需的）通过 SSH 访问的 Mac 都由您提供；venom 不会安装或启动其中任何一项。[在 GitHub 上打开示例](https://github.com/pluries/venom/tree/master/examples/mobile-recipe)。
 
 ```bash
 $ venom recipe check --specs-dir specs --coverage counter-app tests/venom
@@ -56,6 +69,18 @@ $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
 检查不需要设备。该配方于 2026-11-18 在 iOS 26.5 和 Android 14 上运行过，本示例没有重新运行。
+
+## HTML 报告 {#the-html-report}
+
+Venom 可以把结果写成一个 HTML 文件。在运行命令后加上 `--html-report --output-dir results`，然后在浏览器中打开 `results/test_results.html`：左边是套件，右边是各个用例及其结果，以及每一步的标签页。单个文件便于发给同事，或与构建一起保存。`--format` 的帮助里没有列出它，`--format html` 会被拒绝：报告有自己的选项。
+
+```bash
+$ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081 --html-report --output-dir results
+```
+
+![Web 配方的 HTML 报告：四个用例，全部通过](../../examples/web-recipe/report.png)
+
+这是上面 Web 配方的报告，于 2026-12-11 在一个中立的文件夹中截取。
 
 ## 在您自己的项目中设置 {#set-it-up-in-your-own-project}
 

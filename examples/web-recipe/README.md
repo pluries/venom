@@ -28,6 +28,20 @@ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081     # in
 
 All four cases pass. Measured on one machine on 2026-12-10, the run took about 7 seconds once the app was up.
 
+## The HTML report
+
+Add `--html-report --output-dir results` to the run command to get a single-file report that you can open in a browser or send to a colleague: the suites, the cases
+with their result and the tabs of each step. The file is `results/test_results.html`, and git ignores the `results` folder.
+
+```bash
+venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081 --html-report --output-dir results
+```
+
+![The HTML report of the items page recipe: four cases, all passing](report.png)
+
+The screenshot is the report of this example's own run, taken on 2026-12-11 with venom built from this repository on top of v1.5.0-pluries.2. The example was copied to a neutral folder
+first, so that no user name or machine path shows.
+
 ## Prove that it can fail
 
 A recipe that passes proves nothing until you have seen it fail. This is the negative control: for each test case, copy the recipe, change one

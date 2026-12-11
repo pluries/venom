@@ -1,13 +1,13 @@
 ---
 translates: examples
 title: Exemples
-description: Exemples exécutables de suites Venom Pluries : une API HTTP, un service gRPC, une recette web et une recette mobile.
-fingerprint: 32255f72fe5fccb81ce8d535b0b1fbf44d2962758cc8c676adb80982ecaf6683
+description: Exemples exécutables de suites Venom Pluries : une API HTTP, un service gRPC, une recette web, une recette d'application Angular et une recette mobile.
+fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
-De petits exemples montrent à quoi ressemblent les suites Venom Pluries : une première suite pour une API HTTP et pour un service gRPC, et une recette pour une page web et pour une application mobile. Chacun est son propre dossier avec un README qui explique comment l'exécuter. Les données sont inventées.
+De petits exemples montrent à quoi ressemblent les suites Venom Pluries : une première suite pour une API HTTP et pour un service gRPC, et une recette pour une page web, pour une application Angular d'une seule page et pour une application mobile. Chacun est son propre dossier avec un README qui explique comment l'exécuter. Les données sont inventées.
 
 ## Une API HTTP {#an-http-api}
 
@@ -46,6 +46,19 @@ $ venom recipe check --specs-dir specs --coverage items-page tests/venom
 
 L'exécution a pris environ 7 secondes sur une machine. Pour prouver que la recette peut échouer, changez une valeur attendue dans une copie et lancez la copie ; le README explique comment. La vérification liste chaque scénario comme prouvé.
 
+## Une application Angular {#an-angular-app}
+
+Une petite application Angular d'une seule page avec deux routes et une liste de tâches qui arrive après l'ouverture de la page, ses six scénarios dans une spec, et une recette qui les prouve. Le contenu est dessiné dans le navigateur : la recette attend donc les données avec `waitFor`, trouve les éléments par rôle, nom accessible et identifiant de test, suit le routeur de l'application et vérifie l'adresse et le titre, puis revient en arrière dans l'historique. Il vous faut Node 22.22.3 ou plus récent, comme l'exige la ligne de commande d'Angular 22, et un navigateur Playwright. [Ouvrir l'exemple sur GitHub](https://github.com/pluries/venom/tree/master/examples/angular-recipe).
+
+```bash
+$ npm install
+$ npx ng serve
+$ venom run tests/venom/tasks-app.yml --var appUrl=http://127.0.0.1:4200
+$ venom recipe check --specs-dir specs --coverage tasks-app tests/venom
+```
+
+Chacun des six cas a échoué sur son propre contrôle négatif, et la vérification liste chaque scénario comme prouvé. Le README dit ce qui a été exécuté et à quelle date.
+
 ## Une recette mobile {#a-mobile-recipe}
 
 La recette de l'application compteur Flutter, avec ses deux scénarios et des exemples de variables pour Android et iOS. L'executor `mobile` pilote l'application par un serveur Appium 3. Vous fournissez le serveur, l'appareil et, pour un simulateur iOS, un Mac atteint par SSH ; venom n'installe ni ne démarre rien de tout cela. [Ouvrir l'exemple sur GitHub](https://github.com/pluries/venom/tree/master/examples/mobile-recipe).
@@ -56,6 +69,18 @@ $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
 La vérification n'a pas besoin d'appareil. La recette a été exécutée sur iOS 26.5 et Android 14 le 2026-11-18, et n'a pas été relancée pour cet exemple.
+
+## Le rapport HTML {#the-html-report}
+
+Venom peut écrire son résultat dans un seul fichier HTML. Ajoutez `--html-report --output-dir results` à la commande de lancement, puis ouvrez `results/test_results.html` dans un navigateur : les suites à gauche, les cas avec leur résultat et les onglets de chaque étape. Un seul fichier est facile à envoyer à un collègue ou à garder avec un build. L'aide de `--format` ne le liste pas, et `--format html` est refusé : le rapport a son propre drapeau.
+
+```bash
+$ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081 --html-report --output-dir results
+```
+
+![Le rapport HTML de la recette web : quatre cas, tous réussis](../../examples/web-recipe/report.png)
+
+Voici le rapport de la recette web ci-dessus, pris le 2026-12-11 depuis un dossier neutre.
 
 ## L'installer dans votre propre projet {#set-it-up-in-your-own-project}
 

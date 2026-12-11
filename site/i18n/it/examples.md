@@ -1,13 +1,13 @@
 ---
 translates: examples
 title: Esempi
-description: Esempi eseguibili di suite Venom Pluries: un'API HTTP, un servizio gRPC, una ricetta web e una ricetta mobile.
-fingerprint: 32255f72fe5fccb81ce8d535b0b1fbf44d2962758cc8c676adb80982ecaf6683
+description: Esempi eseguibili di suite Venom Pluries: un'API HTTP, un servizio gRPC, una ricetta web, una ricetta per un'app Angular e una ricetta mobile.
+fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
-Piccoli esempi mostrano come sono fatte le suite Venom Pluries: una prima suite per un'API HTTP e per un servizio gRPC, e una ricetta per una pagina web e per un'app mobile. Ognuno è una cartella a sé con un README che spiega come eseguirlo. I dati sono inventati.
+Piccoli esempi mostrano come sono fatte le suite Venom Pluries: una prima suite per un'API HTTP e per un servizio gRPC, e una ricetta per una pagina web, per un'app Angular a pagina singola e per un'app mobile. Ognuno è una cartella a sé con un README che spiega come eseguirlo. I dati sono inventati.
 
 ## Un'API HTTP {#an-http-api}
 
@@ -46,6 +46,19 @@ $ venom recipe check --specs-dir specs --coverage items-page tests/venom
 
 L'esecuzione è durata circa 7 secondi su una macchina. Per provare che la ricetta può fallire, cambiate un valore atteso in una copia ed eseguite la copia; il README spiega come. Il controllo elenca ogni scenario come provato.
 
+## Un'app Angular {#an-angular-app}
+
+Una piccola app Angular a pagina singola con due rotte e un elenco di attività che arriva dopo l'apertura della pagina, i suoi sei scenari in una spec e una ricetta che li prova. Il contenuto è disegnato nel browser, quindi la ricetta attende i dati con `waitFor`, trova gli elementi per ruolo, nome accessibile e id di test, segue il router dell'app, verifica l'indirizzo e il titolo e torna indietro nella cronologia. Servono Node 22.22.3 o successivo, come richiede la riga di comando di Angular 22, e un browser Playwright. [Aprire l'esempio su GitHub](https://github.com/pluries/venom/tree/master/examples/angular-recipe).
+
+```bash
+$ npm install
+$ npx ng serve
+$ venom run tests/venom/tasks-app.yml --var appUrl=http://127.0.0.1:4200
+$ venom recipe check --specs-dir specs --coverage tasks-app tests/venom
+```
+
+Ciascuno dei sei casi è fallito sul proprio controllo negativo, e il controllo elenca ogni scenario come provato. Il README dice cosa è stato eseguito e in che data.
+
 ## Una ricetta mobile {#a-mobile-recipe}
 
 La ricetta dell'app contatore Flutter, con i suoi due scenari e gli esempi di variabili per Android e iOS. L'executor `mobile` pilota l'app tramite un server Appium 3. Voi fornite il server, il dispositivo e, per un simulatore iOS, un Mac raggiunto via SSH; venom non installa né avvia nulla di tutto ciò. [Aprire l'esempio su GitHub](https://github.com/pluries/venom/tree/master/examples/mobile-recipe).
@@ -56,6 +69,18 @@ $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
 Il controllo non richiede un dispositivo. La ricetta è stata eseguita su iOS 26.5 e Android 14 il 2026-11-18 e non è stata rieseguita per questo esempio.
+
+## Il rapporto HTML {#the-html-report}
+
+Venom può scrivere il suo risultato in un solo file HTML. Aggiungete `--html-report --output-dir results` al comando di esecuzione e aprite `results/test_results.html` in un browser: le suite a sinistra, i casi con il loro risultato e le schede di ogni passo. Un solo file è facile da inviare a un collega o da conservare con una build. L'aiuto di `--format` non lo elenca e `--format html` viene rifiutato: il rapporto ha un suo flag.
+
+```bash
+$ venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081 --html-report --output-dir results
+```
+
+![Il rapporto HTML della ricetta web: quattro casi, tutti superati](../../examples/web-recipe/report.png)
+
+Questo è il rapporto della ricetta web qui sopra, preso il 2026-12-11 da una cartella neutra.
 
 ## Configurarla nel vostro progetto {#set-it-up-in-your-own-project}
 

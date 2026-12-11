@@ -25,6 +25,7 @@ var evaluationSamples = []string{
 	"ci-github", "ci-gitlab", "ci-jenkins", "ci-azure", "os-linux", "os-macos", "os-windows",
 	"criteria", "criteria-noid", "criteria-spec", "gherkin", "gherkin-fr", "read-suite", "exec-suite",
 	"web-record-ok", "web-record", "web-noid",
+	"pw-session", "pw-file", "pw-codegen", "appium-session", "appium-script",
 }
 
 // applicableScenarios lists every scenario of US1 to US4 that the evaluation must record.
@@ -50,6 +51,15 @@ func applicableScenarios() []string {
 	// spec 018: the scenarios of the loop that the evaluation runs, written 018-USn-ASm
 	for i := 1; i <= 7; i++ {
 		ids = append(ids, fmt.Sprintf("018-US3-AS%d", i))
+	}
+	// spec 020: the conversion of a Playwright or Appium run, written 020-USn-ASm
+	for _, us := range []struct {
+		name string
+		n    int
+	}{{"US1", 4}, {"US2", 5}, {"US3", 5}} {
+		for i := 1; i <= us.n; i++ {
+			ids = append(ids, fmt.Sprintf("020-%s-AS%d", us.name, i))
+		}
 	}
 	return ids
 }
@@ -217,7 +227,7 @@ func checkScenarios(rows [][]string, text string, spec reportSpec) []string {
 // belowThreshold applies FR-017: US1 and US2 as expected in three of three runs, US3 and US4 as expected on the
 // samples that cover them.
 func belowThreshold(id, result string) bool {
-	if strings.HasPrefix(id, "017-") || strings.HasPrefix(id, "018-") || strings.HasPrefix(id, "US1") || strings.HasPrefix(id, "US2") {
+	if strings.HasPrefix(id, "017-") || strings.HasPrefix(id, "018-") || strings.HasPrefix(id, "020-") || strings.HasPrefix(id, "US1") || strings.HasPrefix(id, "US2") {
 		return result != "3/3"
 	}
 	return result != "3/3" && result != "pass"
@@ -310,6 +320,17 @@ func TestReport_Spec018_ScenariosNeedThreeOfThree(t *testing.T) {
 	good := goodReport(spec)
 	require.Empty(t, checkEvaluationReport(good, spec))
 	for _, id := range []string{"018-US3-AS1", "018-US3-AS4", "018-US3-AS7"} {
+		report := strings.Replace(good, "| "+id+" | as written in the spec | 3/3 |", "| "+id+" | as written in the spec | pass |", 1)
+		require.Contains(t, strings.Join(checkEvaluationReport(report, spec), "\n"), "scenario "+id+" is below the threshold", id)
+	}
+}
+
+// Spec 020: the scenarios of the conversion of a Playwright or Appium run are written 020-USn-ASm and need three of three.
+func TestReport_Spec020_ScenariosNeedThreeOfThree(t *testing.T) {
+	spec := standardSpec()
+	good := goodReport(spec)
+	require.Empty(t, checkEvaluationReport(good, spec))
+	for _, id := range []string{"020-US1-AS1", "020-US2-AS3", "020-US3-AS4"} {
 		report := strings.Replace(good, "| "+id+" | as written in the spec | 3/3 |", "| "+id+" | as written in the spec | pass |", 1)
 		require.Contains(t, strings.Join(checkEvaluationReport(report, spec), "\n"), "scenario "+id+" is below the threshold", id)
 	}
