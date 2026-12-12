@@ -12,6 +12,16 @@ those tool calls and from nothing else: not from memory, and not from a plan you
 scenario's id, then a short description, and write the steps in the order they ran. Where a tool call returned a page snapshot (roles and accessible names), read
 the locator from it. A step you retried is written once, as the version that worked.
 
+The Playwright tool waits on its own after an action, so the snapshot it returned already shows the page once its content arrived. The web executor does not wait for that:
+`find` counts only what is on the page at that moment, and an action waits for its own element and for the page to finish loading, not for content the page draws after the
+load. After a step that changes the page, such as a click that loads data or moves to another view, or a navigation, write a `waitFor` with `state: visible` and a
+`syncTimeout` on the element the next step needs. Write a wait only after a step that changes the page, not after every step, and name each wait the session did not contain
+in the list you give the developer, as "wait added: <element>".
+
+A page snapshot lists roles and accessible names and no test ids. A test id shows only in the tool's code line, the line that says what the tool ran, and only for an
+element the session acted on: use it for that element. For an element the session only looked at, write the role and the name. When neither is unique, ask the developer for
+the test id; never write one from memory or from a guess.
+
 A scenario the session never reached an observable result for gets no case. Never write a case that only performs the steps: a case without an assertion passes while
 checking nothing. Say so in your list, with the scenario id, as "no case written: nothing observed".
 
@@ -56,7 +66,7 @@ because a mocked or aborted route, a seeded fixture or a second context changes 
 guess what the missing part would have done, and never write a case with that part left out. Offer to convert the rest only if the developer asks.
 
 A CSS or XPath selector, a position (`nth`, `first`) or a chain of locators is written only as a last resort. First look for the role, the accessible name or the
-test id the page snapshot shows. If there is none, ask the developer to confirm, write the locator with a comment that it is fragile, and say so in your list. If
+test id the tool's code line or the source shows. If there is none, ask the developer to confirm, write the locator with a comment that it is fragile, and say so in your list. If
 the developer cannot confirm, the step is not convertible and neither is its case.
 
 ## An Appium session or script

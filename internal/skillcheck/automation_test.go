@@ -149,13 +149,13 @@ func TestAutomation_FR006_RunsNothingOfTheSource(t *testing.T) {
 	requireParagraph(t, text, `(Cypress|Selenium|Detox)`, `not (covered|converted|supported)`)
 }
 
-// FR-001, US4-AS1: SKILL.md and record-recipes.md name the reference, and the version is 1.3.0.
+// FR-001, US4-AS1: SKILL.md and record-recipes.md name the reference. The version moved to 1.3.1 with spec 024 (US3-AS1).
 func TestAutomation_US4AS1_SkillLinksTheReferenceAndVersion(t *testing.T) {
 	skill := skillText(t, "SKILL.md")
 	require.Contains(t, skill, "references/convert-automation.md")
-	require.Contains(t, skill, "| Skill version | 1.3.0 |")
+	require.Contains(t, skill, "| Skill version | 1.3.1 |")
 	require.Contains(t, recordText(t), "convert-automation.md")
-	require.Contains(t, readFile(t, filepath.Join(repoRoot(t), "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.0")
+	require.Contains(t, readFile(t, filepath.Join(repoRoot(t), "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.1")
 }
 
 // US4-AS2, FR-007: the skill page names both approaches for web and mobile in the six languages, and the install command names skill-v1.3.0.
@@ -169,10 +169,10 @@ func TestAutomation_US4AS2_PagesInSixLanguages(t *testing.T) {
 		require.Contains(t, text, "Playwright", page)
 		require.Contains(t, text, "Appium", page)
 		require.Contains(t, text, "{#convert-automation}", page)
-		require.Contains(t, text, "skill-v1.3.0", page)
+		require.Contains(t, text, "skill-v1.3.1", page)
 		require.NotContains(t, text, "skill-v1.2", page)
 	}
-	require.Contains(t, readFile(t, filepath.Join(root, "README.md")), "skill-v1.3.0")
+	require.Contains(t, readFile(t, filepath.Join(root, "README.md")), "skill-v1.3.1")
 }
 
 // NFR-001: the new reference stays short, in the style of the others.
@@ -243,4 +243,40 @@ func TestAutomation_US4AS4_GuardFailsOnRunningTheSource(t *testing.T) {
 func TestAutomation_US2AS3_TheWholeTestIsNotConvertedEvenWhenNothingDependsOnTheLine(t *testing.T) {
 	text := automationText(t)
 	requireParagraph(t, text, `(even when|even if)`, `(nothing|no later step)`, `whole test`, `(another|different) page`)
+}
+
+// Spec 024: two differences found converting a real Playwright session on 2026-12-11, stated in the reference.
+
+// US1-AS1, FR-001: the Playwright tool waits after an action and the web executor does not, so a step that changes the page is followed by a waitFor.
+func TestAutomation_US1AS1_Spec024_TheExecutorDoesNotWaitOnItsOwn(t *testing.T) {
+	text := automationText(t)
+	requireParagraph(t, text, `Playwright tool waits`, `web executor (does not|never)`, `waitFor`, `syncTimeout`)
+	requireParagraph(t, text, `(click|navigation)`, `(loads data|another view|changes the page)`, `waitFor`)
+}
+
+// US1-AS2: a wait only after a step that changes the page, and every wait the session did not contain is named in the list.
+func TestAutomation_US1AS2_Spec024_WaitsOnlyWhereThePageChanges(t *testing.T) {
+	text := automationText(t)
+	requireParagraph(t, text, `only after a step that changes the page`, `not after every step`)
+	requireParagraph(t, text, `wait`, `(session did not contain|not in the session)`, `(list|say so|name)`)
+}
+
+// US2-AS1, FR-002: a snapshot has roles and names and no test ids; a test id comes from the tool's code line for an element it acted on.
+func TestAutomation_US2AS1_Spec024_TestIdsComeFromTheCodeLine(t *testing.T) {
+	text := automationText(t)
+	requireParagraph(t, text, `snapshot`, `no test ids?`, `code line`, `acted on`)
+}
+
+// US2-AS2: an element the session only looked at gets its role and name; with neither unique the skill asks, and never writes a test id from memory or a guess.
+func TestAutomation_US2AS2_Spec024_NoTestIdFromMemory(t *testing.T) {
+	text := automationText(t)
+	requireParagraph(t, text, `only looked at`, `role`, `name`)
+	requireParagraph(t, text, `ask the developer`, `test id`, `never`, `(memory|guess)`)
+}
+
+// US2-AS1, review of 2026-12-12: the reference no longer tells the model that a page snapshot shows the test id, which it does not.
+func TestAutomation_US2AS1_Spec024_NoSentenceSaysTheSnapshotShowsATestId(t *testing.T) {
+	text := automationText(t)
+	require.NotRegexp(t, `(?is)test id\s+the\s+(page\s+)?snapshot\s+shows`, text)
+	require.Contains(t, text, "the tool's code line or the source shows")
 }

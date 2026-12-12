@@ -2,9 +2,9 @@
 translates: skill
 title: L'utiliser depuis Claude Code
 description: Installez la compétence venom-pluries pour que Claude Code configure Venom Pluries dans votre projet.
-fingerprint: 7a409387db4e1c01f5b7322af4ff3af726c7034cd4af263e4e9edbdbaebfe525
+fingerprint: 54a249ee53ff986af1880f824c4646b5ca3fad42489c6ea0fe294b314cd9392e
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-12
 status: machine-drafted
 ---
 La compétence `venom-pluries` permet à Claude Code de configurer Venom Pluries dans votre projet. Elle installe une version vérifiée, écrit une première suite de tests, ajoute l'étape à votre build et vérifie les recettes des pages web et mobiles. Vous approuvez chaque commande qu'elle veut exécuter. Depuis la version 1.1.0, elle lit aussi des suites venom pour n'importe quel executor et convertit des critères d'acceptation et des fichiers Gherkin en tests venom. Depuis la version 1.2.0, elle conserve aussi la vérification d'une fonctionnalité web ou mobile comme recette.
@@ -14,7 +14,7 @@ La compétence `venom-pluries` permet à Claude Code de configurer Venom Pluries
 Indiquez une étiquette de version. N'installez jamais depuis la branche par défaut, qui bouge.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.3.0 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.1 --skill venom-pluries
 ```
 
 L'outil demande pour quel agent installer : choisissez Claude Code. Il place la compétence dans le dossier `venom-pluries` (sous `skills`, dans `.claude`) de votre projet et écrit un fichier `skills-lock.json` à côté. L'outil envoie des données d'usage anonymes, sauf si vous définissez d'abord `DISABLE_TELEMETRY=1` (ou `DO_NOT_TRACK=1`).
@@ -24,7 +24,7 @@ Les compétences s'exécutent avec les droits de votre agent. Lisez le `SKILL.md
 Vous préférez voir ce qui est copié ? Clonez l'étiquette et copiez le dossier vous-même :
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.3.0 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.1 https://github.com/pluries/venom venom-skill
 ```
 
 Copiez le dossier `skills/venom-pluries/` de ce clone dans le dossier `venom-pluries` (sous `skills`, dans `.claude`) de votre projet, puis supprimez le clone.
