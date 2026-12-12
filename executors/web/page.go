@@ -51,6 +51,7 @@ type page interface {
 	Title() (string, error)
 	URL() string
 	Screenshot(options ...playwright.PageScreenshotOptions) ([]byte, error)
+	AriaSnapshot(options ...playwright.PageAriaSnapshotOptions) (string, error)
 	Goto(url string, options ...playwright.PageGotoOptions) (playwright.Response, error)
 	GoBack(options ...playwright.PageGoBackOptions) (playwright.Response, error)
 	GoForward(options ...playwright.PageGoForwardOptions) (playwright.Response, error)

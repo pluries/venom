@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Den Web-executor in einer venom-Test-Suite verwenden.
-fingerprint: 17a91879296369554ef1278f4778fc41c3265ade9fd01484560f791dd558b381
+fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -63,6 +63,10 @@ Sie können Parameter definieren, um den Browser zu konfigurieren, der während 
 * binaryPath: Browser-Programm, das anstelle des Browsers von Playwright verwendet wird (nur `chrome`)
 * trace (Standard: `false`): einen Playwright-Trace jedes fehlgeschlagenen Schritts in `page.trace.zip` speichern. Siehe
   [Fehlerdiagnose](#failure-diagnostics)
+* report (Standard: keiner): was jeder Schritt an den HTML-Bericht übergibt (`venom run --html-report`), eine Liste aus
+  `snapshot` (der Accessibility-Baum der Seite als Text), `screenshot` (ein Bild der Seite) und `trace` (ein Link zum Trace
+  eines fehlgeschlagenen Schritts; er schaltet den Trace ein, wie `trace: true`). Jeder andere Wert lässt Setup scheitern,
+  bevor der Browser startet. Siehe [Der HTML-Bericht](#the-html-report)
 * testIdAttribute (Standard: `data-testid`): das Attribut, das ein Locator `TESTID` liest (siehe [Locators](#locators)). Setzen Sie es
   einmal für die Suite, für eine Seite, die ihre Elemente mit `data-test` oder einem anderen Namen markiert. Siehe [Fallstricke](#traps). Der Name muss zu `^[A-Za-z_][A-Za-z0-9_:.-]*$` passen: Jeder andere Wert lässt das Setup scheitern, bevor der Browser startet
 
@@ -678,6 +682,40 @@ Der nächste fehlschlagende Schritt ersetzt beide Dateien. Ein erfolgreicher Sch
 Der Trace enthält alles, was der Schritt gesehen und getippt hat, **einschließlich Passwörtern**, sowie die Header und Bodys seiner Netzwerkaufrufe. Das Maskieren von Geheimnissen durch venom gilt für ihn nicht. venom schreibt ihn nur für seinen Eigentümer lesbar, wie
 `page.dump.html`. Veröffentlichen Sie ihn nicht als Build-Artefakt und committen Sie ihn nicht. Tracing
 verlangsamt außerdem jeden Schritt, bei einer einfachen Seite um etwa 20 ms: Schalten Sie es ein, solange Sie einen Fehler untersuchen.
+
+## Der HTML-Bericht {#the-html-report}
+Mit `venom run --html-report` zeigt der Bericht, wie die Seite aussah, nicht nur, dass ein Schritt fehlgeschlagen ist.
+Fordern Sie das mit der Variable `report` an, einer Liste aus drei möglichen Werten:
+
+```yaml
+vars:
+  web:
+    headless: true
+    report: [snapshot, screenshot, trace]
+```
+
+Jeder Web-Schritt hat dann im Bericht einen Tab **Attachments**, in der Reihenfolge `snapshot`, `screenshot`, `trace`:
+
+* `snapshot`: der Accessibility-Baum der Seite nach dem Schritt, als Text (Rollen, Namen und Texte, eingerückt). Auch ein
+  fehlgeschlagener Schritt hat ihn.
+* `screenshot`: ein Bild der Seite nach dem Schritt, als PNG in den Bericht eingebettet.
+* `trace`: nur für einen fehlgeschlagenen Schritt, der Pfad von `page.trace.zip` und der Befehl, der ihn öffnet (siehe
+  [Fehlerdiagnose](#failure-diagnostics)). Ein erfolgreicher Schritt hat keinen. Jeder fehlgeschlagene Schritt verweist auf dieselbe Datei, die der nächste fehlgeschlagene Schritt ersetzt: Nach mehreren Fehlern öffnen alle Links den letzten Trace. Der Pfad ist absolut: Der Bericht zeigt, wo der Lauf stattfand.
+
+Ein Schritt in einem benutzerdefinierten Executor hat denselben Tab an dem Schritt, der ihn aufruft. Ohne `report` wird
+nichts angehängt, und der JSON-Bericht hat keinen Schlüssel `attachments`.
+
+Der Bericht bleibt eine einzige Datei, die Bilder sind darin enthalten. Auf einer kleinen Demoseite haben zwei Schritte mit
+fünf Anhängen etwa 20 KB hinzugefügt; eine echte Seite kostet pro Schritt mehr, schalten Sie `screenshot` daher nur ein,
+während Sie untersuchen, wie bei `trace`.
+
+Was die Seite zeigt, kann sensibel sein: Der Baum und das Bild zeigen, was `fill` und `press` getippt haben, und ein
+Bericht ist zum Teilen gedacht. venom maskiert die Secrets, die eine Suite deklariert (`secrets:`), im **Text** des Baums,
+wie in der Ausgabe eines Schritts. Ein Bild oder einen Trace kann es nicht maskieren. Veröffentlichen Sie nicht den
+Bericht einer Suite, die ein echtes Secret in eine Seite tippt.
+
+Solange ein Dialog auf eine Antwort wartet, erfasst der Schritt nichts und schreibt eine Warnung ins Log. Eine
+fehlgeschlagene Erfassung wird mit einer Warnung weggelassen; der Schritt behält sein Ergebnis.
 
 ## Fallstricke {#traps}
 * Ein falsch geschriebener Selektor besteht `waitFor` mit dem Zustand `hidden` oder `detached` sofort: Ein Element, das nicht

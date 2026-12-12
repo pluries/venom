@@ -75,6 +75,9 @@ type Result struct {
 	Value       string  `json:"value,omitempty" yaml:"value,omitempty"`
 	// ValueJSON is the typed value of an execute script, as bodyjson is http's (docs/feat/2048/research.md R6).
 	ValueJSON interface{} `json:"valuejson,omitempty" yaml:"valuejson,omitempty"`
+
+	// attachments is what web.report asked for, handed to the engine by Attachments, never part of the result's variables.
+	attachments []venom.Attachment
 }
 
 // ZeroValueResult return an empty implementation of this executor result
@@ -124,12 +127,18 @@ func (Executor) Run(ctx context.Context, step venom.TestStep) (interface{}, erro
 	defer webCtx.mu.Unlock()
 
 	result, err := runStep(ctx, webCtx, step)
+	// What the report asks for is taken before the trace chunk ends, so the calls belong to this step's chunk.
+	attachments := webCtx.capturePage(ctx)
 	// Every way the step ends ends its trace chunk (FR-08).
-	webCtx.endTrace(ctx, err != nil)
+	attachments = append(attachments, webCtx.traceLink(webCtx.endTrace(ctx, err != nil))...)
 	if err != nil {
+		if len(attachments) > 0 {
+			err = attachedError{err: err, attachments: attachments}
+		}
 		// An untyped nil: a (*Result)(nil) in the interface would not be nil to venom.
 		return nil, err
 	}
+	result.attachments = attachments
 	return result, nil
 }
 

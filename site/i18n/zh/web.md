@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: 如何在 venom 测试套件中使用 Web executor。
-fingerprint: 17a91879296369554ef1278f4778fc41c3265ade9fd01484560f791dd558b381
+fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -60,6 +60,9 @@ venom 从不自行下载浏览器：如果测试套件需要的浏览器没有�
 * binaryPath：要使用的浏览器可执行文件，用来取代 Playwright 自带的（仅限 `chrome`）
 * trace（默认值：`false`）：把每个失败步骤的 Playwright 跟踪保存到 `page.trace.zip`。参见
   [失败诊断](#failure-diagnostics)
+* report（默认值：无）：每个步骤交给 HTML 报告的内容（`venom run --html-report`），可以是 `snapshot`（页面的无障碍树，文本形式）、
+  `screenshot`（页面的图片）和 `trace`（失败步骤的跟踪链接；它会开启跟踪，与 `trace: true` 相同）组成的列表。其他任何值都会让
+  Setup 在浏览器启动前失败。参见[HTML 报告](#the-html-report)
 * testIdAttribute（默认值：`data-testid`）：`TESTID` 定位器读取的属性（参见[定位器](#locators)）。对于用 `data-test` 或其他名称标记元素的页面，
   请在测试套件中设置一次。参见[陷阱](#traps)。该名称必须匹配 `^[A-Za-z_][A-Za-z0-9_:.-]*$`：任何其他值都会使 Setup 在浏览器启动之前失败
 
@@ -662,6 +665,30 @@ go run github.com/mxschmitt/playwright-go/cmd/playwright@v0.6201.1 show-trace pa
 跟踪包含该步骤所看到和输入的一切，**包括密码**，以及其网络调用的请求头和响应体。venom 对机密信息的屏蔽
 并不适用于它。venom 写出的跟踪只有其所有者可读，与 `page.dump.html` 一样。请不要把它作为构建产物发布，也不要提交它。跟踪
 还会拖慢每个步骤，在简单页面上约慢 20 ms：请在调查失败时才开启它。
+
+## HTML 报告 {#the-html-report}
+使用 `venom run --html-report` 时，报告不只说明某个步骤失败了，还会显示页面当时的样子。用变量 `report` 来请求，它是由三个可选值组成的列表：
+
+```yaml
+vars:
+  web:
+    headless: true
+    report: [snapshot, screenshot, trace]
+```
+
+这样每个 web 步骤在报告中都有一个 **Attachments** 标签页，顺序为 `snapshot`、`screenshot`、`trace`：
+
+* `snapshot`：步骤之后页面的无障碍树，文本形式（角色、名称和文本，带缩进）。失败的步骤同样有它。
+* `screenshot`：步骤之后页面的图片，以 PNG 嵌入报告。
+* `trace`：仅用于失败的步骤，给出 `page.trace.zip` 的路径和打开它的命令（参见[失败诊断](#failure-diagnostics)）。成功的步骤没有。每个失败步骤都链接到同一个文件，下一个失败步骤会替换它：多次失败后，所有链接打开的都是最后一次的跟踪。路径是绝对路径：报告会显示运行所在的位置。
+
+自定义 executor 内部的步骤，其标签页显示在调用它的那个步骤上。没有 `report` 时不会附加任何内容，JSON 报告也没有 `attachments` 键。
+
+报告仍然是一个文件，图片包含在其中。在一个小的演示页面上，两个步骤共五个附件增加了约 20 KB；真实页面每个步骤的开销更大，所以请只在排查问题时开启 `screenshot`，与 `trace` 一样。
+
+页面显示的内容可能是敏感的：树和图片会显示 `fill` 和 `press` 输入的内容，而报告本来就是用来分享的。venom 会像处理步骤输出那样，在树的**文本**中屏蔽套件声明的密钥（`secrets:`）。它无法屏蔽图片或跟踪。不要公开那些把真实密钥输入页面的套件的报告。
+
+当对话框在等待回应时，步骤不会捕获任何内容，并记录一条警告。失败的捕获会被省略并给出警告；步骤保留其结果。
 
 ## 陷阱 {#traps}
 * 拼错的选择器会让 `waitFor` 在状态为 `hidden` 或 `detached` 时立即通过：不存在的元素既是隐藏的，也是已分离的。

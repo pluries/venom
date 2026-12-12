@@ -37,12 +37,18 @@ type setupConfig struct {
 	// trace is web.trace, off by default: a failing step leaves its Playwright trace (FR-08,
 	// docs/feat/2048/research.md R9).
 	trace bool
+	// report is web.report: what each step hands to the HTML report (spec 023). Its trace value turns the trace on.
+	report reportConfig
 	// testIDAttr is web.testIdAttribute; empty means data-testid.
 	testIDAttr string
 }
 
 func readSetupConfig(ctx context.Context) (setupConfig, error) {
 	attr, err := testIDAttribute(ctx)
+	if err != nil {
+		return setupConfig{}, err
+	}
+	report, err := readReport(ctx)
 	if err != nil {
 		return setupConfig{}, err
 	}
@@ -53,7 +59,8 @@ func readSetupConfig(ctx context.Context) (setupConfig, error) {
 		launch:            launchOptions(ctx, name),
 		context:           contextOptions(ctx),
 		navigationTimeout: navigationTimeout(ctx),
-		trace:             venom.BoolVarFromCtx(ctx, "web.trace"),
+		trace:             venom.BoolVarFromCtx(ctx, "web.trace") || report.trace,
+		report:            report,
 		testIDAttr:        attr,
 	}, nil
 }

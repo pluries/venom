@@ -128,6 +128,9 @@ type WebContext struct { //nolint:revive // exported name kept for module compat
 	// testIDAttr is the attribute a TESTID locator reads, web.testIdAttribute; empty, as in a WebContext Setup did not
 	// make, means data-testid.
 	testIDAttr string
+
+	// report is web.report: what a step hands to the HTML report.
+	report reportConfig
 }
 
 // openSession starts Playwright, launches the browser and opens the suite's context and page. Whatever it opened is
@@ -139,6 +142,7 @@ func openSession(ctx context.Context, cfg setupConfig) (*WebContext, error) {
 		nav:               newNavigations(),
 		navigationTimeout: time.Duration(cfg.navigationTimeout) * time.Millisecond,
 		testIDAttr:        cfg.testIDAttr,
+		report:            cfg.report,
 	}
 	d, err := runPlaywright()
 	if err != nil {
@@ -391,37 +395,42 @@ func bounded(limit callLimit, op func() error) error {
 
 // endTrace ends the step's chunk of the trace, then opens the next one (FR-08, docs/feat/2048/research.md R8): the chunk
 // of a failed step is saved next to its page dump, any other is discarded. A tracing call that fails turns tracing off
-// for the rest of the test case, with a warning; the step's own result and error stand.
-func (w *WebContext) endTrace(ctx context.Context, failed bool) {
+// for the rest of the test case, with a warning; the step's own result and error stand. It returns the file the trace
+// of a failed step was saved in, empty when none was.
+func (w *WebContext) endTrace(ctx context.Context, failed bool) string {
 	if w.tracing == nil {
-		return
+		return ""
 	}
-	if err := w.rotateTrace(ctx, failed); err != nil {
+	path, err := w.rotateTrace(ctx, failed)
+	if err != nil {
 		venom.Warning(ctx, "web - the trace is turned off for this test case: %v", err)
 		w.tracing = nil
 	}
+	return path
 }
 
 // rotateTrace is endTrace's calls. The driver process writes the zip, so its path is made absolute here, in the
 // working directory, where page.dump.html goes.
-func (w *WebContext) rotateTrace(ctx context.Context, failed bool) error {
+func (w *WebContext) rotateTrace(ctx context.Context, failed bool) (string, error) {
 	tr := w.tracing
+	var saved string
 	if failed {
 		path, err := filepath.Abs(dumpName + ".trace.zip")
 		if err != nil {
-			return fmt.Errorf("unable to name the trace file: %w", err)
+			return "", fmt.Errorf("unable to name the trace file: %w", err)
 		}
 		if err := ownerOnly(path); err != nil {
-			return fmt.Errorf("unable to create the trace file: %w", err)
+			return "", fmt.Errorf("unable to create the trace file: %w", err)
 		}
 		if err := bounded(read("the trace save"), func() error { return tr.StopChunk(path) }); err != nil {
-			return err
+			return "", err
 		}
 		venom.Info(ctx, "Trace of the failing step is saved in %s", path)
+		saved = path
 	} else if err := bounded(read("the trace discard"), func() error { return tr.StopChunk() }); err != nil {
-		return err
+		return "", err
 	}
-	return bounded(read("the trace start"), func() error { return tr.StartChunk() })
+	return saved, bounded(read("the trace start"), func() error { return tr.StartChunk() })
 }
 
 // ownerOnly creates path, or empties the file an earlier run left there, readable by its owner only, as the page dump:

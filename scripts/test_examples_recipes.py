@@ -189,6 +189,45 @@ class AngularRecipeExample(unittest.TestCase):
                 self.assertIsNone(machine_path.search(text), str(path.relative_to(ANGULAR)))
 
 
+class CompactAngularRecipe(unittest.TestCase):
+    """Spec 022: the Angular recipe is at most 100 lines (it was 222) and its README says what was run on 2026-12-11.
+
+    Scenarios: US1-AS1 (the line count, and the names: the first test and the existing FR-001 test), US1-AS2 (the check:
+    test_spec_019_us1_as3 with VENOM_BIN), US1-AS3 (the negative controls: by hand, named in the README), US1-AS4 and US1-AS5
+    (the README: the last two tests)."""
+
+    RECIPE = ANGULAR / "tests" / "venom" / "tasks-app.yml"
+    README = ANGULAR / "README.md"
+
+    def what_was_run(self) -> str:
+        text = read(self.README)
+        return text[text.index("## What was run"):]
+
+    def test_us1_as1_nfr_001_the_recipe_has_at_most_100_lines(self):
+        self.assertLessEqual(len(read(self.RECIPE).splitlines()), 100)
+
+    def test_us1_as1_the_recipe_keeps_its_six_cases_and_their_waits(self):
+        text = read(self.RECIPE)
+        self.assertEqual(len(case_names(self.RECIPE)), 6)
+        self.assertEqual(len(re.findall(r"waitFor:", text)), 7)
+        self.assertEqual(len(re.findall(r"\bresult\.\w+\s+Should", text)), 13)
+
+    def test_us1_as4_the_readme_says_the_compact_form_was_run_on_2026_12_11(self):
+        run = self.what_was_run()
+        self.assertIn("2026-12-11", run)
+        self.assertRegex(run.lower(), r"flow style")
+        self.assertRegex(run.lower(), r"negative control")
+        self.assertRegex(run.lower(), r"no finding")
+        self.assertIn("npm install", run)
+        self.assertRegex(run.lower(), r"not\*\* run")
+
+    def test_us1_as5_the_run_of_2026_12_10_is_not_claimed_for_the_compact_file(self):
+        run = self.what_was_run()
+        for line in run.splitlines():
+            if "2026-12-10" in line:
+                self.assertRegex(line.lower(), r"not claimed for this file", line)
+
+
 class HtmlReportInTheExamples(unittest.TestCase):
     """Spec 021: every example says how to get venom's HTML report, the web recipe README shows a real one, and the page too.
 

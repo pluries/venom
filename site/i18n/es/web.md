@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Cómo usar el executor Web en una suite de pruebas de venom.
-fingerprint: 17a91879296369554ef1278f4778fc41c3265ade9fd01484560f791dd558b381
+fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -63,6 +63,10 @@ Puede definir parámetros para configurar el navegador que se usa durante la sui
 * binaryPath: ejecutable del navegador que se usa en lugar del de Playwright (solo `chrome`)
 * trace (por defecto: `false`): guarda una traza de Playwright de cada paso fallido en `page.trace.zip`. Véase
   [Diagnóstico de fallos](#failure-diagnostics)
+* report (por defecto: ninguno): lo que cada paso entrega al informe HTML (`venom run --html-report`), una lista de
+  `snapshot` (el árbol de accesibilidad de la página, como texto), `screenshot` (una imagen de la página) y `trace` (un
+  enlace a la traza de un paso fallido; activa la traza, como `trace: true`). Cualquier otro valor hace fallar Setup,
+  antes de que arranque el navegador. Véase [El informe HTML](#the-html-report)
 * testIdAttribute (por defecto: `data-testid`): el atributo que lee un localizador `TESTID` (véase [Localizadores](#locators)). Defínalo
   una vez para la suite, para una página que marca sus elementos con `data-test` u otro nombre. Véase [Trampas](#traps). El nombre debe cumplir `^[A-Za-z_][A-Za-z0-9_:.-]*$`: cualquier otro valor hace fallar el Setup, antes de que arranque el navegador
 
@@ -679,6 +683,40 @@ La traza contiene todo lo que el paso vio y escribió, **incluidas las contrase�
 de red. El enmascaramiento de secretos de venom no se aplica a ella. venom la escribe legible solo por su propietario, igual que
 `page.dump.html`. No la publique como artefacto de compilación ni la suba al repositorio. Además, el trazado
 ralentiza cada paso, unos 20 ms en una página sencilla: actívelo mientras investiga un fallo.
+
+## El informe HTML {#the-html-report}
+Con `venom run --html-report`, el informe muestra cómo se veía la página, y no solo que un paso falló. Se pide con la
+variable `report`, una lista de tres valores posibles:
+
+```yaml
+vars:
+  web:
+    headless: true
+    report: [snapshot, screenshot, trace]
+```
+
+Cada paso web tiene entonces una pestaña **Attachments** en el informe, en el orden `snapshot`, `screenshot`, `trace`:
+
+* `snapshot`: el árbol de accesibilidad de la página después del paso, como texto (roles, nombres y textos, con sangría).
+  Un paso fallido también lo tiene.
+* `screenshot`: una imagen de la página después del paso, incrustada en el informe como PNG.
+* `trace`: solo para un paso fallido, la ruta de `page.trace.zip` y el comando que lo abre (véase
+  [Diagnóstico de fallos](#failure-diagnostics)). Un paso correcto no tiene ninguno. Cada paso fallido enlaza al mismo archivo, que el siguiente paso fallido reemplaza: tras varios fallos, todos los enlaces abren la última traza. La ruta es absoluta: el informe muestra dónde se ejecutó.
+
+Un paso dentro de un executor personalizado tiene la misma pestaña en el paso que lo llama. Sin `report` no se adjunta
+nada, y el informe JSON no tiene la clave `attachments`.
+
+El informe sigue siendo un solo archivo, con las imágenes dentro. En una pequeña página de demostración, dos pasos con
+cinco adjuntos añadieron unos 20 KB; una página real cuesta más en cada paso, así que active `screenshot` mientras
+investiga, como con `trace`.
+
+Lo que muestra la página puede ser sensible: el árbol y la imagen muestran lo que escribieron `fill` y `press`, y un
+informe está hecho para compartirse. venom enmascara los secretos que declara una suite (`secrets:`) en el **texto** del
+árbol, como en la salida de un paso. No puede enmascarar una imagen ni una traza. No publique el informe de una suite que
+escribe un secreto real en una página.
+
+Mientras un diálogo espera una respuesta, el paso no captura nada y registra una advertencia. Una captura que falla se
+omite, con una advertencia; el paso conserva su resultado.
 
 ## Trampas {#traps}
 * Un selector mal escrito pasa de inmediato `waitFor` con el estado `hidden` o `detached`: un elemento que no existe está

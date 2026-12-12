@@ -30,7 +30,9 @@ func (v *Venom) RunTestStep(ctx context.Context, e ExecutorRunner, tc *TestCase,
 		sleepBeforeRetry(ctx, e, tsResult, assertRes)
 
 		var err error
+		tsResult.Attachments = nil
 		result, err = v.runTestStepExecutor(ctx, e, tc, tsResult, step)
+		tsResult.Attachments = append(tsResult.Attachments, attachmentsOf(result, err)...)
 		if err != nil {
 			failTestStepAttempt(ctx, e, tc, tsResult, stepNumber, rangedIndex, err)
 			continue
@@ -251,6 +253,7 @@ func mergeUserExecutorAttempt(ts, attempt *TestStepResult) {
 	}
 	ts.Errors = attempt.Errors
 	ts.ComputedInfo = append(ts.ComputedInfo, attempt.ComputedInfo...)
+	ts.Attachments = append(ts.Attachments, attempt.Attachments...)
 	ts.Systemout += attempt.Systemout
 	ts.Systemerr += attempt.Systemerr
 }

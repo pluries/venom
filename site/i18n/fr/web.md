@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Comment utiliser l'executor Web dans une suite de tests venom.
-fingerprint: 17a91879296369554ef1278f4778fc41c3265ade9fd01484560f791dd558b381
+fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -63,6 +63,10 @@ Vous pouvez définir des paramètres pour configurer le navigateur utilisé pend
 * binaryPath : exécutable du navigateur à utiliser à la place de celui de Playwright (`chrome` uniquement)
 * trace (défaut : `false`) : enregistre une trace Playwright de chaque étape en échec dans `page.trace.zip`. Voir
   [Diagnostic des échecs](#failure-diagnostics)
+* report (défaut : aucun) : ce que chaque étape transmet au rapport HTML (`venom run --html-report`), une liste de
+  `snapshot` (l'arbre d'accessibilité de la page, en texte), `screenshot` (une image de la page) et `trace` (un lien vers
+  la trace d'une étape en échec ; il active la trace, comme `trace: true`). Toute autre valeur fait échouer Setup, avant le
+  démarrage du navigateur. Voir [Le rapport HTML](#the-html-report)
 * testIdAttribute (défaut : `data-testid`) : l'attribut que lit un localisateur `TESTID` (voir [Localisateurs](#locators)). Définissez-le
   une fois pour la suite, pour une page qui marque ses éléments avec `data-test` ou un autre nom. Voir [Pièges](#traps). Le nom doit correspondre à `^[A-Za-z_][A-Za-z0-9_:.-]*$` : toute autre valeur fait échouer le Setup, avant le démarrage du navigateur
 
@@ -679,6 +683,40 @@ La trace contient tout ce que l'étape a vu et saisi, **mots de passe compris**,
 réseau. Le masquage des secrets de venom ne s'y applique pas. venom l'écrit lisible par son seul propriétaire, comme
 `page.dump.html`. Ne la publiez pas comme artefact de build et ne la commitez pas. Le traçage
 ralentit aussi chaque étape, d'environ 20 ms sur une page simple : activez-le le temps d'analyser un échec.
+
+## Le rapport HTML {#the-html-report}
+Avec `venom run --html-report`, le rapport montre à quoi ressemblait la page, et pas seulement qu'une étape a échoué.
+Demandez-le avec la variable `report`, une liste de trois valeurs possibles :
+
+```yaml
+vars:
+  web:
+    headless: true
+    report: [snapshot, screenshot, trace]
+```
+
+Chaque étape web a alors un onglet **Attachments** dans le rapport, dans l'ordre `snapshot`, `screenshot`, `trace` :
+
+* `snapshot` : l'arbre d'accessibilité de la page après l'étape, en texte (rôles, noms et textes, indentés). Une étape en
+  échec l'a aussi.
+* `screenshot` : une image de la page après l'étape, intégrée au rapport en PNG.
+* `trace` : pour une étape en échec seulement, le chemin de `page.trace.zip` et la commande qui l'ouvre (voir
+  [Diagnostic des échecs](#failure-diagnostics)). Une étape réussie n'en a pas. Chaque étape en échec renvoie vers le même fichier, que l'étape en échec suivante remplace : après plusieurs échecs, tous les liens ouvrent la dernière trace. Le chemin est absolu : le rapport montre où l'exécution a eu lieu.
+
+Une étape d'un executor personnalisé a le même onglet sur l'étape qui l'appelle. Sans `report`, rien n'est joint, et le
+rapport JSON n'a pas de clé `attachments`.
+
+Le rapport reste un seul fichier, avec les images à l'intérieur. Sur une petite page de démonstration, deux étapes avec
+cinq pièces jointes ont ajouté environ 20 Ko ; une vraie page coûte davantage à chaque étape, activez donc `screenshot`
+pendant que vous enquêtez, comme pour `trace`.
+
+Ce que la page affiche peut être sensible : l'arbre et l'image montrent ce que `fill` et `press` ont saisi, et un rapport
+est fait pour être partagé. venom masque les secrets qu'une suite déclare (`secrets:`) dans le **texte** de l'arbre,
+comme dans la sortie d'une étape. Il ne peut masquer ni une image ni une trace. Ne publiez pas le rapport d'une suite qui
+saisit un vrai secret dans une page.
+
+Tant qu'une boîte de dialogue attend une réponse, l'étape ne capture rien et journalise un avertissement. Une capture qui
+échoue est omise, avec un avertissement ; l'étape garde son résultat.
 
 ## Pièges {#traps}
 * Un sélecteur mal saisi passe aussitôt `waitFor` avec l'état `hidden` ou `detached` : un élément qui n'existe pas est

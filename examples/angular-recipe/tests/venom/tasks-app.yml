@@ -4,177 +4,62 @@ name: Tasks app
 vars:
   spec: tasks-app
   appUrl: ""          # given at run time
-  web:
-    driver: chrome
-    headless: true
+  web: {driver: chrome, headless: true}
 testcases:
 - name: US1-AS1 the list appears once it has loaded
   steps:
+  - {type: web, action: {navigate: {url: "{{.appUrl}}/tasks"}}}
+  - {type: web, action: {waitFor: {find: {locator: TESTID, selector: task}, state: visible, syncTimeout: 10}}}
   - type: web
-    action:
-      navigate:
-        url: "{{.appUrl}}/tasks"
+    action: {find: {locator: TESTID, selector: task}}
+    assertions: [result.find ShouldEqual 2]
   - type: web
-    action:
-      waitFor:
-        find:
-          locator: TESTID
-          selector: task
-        state: visible
-        syncTimeout: 10
-  - type: web
-    action:
-      find:
-        locator: TESTID
-        selector: task
-    assertions:
-    - result.find ShouldEqual 2
-  - type: web
-    action:
-      find:
-        locator: TESTID
-        selector: count
-    assertions:
-    - result.text ShouldEqual "2 tasks"
+    action: {find: {locator: TESTID, selector: count}}
+    assertions: [result.text ShouldEqual "2 tasks"]
 
 - name: US1-AS2 a typed task is added and the count follows
   steps:
+  - {type: web, action: {navigate: {url: "{{.appUrl}}/tasks"}}}
+  - {type: web, action: {waitFor: {find: {locator: TESTID, selector: add-button}, state: visible, syncTimeout: 10}}}
+  - {type: web, action: {fill: [{find: {locator: TESTID, selector: task-input}, text: buy milk}]}}
+  - {type: web, action: {click: {find: {locator: ROLE, selector: button, name: Add, exact: true}}}}
   - type: web
-    action:
-      navigate:
-        url: "{{.appUrl}}/tasks"
+    action: {find: {locator: TESTID, selector: task}}
+    assertions: [result.find ShouldEqual 3]
   - type: web
-    action:
-      waitFor:
-        find:
-          locator: TESTID
-          selector: add-button
-        state: visible
-        syncTimeout: 10
-  - type: web
-    action:
-      fill:
-      - find:
-          locator: TESTID
-          selector: task-input
-        text: buy milk
-  - type: web
-    action:
-      click:
-        find:
-          locator: ROLE
-          selector: button
-          name: Add
-          exact: true
-  - type: web
-    action:
-      find:
-        locator: TESTID
-        selector: task
-    assertions:
-    - result.find ShouldEqual 3
-  - type: web
-    action:
-      find:
-        locator: TESTID
-        selector: count
-    assertions:
-    - result.text ShouldEqual "3 tasks"
+    action: {find: {locator: TESTID, selector: count}}
+    assertions: [result.text ShouldEqual "3 tasks"]
 
 - name: US1-AS3 an empty input adds no task
   steps:
+  - {type: web, action: {navigate: {url: "{{.appUrl}}/tasks"}}}
+  - {type: web, action: {waitFor: {find: {locator: TESTID, selector: add-button}, state: visible, syncTimeout: 10}}}
+  - {type: web, action: {click: {find: {locator: ROLE, selector: button, name: Add, exact: true}}}}
   - type: web
-    action:
-      navigate:
-        url: "{{.appUrl}}/tasks"
-  - type: web
-    action:
-      waitFor:
-        find:
-          locator: TESTID
-          selector: add-button
-        state: visible
-        syncTimeout: 10
-  - type: web
-    action:
-      click:
-        find:
-          locator: ROLE
-          selector: button
-          name: Add
-          exact: true
-  - type: web
-    action:
-      find:
-        locator: TESTID
-        selector: task
-    assertions:
-    - result.find ShouldEqual 2
+    action: {find: {locator: TESTID, selector: task}}
+    assertions: [result.find ShouldEqual 2]
 
 - name: US1-AS4 a task is removed with its own Remove button
   steps:
+  - {type: web, action: {navigate: {url: "{{.appUrl}}/tasks"}}}
+  - {type: web, action: {waitFor: {find: {locator: TESTID, selector: task}, state: visible, syncTimeout: 10}}}
+  - {type: web, action: {click: {find: {locator: ROLE, selector: button, name: Remove write the spec}}}}
   - type: web
-    action:
-      navigate:
-        url: "{{.appUrl}}/tasks"
-  - type: web
-    action:
-      waitFor:
-        find:
-          locator: TESTID
-          selector: task
-        state: visible
-        syncTimeout: 10
-  - type: web
-    action:
-      click:
-        find:
-          locator: ROLE
-          selector: button
-          name: Remove write the spec
-  - type: web
-    action:
-      find:
-        locator: TESTID
-        selector: task
+    action: {find: {locator: TESTID, selector: task}}
     assertions:
     - result.find ShouldEqual 1
     - result.text ShouldContainSubstring "check it in the browser"
   - type: web
-    action:
-      find:
-        locator: TESTID
-        selector: count
-    assertions:
-    - result.text ShouldEqual "1 task"
+    action: {find: {locator: TESTID, selector: count}}
+    assertions: [result.text ShouldEqual "1 task"]
 
 - name: US2-AS1 the About link opens the About page through the router
   steps:
+  - {type: web, action: {navigate: {url: "{{.appUrl}}/tasks"}}}
+  - {type: web, action: {click: {find: {locator: ROLE, selector: link, name: About}}}}
+  - {type: web, action: {waitFor: {find: {locator: TESTID, selector: about-text}, state: visible, syncTimeout: 10}}}
   - type: web
-    action:
-      navigate:
-        url: "{{.appUrl}}/tasks"
-  - type: web
-    action:
-      click:
-        find:
-          locator: ROLE
-          selector: link
-          name: About
-  - type: web
-    action:
-      waitFor:
-        find:
-          locator: TESTID
-          selector: about-text
-        state: visible
-        syncTimeout: 10
-  - type: web
-    action:
-      find:
-        locator: ROLE
-        selector: heading
-        name: About
+    action: {find: {locator: ROLE, selector: heading, name: About}}
     assertions:
     - result.find ShouldEqual 1
     - result.url ShouldEndWith /about
@@ -182,41 +67,13 @@ testcases:
 
 - name: US2-AS2 going back returns to the task page with its list
   steps:
+  - {type: web, action: {navigate: {url: "{{.appUrl}}/tasks"}}}
+  - {type: web, action: {click: {find: {locator: ROLE, selector: link, name: About}}}}
+  - {type: web, action: {waitFor: {find: {locator: TESTID, selector: about-text}, state: visible, syncTimeout: 10}}}
+  - {type: web, action: {historyAction: back}}
+  - {type: web, action: {waitFor: {find: {locator: TESTID, selector: task}, state: visible, syncTimeout: 10}}}
   - type: web
-    action:
-      navigate:
-        url: "{{.appUrl}}/tasks"
-  - type: web
-    action:
-      click:
-        find:
-          locator: ROLE
-          selector: link
-          name: About
-  - type: web
-    action:
-      waitFor:
-        find:
-          locator: TESTID
-          selector: about-text
-        state: visible
-        syncTimeout: 10
-  - type: web
-    action:
-      historyAction: back
-  - type: web
-    action:
-      waitFor:
-        find:
-          locator: TESTID
-          selector: task
-        state: visible
-        syncTimeout: 10
-  - type: web
-    action:
-      find:
-        locator: TESTID
-        selector: task
+    action: {find: {locator: TESTID, selector: task}}
     assertions:
     - result.find ShouldEqual 2
     - result.url ShouldEndWith /tasks

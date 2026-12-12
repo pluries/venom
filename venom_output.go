@@ -161,6 +161,7 @@ func redactStepResult(ctx context.Context, result *TestStepResult, secrets []str
 		result.Errors[k].Value = HideSensitive(ctx, result.Errors[k].Value)
 	}
 	redactAssertions(ctx, result.AssertionsApplied.Assertions)
+	redactAttachments(ctx, result.Attachments)
 }
 
 // redactAssertions hides the secrets of the interpolated assertion texts the JSON and HTML reports print. An assertion

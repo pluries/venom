@@ -218,6 +218,8 @@ type TestStepResult struct {
 	ComputedInfo      []string          `json:"computedInfos" yaml:"-"`
 	AssertionsApplied AssertionsApplied `json:"assertionsApplied" yaml:"-"`
 	Retries           int               `json:"retries" yaml:"retries"`
+	// Attachments are what the executor showed beside the step (a page, a picture, a file); the HTML report has a tab for them.
+	Attachments []Attachment `json:"attachments,omitempty" yaml:"-"`
 
 	// lazyInputs is the scope InputVars is built from when the result is reported (materializeInputVars): holding the
 	// layers keeps a step from retaining its own copy of a scope of thousands of entries (#2475).

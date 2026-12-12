@@ -54,6 +54,10 @@ You can define parameters to configure the browser used during the test suite. A
 * binaryPath: browser executable to use instead of Playwright's (`chrome` only)
 * trace (default: `false`): save a Playwright trace of each failing step in `page.trace.zip`. See
   [Failure diagnostics](#failure-diagnostics)
+* report (default: none): what each step hands to the HTML report (`venom run --html-report`), a list of `snapshot` (the
+  page's accessibility tree, as text), `screenshot` (a picture of the page) and `trace` (a link to the trace of a failing
+  step; it turns the trace on, as `trace: true` does). Any other value fails Setup, before the browser starts. See
+  [The HTML report](#the-html-report)
 * testIdAttribute (default: `data-testid`): the attribute a `TESTID` locator reads (see [Locators](#locators)). Set it
   once for the suite, for a page that marks its elements with `data-test` or another name. See [Traps](#traps). The name
   must match `^[A-Za-z_][A-Za-z0-9_:.-]*$`: any other value fails Setup, before the browser starts
@@ -677,6 +681,38 @@ The trace holds everything the step saw and typed, **passwords included**, and t
 calls. venom's masking of secrets does not apply to it. venom writes it readable by its owner only, as
 `page.dump.html`. Do not publish it as a build artefact or commit it. Tracing
 also slows each step down, by about 20 ms on a simple page: turn it on while you investigate a failure.
+
+## The HTML report
+With `venom run --html-report`, the report shows what the page looked like, not only that a step failed. Ask for it with
+the variable `report`, a list of any of three values:
+
+```yaml
+vars:
+  web:
+    headless: true
+    report: [snapshot, screenshot, trace]
+```
+
+Each web step then has an **Attachments** tab in the report, in the order `snapshot`, `screenshot`, `trace`:
+
+* `snapshot`: the accessibility tree of the page after the step, as text (roles, names and text, indented). A failing
+  step has it too.
+* `screenshot`: a picture of the page after the step, embedded in the report as a PNG.
+* `trace`: for a failing step only, the path of `page.trace.zip` and the command that opens it (see
+  [Failure diagnostics](#failure-diagnostics)). A passing step has none. Every failing step links to the same file, which the next failing step replaces: after several failures all the links open the last trace. The path is absolute, so the report shows where the run happened.
+
+A step inside a custom executor has the same tab on the step that calls it. Without `report`, nothing is attached, and
+the JSON report has no `attachments` key.
+
+The report stays one file, with the pictures inside it. On a small demo page, two steps with five attachments added about
+20 KB; a real page costs more for each step, so turn `screenshot` on while you investigate, as for `trace`.
+
+What the page shows can be sensitive: the tree and the picture show what `fill` and `press` typed, and a report is made
+to be shared. venom masks the secrets a suite declares (`secrets:`) in the **text** of the tree, as it does in the output
+of a step. It cannot mask a picture or a trace. Do not publish the report of a suite that types a real secret into a page.
+
+While a dialog waits for an answer, the step captures nothing and logs a warning. A capture that fails is left out, with a
+warning; the step keeps its result.
 
 ## Traps
 * A mistyped selector passes `waitFor` with the state `hidden` or `detached` at once: an element that does not exist is

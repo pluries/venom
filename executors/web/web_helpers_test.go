@@ -551,6 +551,13 @@ func (p *fakePage) Screenshot(...playwright.PageScreenshotOptions) ([]byte, erro
 	return []byte("synthetic-png"), p.pw.call("Screenshot "+p.name, nil)
 }
 
+// ariaTree is the accessibility tree the fake page returns.
+const ariaTree = `- heading "Synthetic" [level=1]`
+
+func (p *fakePage) AriaSnapshot(...playwright.PageAriaSnapshotOptions) (string, error) {
+	return ariaTree, p.pw.call("AriaSnapshot "+p.name, nil)
+}
+
 // Goto aborts the navigation the page's main frame has in flight, as the browser does (net::ERR_ABORTED).
 func (p *fakePage) Goto(url string, _ ...playwright.PageGotoOptions) (playwright.Response, error) {
 	p.pw.mu.Lock()

@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Come usare l'executor Web in una test suite di venom.
-fingerprint: 17a91879296369554ef1278f4778fc41c3265ade9fd01484560f791dd558b381
+fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
 drafted_by: claude
-drafted_on: 2026-12-10
+drafted_on: 2026-12-11
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -64,6 +64,10 @@ Puoi definire parametri per configurare il browser usato durante la test suite. 
 * binaryPath: eseguibile del browser da usare al posto di quello di Playwright (solo `chrome`)
 * trace (default: `false`): salva una trace di Playwright di ogni step fallito in `page.trace.zip`. Vedi
   [Diagnostica degli errori](#failure-diagnostics)
+* report (default: nessuno): ciò che ogni step passa al report HTML (`venom run --html-report`), un elenco di `snapshot`
+  (l'albero di accessibilità della pagina, come testo), `screenshot` (un'immagine della pagina) e `trace` (un link alla
+  trace di uno step fallito; attiva la trace, come `trace: true`). Qualsiasi altro valore fa fallire Setup, prima che il
+  browser parta. Vedi [Il report HTML](#the-html-report)
 * testIdAttribute (default: `data-testid`): l'attributo che legge un locator `TESTID` (vedi [Locator](#locators)). Impostalo
   una sola volta per la suite, per una pagina che marca i suoi elementi con `data-test` o con un altro nome. Vedi [Insidie](#traps). Il nome deve corrispondere a `^[A-Za-z_][A-Za-z0-9_:.-]*$`: qualsiasi altro valore fa fallire il Setup, prima dell'avvio del browser
 
@@ -680,6 +684,40 @@ La trace contiene tutto ciò che lo step ha visto e digitato, **password incluse
 di rete. Il mascheramento dei secret di venom non vi si applica. venom la scrive leggibile solo dal suo proprietario, come
 `page.dump.html`. Non pubblicarla come artefatto di build e non farne il commit. Il tracing
 rallenta inoltre ogni step, di circa 20 ms su una pagina semplice: attivalo mentre indaghi su un errore.
+
+## Il report HTML {#the-html-report}
+Con `venom run --html-report`, il report mostra com'era la pagina, non solo che uno step è fallito. Lo si chiede con la
+variabile `report`, un elenco di tre valori possibili:
+
+```yaml
+vars:
+  web:
+    headless: true
+    report: [snapshot, screenshot, trace]
+```
+
+Ogni step web ha allora una scheda **Attachments** nel report, nell'ordine `snapshot`, `screenshot`, `trace`:
+
+* `snapshot`: l'albero di accessibilità della pagina dopo lo step, come testo (ruoli, nomi e testi, indentati). Ce l'ha
+  anche uno step fallito.
+* `screenshot`: un'immagine della pagina dopo lo step, incorporata nel report come PNG.
+* `trace`: solo per uno step fallito, il percorso di `page.trace.zip` e il comando che lo apre (vedi
+  [Diagnostica degli errori](#failure-diagnostics)). Uno step riuscito non ne ha. Ogni step fallito rimanda allo stesso file, che lo step fallito successivo sostituisce: dopo più errori tutti i link aprono l'ultima trace. Il percorso è assoluto: il report mostra dove è avvenuta l'esecuzione.
+
+Uno step dentro un executor personalizzato ha la stessa scheda sullo step che lo chiama. Senza `report` non viene
+allegato nulla, e il report JSON non ha la chiave `attachments`.
+
+Il report resta un unico file, con le immagini al suo interno. Su una piccola pagina dimostrativa, due step con cinque
+allegati hanno aggiunto circa 20 KB; una pagina reale costa di più per ogni step, quindi attiva `screenshot` mentre
+indaghi, come per `trace`.
+
+Ciò che la pagina mostra può essere sensibile: l'albero e l'immagine mostrano ciò che `fill` e `press` hanno digitato, e
+un report è fatto per essere condiviso. venom maschera i secret che una suite dichiara (`secrets:`) nel **testo**
+dell'albero, come nell'output di uno step. Non può mascherare un'immagine né una trace. Non pubblicare il report di una
+suite che digita un vero secret in una pagina.
+
+Finché un dialogo attende una risposta, lo step non cattura nulla e scrive un avviso nel log. Una cattura che fallisce
+viene omessa, con un avviso; lo step mantiene il suo risultato.
 
 ## Insidie {#traps}
 * Un selettore scritto male supera subito `waitFor` con lo stato `hidden` o `detached`: un elemento che non esiste è

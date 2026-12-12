@@ -461,6 +461,7 @@ func mergeUserExecutorResults(tsIn *TestStepResult, innerResults []TestStepResul
 		if len(innerResult.ComputedInfo) > 0 {
 			tsIn.ComputedInfo = append(tsIn.ComputedInfo, innerResult.ComputedInfo...)
 		}
+		tsIn.Attachments = append(tsIn.Attachments, innerResult.Attachments...)
 		if strings.TrimSpace(innerResult.Systemout) != "" {
 			tsIn.Systemout += innerResult.Systemout
 		}
