@@ -15,4 +15,5 @@ mobile:
   appSHA256: <sha-256 of the .zip, in hex>
   appId: <bundle id of the app>
   syncTimeout: 30
+  report: [snapshot, screenshot]
 readattr: label

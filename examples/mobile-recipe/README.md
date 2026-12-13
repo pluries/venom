@@ -37,7 +37,16 @@ with their result and the tabs of each step. The file is `results/test_results.h
 venom run --var-from-file ios.vars.yml tests/venom/counter.yml --html-report --output-dir results
 ```
 
-The report needs a run, and the run needs your device, so this example has no screenshot.
+The variable examples above set `mobile.report: [snapshot, screenshot]`, so each step of the report has an **Attachments** tab: the view hierarchy of the screen
+as text, and a picture of the device (see [the mobile executor page](https://github.com/pluries/venom/tree/master/executors/mobile) for the setting and its limits).
+A picture of the device can show what the app displays and what a step typed, and a report is made to be shared: turn the setting off, or do not publish the
+report, when the screen can show a secret.
+
+![The HTML report of the counter recipe: the Attachments tab of one step, with the start of the view hierarchy and the picture of the device showing 1](report.png)
+
+The screenshot is the report of this example's own run on the Android emulator, taken on 2026-12-13 with venom built from this repository on top of v1.5.0-pluries.2. The example was
+copied to a neutral folder first, so that no user name or home folder shows. In the report, the hierarchy box and the picture are shown in full; for the screenshot, a copy
+of the report limits the height of both so that they fit in one screen.
 
 ## Check the recipe without a device
 
@@ -53,5 +62,12 @@ only a run against a device does.
 ## What was proven, and when
 
 This recipe is the reference recipe of the project, adapted to its own spec. It was run on 2026-11-18 on iOS 26.5 (a simulator) and on Android 14 (an emulator), and each negative control failed as it
-should. It was not re-run for this example, and the example folder itself was only checked with `venom recipe check`. If you run it on another version of Appium, a driver or a device,
-you are the first to do so.
+should. It was run again for this example on 2026-12-13, from the files of this folder, on an Android 14 emulator and on an iOS 26.5 simulator, both behind a Mac, with Appium 3.9.0
+(`uiautomator2` 8.7.2, `xcuitest` 12.22.3): both cases passed on each. The two negative controls, one changed expected value per case, were run on Android only, and each failed on its own case.
+
+What that run was not:
+
+- The app was installed on the emulator and on the simulator by hand, and the recipe ran with `mobile.appId` only. The executor's own path, `mobile.app`
+  copied to the Mac through `mobile.ssh`, was not exercised by it.
+- Appium was reached through a port forward from a machine that cannot reach the Mac directly, not through `mobile.ssh`.
+- It was one run of two cases on the Flutter template, on one emulator and one simulator. If you run it on another version of Appium, a driver or a device, you are the first to do so.

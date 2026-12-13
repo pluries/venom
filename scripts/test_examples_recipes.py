@@ -92,11 +92,14 @@ class MobileRecipeExample(unittest.TestCase):
         self.assertRegex(text, r"(?is)venom\s+(does not|never)\s+install")
         self.assertRegex(text, r"(?is)(does not|never)[^.]*start")
 
-    def test_fr_005_the_readme_states_the_platforms_and_the_date_of_the_proof_and_that_it_was_not_rerun(self):
+    def test_fr_005_the_readme_states_the_platforms_and_the_dates_of_the_proof_and_what_the_run_was_not(self):
+        # Spec 026 (D-005): the recipe was run again for this example on 2026-12-13, so the earlier "not re-run" is no longer
+        # true. The rule stays what it was, a README honest about how far the proof goes: both dates, and what the run did not cover.
         text = read(MOBILE / "README.md")
-        for needle in ("iOS 26.5", "Android 14", "2026-11-18"):
+        for needle in ("iOS 26.5", "Android 14", "2026-11-18", "2026-12-13"):
             self.assertIn(needle, text)
-        self.assertRegex(text, r"(?i)not (re-?run|run again|repeated)")
+        self.assertRegex(text, r"(?i)was not exercised")
+        self.assertRegex(text, r"(?i)on Android only")
 
     def test_us2_as3_the_variable_examples_hold_placeholders_only(self):
         for name in ("android.vars.example.yml", "ios.vars.example.yml"):
@@ -282,6 +285,76 @@ class HtmlReportInTheExamples(unittest.TestCase):
             self.assertIn("--html-report", text, rel)
             self.assertIn("test_results.html", text, rel)
             self.assertRegex(text, r"!\[[^\]]+\]\([./]*examples/web-recipe/report\.png\)", rel)
+
+
+class MobileExampleReport(unittest.TestCase):
+    """Spec 026: the mobile example shows a real report and says what was run, on a device, on 2026-12-13.
+
+    Scenarios: US1-AS1 (the README shows the picture), US1-AS2 (the picture is a small PNG with no text chunk), US1-AS3 (the account
+    of the run, and the old sentences gone), US2-AS1 and US2-AS2 (the variable examples), US3-AS1 to US3-AS3 (the page in six
+    languages and the site image)."""
+
+    DIR = ROOT / "examples" / "mobile-recipe"
+    PNG = DIR / "report.png"
+    PAGES = ["site/pages/examples.md"] + [f"site/i18n/{lang}/examples.md" for lang in ("fr", "de", "it", "es", "zh")]
+    OLD = {
+        "site/pages/examples.md": "was not run again for this example",
+        "site/i18n/fr/examples.md": "n'a pas été relancée pour cet exemple",
+        "site/i18n/de/examples.md": "für dieses Beispiel nicht erneut ausgeführt",
+        "site/i18n/it/examples.md": "non è stata rieseguita per questo esempio",
+        "site/i18n/es/examples.md": "no se volvió a ejecutar para este ejemplo",
+        "site/i18n/zh/examples.md": "本示例没有重新运行",
+    }
+
+    def test_us1_as1_the_readme_shows_the_picture_with_version_date_and_folder(self):
+        text = read(self.DIR / "README.md")
+        self.assertRegex(text, r"!\[[^\]]+\]\(report\.png\)")
+        self.assertRegex(text, r"v1\.5\.0-pluries\.\d")
+        self.assertRegex(text, r"2026-12-\d\d")
+        self.assertIn("neutral folder", text)
+        self.assertIn("Attachments", text)
+        self.assertRegex(text, r"(?i)own run on the Android emulator")
+        self.assertTrue(self.PNG.is_file())
+
+    def test_us1_as2_and_nfr_001_the_picture_is_a_small_png_with_no_text_chunk(self):
+        data = self.PNG.read_bytes()
+        self.assertEqual(b"\x89PNG\r\n\x1a\n", data[:8])
+        self.assertLessEqual(len(data), 200_000)
+        self.assertGreaterEqual(int.from_bytes(data[16:20], "big"), 1000)
+        for chunk in (b"tEXt", b"iTXt", b"zTXt"):
+            self.assertNotIn(chunk, data)
+
+    def test_us1_as3_the_readme_says_what_was_run_and_not_the_old_sentences(self):
+        text = read(self.DIR / "README.md")
+        for needle in ("2026-12-13", "Android 14", "iOS 26.5", "mobile.ssh", "by hand"):
+            self.assertIn(needle, text, needle)
+        self.assertNotIn("no screenshot", text)
+        self.assertNotIn("was not re-run for this example", text)
+
+    def test_us2_as1_both_variable_examples_turn_the_report_on(self):
+        for name in ("android.vars.example.yml", "ios.vars.example.yml"):
+            self.assertRegex(read(self.DIR / name), r"(?m)^  report: \[snapshot, screenshot\]\s*$", name)
+        text = read(self.DIR / "README.md")
+        self.assertIn("mobile.report", text)
+
+    def test_us2_as2_the_variable_examples_keep_their_placeholders_and_hold_no_real_value(self):
+        for name in ("android.vars.example.yml", "ios.vars.example.yml"):
+            text = read(self.DIR / name)
+            for placeholder in ("<mac host or address>", "<ssh user>", "<path of the private key>"):
+                self.assertIn(placeholder, text, f"{name}: {placeholder}")
+            for real in ("botbuilder", "10.10.", "id_ed25519", "vm0"):
+                self.assertNotIn(real, text, f"{name}: {real}")
+
+    def test_us3_as1_and_as3_the_page_says_the_recipe_ran_again_and_not_the_old_sentence(self):
+        for rel in self.PAGES:
+            text = read(ROOT / rel)
+            self.assertIn("2026-12-13", text, rel)
+            self.assertNotIn(self.OLD[rel], text, rel)
+
+    def test_us3_as2_the_page_shows_the_picture_and_the_site_image_copies_it(self):
+        for rel in self.PAGES:
+            self.assertRegex(read(ROOT / rel), r"!\[[^\]]+\]\([./]*examples/mobile-recipe/report\.png\)", rel)
+        self.assertIn("COPY examples/mobile-recipe/report.png examples/mobile-recipe/report.png", read(ROOT / "deploy" / "site" / "Dockerfile"))
 
 
 @unittest.skipUnless(VENOM_BIN and Path(VENOM_BIN).is_file(), "set VENOM_BIN to a venom executable to run the checks")

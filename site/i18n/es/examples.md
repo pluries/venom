@@ -2,9 +2,9 @@
 translates: examples
 title: Ejemplos
 description: Ejemplos ejecutables de suites de Venom Pluries: una API HTTP, un servicio gRPC, una receta web, una receta de app Angular y una receta móvil.
-fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
+fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-13
 status: machine-drafted
 ---
 Pequeños ejemplos muestran cómo son las suites de Venom Pluries: una primera suite para una API HTTP y para un servicio gRPC, y una receta para una página web, para una app Angular de una sola página y para una app móvil. Cada uno es su propia carpeta con un README que explica cómo ejecutarlo. Los datos son inventados.
@@ -68,7 +68,11 @@ $ venom recipe check --specs-dir specs --coverage counter-app tests/venom
 $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
-La comprobación no necesita un dispositivo. La receta se ejecutó en iOS 26.5 y Android 14 el 2026-11-18 y no se volvió a ejecutar para este ejemplo.
+La comprobación no necesita un dispositivo. La receta se ejecutó en iOS 26.5 y Android 14 el 2026-11-18, y se volvió a ejecutar para este ejemplo el 2026-12-13, en un emulador Android 14 y un simulador iOS 26.5: los dos casos pasaron. La app se instaló en el dispositivo a mano, así que la copia de la app que hace el propio executor mediante `mobile.ssh` no se ejercitó.
+
+El informe de esa ejecución, con la pestaña Attachments de un paso abierta (la jerarquía de vistas de la pantalla y una imagen del dispositivo):
+
+![El informe HTML de la receta móvil: la pestaña Attachments de un paso, con la jerarquía de vistas y una imagen del dispositivo](../../examples/mobile-recipe/report.png)
 
 ## El informe HTML {#the-html-report}
 

@@ -2,9 +2,9 @@
 translates: examples
 title: Exemples
 description: Exemples exécutables de suites Venom Pluries : une API HTTP, un service gRPC, une recette web, une recette d'application Angular et une recette mobile.
-fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
+fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-13
 status: machine-drafted
 ---
 De petits exemples montrent à quoi ressemblent les suites Venom Pluries : une première suite pour une API HTTP et pour un service gRPC, et une recette pour une page web, pour une application Angular d'une seule page et pour une application mobile. Chacun est son propre dossier avec un README qui explique comment l'exécuter. Les données sont inventées.
@@ -68,7 +68,11 @@ $ venom recipe check --specs-dir specs --coverage counter-app tests/venom
 $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
-La vérification n'a pas besoin d'appareil. La recette a été exécutée sur iOS 26.5 et Android 14 le 2026-11-18, et n'a pas été relancée pour cet exemple.
+La vérification n'a pas besoin d'appareil. La recette a été exécutée sur iOS 26.5 et Android 14 le 2026-11-18, puis relancée pour cet exemple le 2026-12-13, sur un émulateur Android 14 et un simulateur iOS 26.5 : les deux cas ont réussi. L'application a été installée sur l'appareil à la main, donc la copie de l'application par l'executor lui-même via `mobile.ssh` n'a pas été exercée.
+
+Le rapport de cette exécution, avec l'onglet Attachments d'une étape ouvert (la hiérarchie des vues de l'écran et une image de l'appareil) :
+
+![Le rapport HTML de la recette mobile : l'onglet Attachments d'une étape, avec la hiérarchie des vues et une image de l'appareil](../../examples/mobile-recipe/report.png)
 
 ## Le rapport HTML {#the-html-report}
 

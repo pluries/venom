@@ -2,9 +2,9 @@
 translates: examples
 title: 示例
 description: Venom Pluries 测试套件的可运行示例：一个 HTTP API、一个 gRPC 服务、一个 Web 配方、一个 Angular 应用配方和一个移动配方。
-fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
+fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-13
 status: machine-drafted
 ---
 几个小示例展示了 Venom Pluries 测试套件的样子：针对 HTTP API 和 gRPC 服务的第一个测试套件，以及针对网页、Angular 单页应用和移动应用的配方。每个示例都是独立的文件夹，附带说明运行方法的 README。其中的数据都是虚构的。
@@ -68,7 +68,11 @@ $ venom recipe check --specs-dir specs --coverage counter-app tests/venom
 $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
-检查不需要设备。该配方于 2026-11-18 在 iOS 26.5 和 Android 14 上运行过，本示例没有重新运行。
+检查不需要设备。该配方于 2026-11-18 在 iOS 26.5 和 Android 14 上运行过，并于 2026-12-13 为本示例重新运行，使用 Android 14 模拟器和 iOS 26.5 模拟器：两个用例均通过。应用是手动安装到设备上的，因此 executor 自行通过 `mobile.ssh` 复制应用的路径没有被执行到。
+
+该次运行的报告，其中打开了某一步骤的 Attachments 标签页（屏幕的视图层级和设备截图）：
+
+![移动配方的 HTML 报告：某一步骤的 Attachments 标签页，含视图层级和设备截图](../../examples/mobile-recipe/report.png)
 
 ## HTML 报告 {#the-html-report}
 

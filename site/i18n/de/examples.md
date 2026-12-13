@@ -2,9 +2,9 @@
 translates: examples
 title: Beispiele
 description: Lauffähige Beispiele für Venom-Pluries-Suiten: eine HTTP-API, ein gRPC-Dienst, ein Web-Rezept, ein Rezept für eine Angular-App und ein Mobil-Rezept.
-fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
+fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-13
 status: machine-drafted
 ---
 Kleine Beispiele zeigen, wie Venom-Pluries-Suiten aussehen: eine erste Suite für eine HTTP-API und für einen gRPC-Dienst sowie ein Rezept für eine Webseite, für eine Angular-Single-Page-App und für eine mobile App. Jedes ist ein eigener Ordner mit einer README, die erklärt, wie man es ausführt. Die Daten sind erfunden.
@@ -68,7 +68,11 @@ $ venom recipe check --specs-dir specs --coverage counter-app tests/venom
 $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
-Die Prüfung braucht kein Gerät. Das Rezept lief am 2026-11-18 auf iOS 26.5 und Android 14 und wurde für dieses Beispiel nicht erneut ausgeführt.
+Die Prüfung braucht kein Gerät. Das Rezept lief am 2026-11-18 auf iOS 26.5 und Android 14 und wurde am 2026-12-13 für dieses Beispiel erneut ausgeführt, auf einem Android-14-Emulator und einem iOS-26.5-Simulator: Beide Fälle bestanden. Die App wurde von Hand auf dem Gerät installiert, daher wurde das eigene Kopieren der App durch den Executor über `mobile.ssh` nicht geprüft.
+
+Der Bericht dieses Laufs, mit geöffnetem Attachments-Tab eines Schritts (die View-Hierarchie des Bildschirms und ein Bild des Geräts):
+
+![Der HTML-Bericht des Mobile-Rezepts: der Attachments-Tab eines Schritts, mit der View-Hierarchie und einem Bild des Geräts](../../examples/mobile-recipe/report.png)
 
 ## Der HTML-Bericht {#the-html-report}
 

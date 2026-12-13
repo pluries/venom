@@ -2,9 +2,9 @@
 translates: examples
 title: Esempi
 description: Esempi eseguibili di suite Venom Pluries: un'API HTTP, un servizio gRPC, una ricetta web, una ricetta per un'app Angular e una ricetta mobile.
-fingerprint: 7026b445887e08c1dcb746635fe5b987db9635d69795a96b12f412fff74ac4d4
+fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-13
 status: machine-drafted
 ---
 Piccoli esempi mostrano come sono fatte le suite Venom Pluries: una prima suite per un'API HTTP e per un servizio gRPC, e una ricetta per una pagina web, per un'app Angular a pagina singola e per un'app mobile. Ognuno è una cartella a sé con un README che spiega come eseguirlo. I dati sono inventati.
@@ -68,7 +68,11 @@ $ venom recipe check --specs-dir specs --coverage counter-app tests/venom
 $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
-Il controllo non richiede un dispositivo. La ricetta è stata eseguita su iOS 26.5 e Android 14 il 2026-11-18 e non è stata rieseguita per questo esempio.
+Il controllo non richiede un dispositivo. La ricetta è stata eseguita su iOS 26.5 e Android 14 il 2026-11-18, e rieseguita per questo esempio il 2026-12-13, su un emulatore Android 14 e un simulatore iOS 26.5: entrambi i casi sono passati. L'app è stata installata sul dispositivo a mano, quindi la copia dell'app da parte dell'executor stesso tramite `mobile.ssh` non è stata esercitata.
+
+Il report di quell'esecuzione, con la scheda Attachments di uno step aperta (la gerarchia delle view dello schermo e un'immagine del dispositivo):
+
+![Il rapporto HTML della ricetta mobile: la scheda Attachments di uno step, con la gerarchia delle view e un'immagine del dispositivo](../../examples/mobile-recipe/report.png)
 
 ## Il rapporto HTML {#the-html-report}
 

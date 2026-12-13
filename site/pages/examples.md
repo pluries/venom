@@ -59,7 +59,11 @@ $ venom recipe check --specs-dir specs --coverage counter-app tests/venom
 $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
 
-The check needs no device. The recipe was run on iOS 26.5 and Android 14 on 2026-11-18, and was not run again for this example.
+The check needs no device. The recipe was run on iOS 26.5 and Android 14 on 2026-11-18, and run again for this example on 2026-12-13, on an Android 14 emulator and an iOS 26.5 simulator, where both cases passed. The app was installed on the device by hand, so the executor's own copy of the app through `mobile.ssh` was not exercised.
+
+The report of that run, with the Attachments tab of one step open (the view hierarchy of the screen and a picture of the device):
+
+![The HTML report of the mobile recipe: the Attachments tab of one step, with the view hierarchy and a picture of the device](../../examples/mobile-recipe/report.png)
 
 ## The HTML report
 
