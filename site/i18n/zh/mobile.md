@@ -2,9 +2,9 @@
 translates: mobile
 title: Mobile
 description: 如何在 venom 测试套件中使用 Mobile executor。
-fingerprint: b5add67e3549852f87f31f8dbe9f13cb7b412228964257c765cad39d54a9af9c
+fingerprint: f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-12
 status: machine-drafted
 ---
 # Venom - Executor Mobile {#venom---executor-mobile}
@@ -58,6 +58,7 @@ vars:
 | `mobile.syncTimeout` | 否 | executor 等待元素的秒数，默认 `10`。 |
 | `mobile.sessionTimeout` | 否 | 打开会话允许的秒数，Android 上默认 `180`，iOS 上默认 `300`，因为 iOS 上的第一个会话要构建 WebDriverAgent。 |
 | `mobile.idleTimeout` | 否 | 服务器在没有命令时保持会话打开的秒数，默认 `120`（作为 `appium:newCommandTimeout` 发送）。 |
+| `mobile.report` | 否 | 每个步骤交给 HTML 报告（`venom run --html-report`）的内容：由 `snapshot`（视图层级）和 `screenshot`（设备截图）组成的列表。默认：无。参见 [HTML 报告](#the-html-report)。 |
 
 三个超时中任何一个为负数都会被拒绝。错误的值会在发送任何请求之前被拒绝。
 
@@ -290,6 +291,34 @@ vars:
 **警告：这两个文件都会显示屏幕上的内容，包括您输入的或应用显示的机密。** 它们不在 venom 报告的机密隐藏范围之内。它们以权限 0600 写入工作文件夹。请不要把它们作为构建产物发布。下一个失败的步骤会替换它们；通过的步骤不会写入也不会删除任何东西。获取其中一个文件失败只会在日志中产生一条警告，不会掩盖步骤自身的失败。误用错误，或服务器已不存在的会话，不会写入任何东西。
 
 在**同一个目录**中启动的两次 venom 运行会互相覆盖对方的文件。请从不同的目录运行它们。
+
+## HTML 报告 {#the-html-report}
+
+使用 `venom run --html-report` 时，报告会显示屏幕当时的样子，而不只是某个步骤失败了。通过变量 `report` 来请求，它是一个列表，可以包含两个取值中的一个或两个：
+
+```yaml
+vars:
+  mobile:
+    url: http://127.0.0.1:4723
+    platform: android
+    device: emulator-5554
+    report: [snapshot, screenshot]
+```
+
+之后，每个 mobile 步骤在报告中都有一个 **Attachments** 标签页，顺序为 `snapshot`、`screenshot`：
+
+* `snapshot`：步骤之后屏幕的视图层级，以文本形式给出（即服务器返回的 XML）。失败的步骤同样有它。
+* `screenshot`：步骤之后设备的截图，以 PNG 形式嵌入报告。
+
+没有 `trace` 这个取值：Appium 没有 Playwright 所记录的那种 trace。没有 `report` 时，不附加任何内容，JSON 报告中也没有 `attachments` 键。此时 executor 不会比以前向服务器多请求任何东西。
+
+报告仍然是一个文件，图片包含在其中。真实屏幕每一步的开销比小页面更大，因此只在排查问题时才开启 `screenshot`。
+
+屏幕上显示的内容可能很敏感：视图层级和图片会显示步骤输入的内容以及应用显示的内容，而报告本来就是用来分享的。venom 会在视图层级的**文本**中屏蔽套件声明的密钥（`secrets:`），与它在步骤输出中的做法相同。它无法屏蔽图片。不要发布那些向应用输入真实密钥的套件的报告，也不要发布显示真实密钥的应用的报告。这与上文的失败文件是同一个限制。
+
+失败的步骤会请求两次视图层级和图片：一次用于上文的两个文件，一次用于报告。
+
+某次捕获失败时（服务器返回错误、响应为空或过大、会话已消失），它会被省略，并在日志中给出警告；另一个仍会被获取，步骤保留其结果。`report` 中的取值有误时，测试用例在打开时就会失败，且在向服务器发出任何请求之前。捕获也绝不会占用步骤自身 `timeout:` 的时间：当步骤剩余时间不足时，它会被省略，并给出警告。
 
 ## 通过 SSH 连接 Mac {#reaching-the-mac-through-ssh}
 

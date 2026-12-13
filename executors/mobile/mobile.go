@@ -92,6 +92,9 @@ type Result struct {
 	App         string   `json:"app,omitempty" yaml:"app,omitempty"`
 	AppSHA256   string   `json:"appsha256,omitempty" yaml:"appsha256,omitempty"`
 	AppID       string   `json:"appid,omitempty" yaml:"appid,omitempty"`
+
+	// attachments are what mobile.report asked for after the step; the engine reads them through Attachments.
+	attachments []venom.Attachment
 }
 
 // ZeroValueResult return an empty implementation of this executor result
@@ -195,6 +198,7 @@ func (Executor) Run(ctx context.Context, step venom.TestStep) (interface{}, erro
 		s.diagnose(ctx, err)
 	}
 	result.TimeSeconds = time.Since(start).Seconds()
+	result.attachments = s.capture(ctx)
 	return result, nil
 }
 

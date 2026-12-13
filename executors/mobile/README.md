@@ -55,6 +55,7 @@ vars:
 | `mobile.syncTimeout` | no | Seconds the executor waits for an element, default `10`. |
 | `mobile.sessionTimeout` | no | Seconds allowed to open the session, default `180` on Android and `300` on iOS, where the first session builds WebDriverAgent. |
 | `mobile.idleTimeout` | no | Seconds the server keeps the session open without a command, default `120` (sent as `appium:newCommandTimeout`). |
+| `mobile.report` | no | What each step hands to the HTML report (`venom run --html-report`): a list of `snapshot` (the view hierarchy) and `screenshot` (a picture of the device). Default: none. See [The HTML report](#the-html-report). |
 
 A negative number for any of the three timeouts is refused. A wrong value is refused before any request is sent.
 
@@ -328,6 +329,34 @@ failure to fetch one file is a warning in the log and does not hide the step's o
 the server no longer has, writes nothing.
 
 Two venom runs started in the **same directory** overwrite each other's files. Run them from different directories.
+
+## The HTML report
+
+With `venom run --html-report`, the report shows what the screen looked like, not only that a step failed. Ask for it with the variable `report`, a list of either or both of two values:
+
+```yaml
+vars:
+  mobile:
+    url: http://127.0.0.1:4723
+    platform: android
+    device: emulator-5554
+    report: [snapshot, screenshot]
+```
+
+Each mobile step then has an **Attachments** tab in the report, in the order `snapshot`, `screenshot`:
+
+* `snapshot`: the view hierarchy of the screen after the step, as text (the XML the server returns). A failing step has it too.
+* `screenshot`: a picture of the device after the step, embedded in the report as a PNG.
+
+There is no `trace` value: Appium has no trace of the kind Playwright records. Without `report`, nothing is attached, and the JSON report has no `attachments` key. The executor then asks the server for nothing more than before.
+
+The report stays one file, with the pictures inside it. A real screen costs more for each step than a small page does, so turn `screenshot` on while you investigate.
+
+What the screen shows can be sensitive: the hierarchy and the picture show what a step typed and what the app displays, and a report is made to be shared. venom masks the secrets a suite declares (`secrets:`) in the **text** of the hierarchy, as it does in the output of a step. It cannot mask a picture. Do not publish the report of a suite that types a real secret into an app, or of an app that displays one. This is the same limit as the failure files above.
+
+A failing step asks for the hierarchy and the picture twice: once for the two files above, once for the report.
+
+A capture that fails (an error from the server, an empty or oversized answer, a session that is gone) is left out with a warning in the log; the other one is still taken and the step keeps its result. A wrong value in `report` fails the test case when it opens, before any request to the server. A capture also never uses the time of the step's own `timeout:`: when the step has too little time left for it, it is left out with a warning.
 
 ## Reaching the Mac through SSH
 

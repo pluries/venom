@@ -36,6 +36,7 @@ type session struct {
 	c           *client
 	facts       runFacts
 	syncTimeout time.Duration
+	report      reportConfig // what mobile.report asks for after each step (spec 025)
 
 	runMu  sync.Mutex
 	closed bool // guarded by runMu
@@ -112,6 +113,7 @@ func openSessionOn(ctx context.Context, cfg setupConfig, c *client) (*session, e
 		id:          answer.SessionID,
 		c:           c,
 		syncTimeout: cfg.syncTimeout,
+		report:      cfg.report,
 		facts:       factsOf(cfg, answer.Capabilities),
 		base:        base,
 		cancel:      cancel,

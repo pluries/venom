@@ -63,6 +63,7 @@ type setupConfig struct {
 	syncTimeout    time.Duration
 	sessionTimeout time.Duration
 	idleTimeout    int          // seconds, as the server takes it
+	report         reportConfig // what mobile.report asks for after each step (spec 025)
 	ssh            *sshSettings // nil without mobile.ssh.host: the server is reached directly
 }
 
@@ -90,6 +91,9 @@ func readConfig(ctx context.Context) (setupConfig, error) {
 		return cfg, err
 	}
 	if err := cfg.readLimits(ctx); err != nil {
+		return cfg, err
+	}
+	if cfg.report, err = readReport(ctx); err != nil {
 		return cfg, err
 	}
 	return cfg, checkCapabilities(cfg.capabilities)

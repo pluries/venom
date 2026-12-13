@@ -2,9 +2,9 @@
 translates: mobile
 title: Mobile
 description: Comment utiliser l'executor Mobile dans une suite de tests venom.
-fingerprint: b5add67e3549852f87f31f8dbe9f13cb7b412228964257c765cad39d54a9af9c
+fingerprint: f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-12
 status: machine-drafted
 ---
 # Venom - Executor Mobile {#venom---executor-mobile}
@@ -63,6 +63,7 @@ vars:
 | `mobile.syncTimeout` | non | Secondes pendant lesquelles l'executor attend un élément, `10` par défaut. |
 | `mobile.sessionTimeout` | non | Secondes accordées pour ouvrir la session, `180` par défaut sur Android et `300` sur iOS, où la première session construit WebDriverAgent. |
 | `mobile.idleTimeout` | non | Secondes pendant lesquelles le serveur garde la session ouverte sans commande, `120` par défaut (envoyé comme `appium:newCommandTimeout`). |
+| `mobile.report` | non | Ce que chaque étape transmet au rapport HTML (`venom run --html-report`) : une liste de `snapshot` (la hiérarchie des vues) et `screenshot` (une image de l'appareil). Par défaut : rien. Voir [Le rapport HTML](#the-html-report). |
 
 Un nombre négatif pour l'un des trois délais est refusé. Une valeur incorrecte est refusée avant l'envoi de toute requête.
 
@@ -336,6 +337,34 @@ fichier est un avertissement dans le journal et ne masque pas l'échec propre de
 que le serveur n'a plus, n'écrit rien.
 
 Deux exécutions de venom lancées dans le **même répertoire** écrasent mutuellement leurs fichiers. Lancez-les depuis des répertoires différents.
+
+## Le rapport HTML {#the-html-report}
+
+Avec `venom run --html-report`, le rapport montre à quoi ressemblait l'écran, pas seulement qu'une étape a échoué. Demandez-le avec la variable `report`, une liste de l'une ou des deux valeurs possibles :
+
+```yaml
+vars:
+  mobile:
+    url: http://127.0.0.1:4723
+    platform: android
+    device: emulator-5554
+    report: [snapshot, screenshot]
+```
+
+Chaque étape mobile a alors un onglet **Attachments** dans le rapport, dans l'ordre `snapshot`, `screenshot` :
+
+* `snapshot` : la hiérarchie des vues de l'écran après l'étape, en texte (le XML que renvoie le serveur). Une étape en échec l'a aussi.
+* `screenshot` : une image de l'appareil après l'étape, intégrée au rapport en PNG.
+
+Il n'y a pas de valeur `trace` : Appium n'a pas de trace du genre de celle que Playwright enregistre. Sans `report`, rien n'est joint, et le rapport JSON n'a pas de clé `attachments`. L'executor ne demande alors rien de plus au serveur qu'auparavant.
+
+Le rapport reste un seul fichier, avec les images à l'intérieur. Un vrai écran coûte davantage à chaque étape qu'une petite page : activez donc `screenshot` pendant que vous enquêtez.
+
+Ce que l'écran affiche peut être sensible : la hiérarchie et l'image montrent ce qu'une étape a saisi et ce que l'application affiche, et un rapport est fait pour être partagé. venom masque les secrets qu'une suite déclare (`secrets:`) dans le **texte** de la hiérarchie, comme dans la sortie d'une étape. Il ne peut pas masquer une image. Ne publiez pas le rapport d'une suite qui saisit un vrai secret dans une application, ni celui d'une application qui en affiche un. C'est la même limite que pour les fichiers d'échec ci-dessus.
+
+Une étape en échec demande la hiérarchie et l'image deux fois : une fois pour les deux fichiers ci-dessus, une fois pour le rapport.
+
+Une capture qui échoue (une erreur du serveur, une réponse vide ou trop grande, une session disparue) est omise, avec un avertissement dans le journal ; l'autre est quand même prise et l'étape garde son résultat. Une valeur fausse dans `report` fait échouer le cas de test à son ouverture, avant toute requête au serveur. Une capture n'utilise pas non plus le temps du `timeout:` de l'étape : quand il ne reste pas assez de temps à l'étape, elle est omise, avec un avertissement.
 
 ## Atteindre le Mac par SSH {#reaching-the-mac-through-ssh}
 

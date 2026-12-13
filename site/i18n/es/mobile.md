@@ -2,9 +2,9 @@
 translates: mobile
 title: Mobile
 description: Cómo usar el executor Mobile en una suite de pruebas de venom.
-fingerprint: b5add67e3549852f87f31f8dbe9f13cb7b412228964257c765cad39d54a9af9c
+fingerprint: f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-12
 status: machine-drafted
 ---
 # Venom - Executor Mobile {#venom---executor-mobile}
@@ -63,6 +63,7 @@ vars:
 | `mobile.syncTimeout` | no | Segundos que el executor espera a un elemento, `10` por defecto. |
 | `mobile.sessionTimeout` | no | Segundos permitidos para abrir la sesión, `180` por defecto en Android y `300` en iOS, donde la primera sesión compila WebDriverAgent. |
 | `mobile.idleTimeout` | no | Segundos que el servidor mantiene abierta la sesión sin recibir un comando, `120` por defecto (se envía como `appium:newCommandTimeout`). |
+| `mobile.report` | no | Lo que cada paso entrega al informe HTML (`venom run --html-report`): una lista de `snapshot` (la jerarquía de vistas) y `screenshot` (una imagen del dispositivo). Por defecto: nada. Véase [El informe HTML](#the-html-report). |
 
 Un número negativo en cualquiera de los tres tiempos de espera se rechaza. Un valor incorrecto se rechaza antes de enviar cualquier petición.
 
@@ -336,6 +337,34 @@ fallo al obtener un archivo es una advertencia en el registro y no oculta el fal
 que el servidor ya no tiene, no escribe nada.
 
 Dos ejecuciones de venom iniciadas en el **mismo directorio** se sobrescriben los archivos. Ejecútelas desde directorios distintos.
+
+## El informe HTML {#the-html-report}
+
+Con `venom run --html-report`, el informe muestra cómo se veía la pantalla, no solo que un paso falló. Se pide con la variable `report`, una lista de uno o de los dos valores posibles:
+
+```yaml
+vars:
+  mobile:
+    url: http://127.0.0.1:4723
+    platform: android
+    device: emulator-5554
+    report: [snapshot, screenshot]
+```
+
+Cada paso mobile tiene entonces en el informe una pestaña **Attachments**, en el orden `snapshot`, `screenshot`:
+
+* `snapshot`: la jerarquía de vistas de la pantalla después del paso, como texto (el XML que devuelve el servidor). Un paso que falla también la tiene.
+* `screenshot`: una imagen del dispositivo después del paso, incrustada en el informe como PNG.
+
+No hay un valor `trace`: Appium no tiene una traza como la que registra Playwright. Sin `report` no se adjunta nada, y el informe JSON no tiene la clave `attachments`. El executor entonces no pide al servidor nada más que antes.
+
+El informe sigue siendo un solo archivo, con las imágenes dentro. Una pantalla real cuesta más en cada paso que una página pequeña: active `screenshot` solo mientras investiga.
+
+Lo que muestra la pantalla puede ser sensible: la jerarquía y la imagen muestran lo que un paso escribió y lo que la app muestra, y un informe está hecho para compartirse. venom oculta los secretos que una suite declara (`secrets:`) en el **texto** de la jerarquía, como en la salida de un paso. No puede ocultar una imagen. No publique el informe de una suite que escribe un secreto real en una app, ni el de una app que muestra uno. Es el mismo límite que el de los archivos de fallo de arriba.
+
+Un paso que falla pide la jerarquía y la imagen dos veces: una para los dos archivos de arriba y otra para el informe.
+
+Una captura que falla (un error del servidor, una respuesta vacía o demasiado grande, una sesión desaparecida) se omite, con una advertencia en el registro; la otra se toma igualmente y el paso conserva su resultado. Un valor incorrecto en `report` hace fallar el caso de prueba al abrirse, antes de cualquier petición al servidor. Una captura tampoco usa nunca el tiempo del `timeout:` del paso: cuando al paso le queda muy poco tiempo, se omite, con una advertencia.
 
 ## Llegar al Mac mediante SSH {#reaching-the-mac-through-ssh}
 

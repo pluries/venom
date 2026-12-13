@@ -2,9 +2,9 @@
 translates: mobile
 title: Mobile
 description: Den Mobile-executor in einer venom-Test-Suite verwenden.
-fingerprint: b5add67e3549852f87f31f8dbe9f13cb7b412228964257c765cad39d54a9af9c
+fingerprint: f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be
 drafted_by: claude
-drafted_on: 2026-11-16
+drafted_on: 2026-12-12
 status: machine-drafted
 ---
 # Venom - Executor Mobile {#venom---executor-mobile}
@@ -64,6 +64,7 @@ vars:
 | `mobile.syncTimeout` | nein | Sekunden, die der executor auf ein Element wartet, Standard `10`. |
 | `mobile.sessionTimeout` | nein | Sekunden, die zum Öffnen der Sitzung erlaubt sind, Standard `180` unter Android und `300` unter iOS, wo die erste Sitzung WebDriverAgent baut. |
 | `mobile.idleTimeout` | nein | Sekunden, die der Server die Sitzung ohne Befehl offen hält, Standard `120` (gesendet als `appium:newCommandTimeout`). |
+| `mobile.report` | nein | Was jeder Schritt an den HTML-Bericht übergibt (`venom run --html-report`): eine Liste aus `snapshot` (die View-Hierarchie) und `screenshot` (ein Bild des Geräts). Standard: nichts. Siehe [Der HTML-Bericht](#the-html-report). |
 
 Eine negative Zahl für eines der drei Timeouts wird abgelehnt. Ein falscher Wert wird abgelehnt, bevor eine Anfrage gesendet wird.
 
@@ -337,6 +338,34 @@ Datei nicht abrufen lässt, ist eine Warnung im Log und verdeckt nicht den eigen
 die der Server nicht mehr hat, schreibt nichts.
 
 Zwei venom-Läufe, die im **selben Verzeichnis** gestartet werden, überschreiben gegenseitig ihre Dateien. Starten Sie sie aus verschiedenen Verzeichnissen.
+
+## Der HTML-Bericht {#the-html-report}
+
+Mit `venom run --html-report` zeigt der Bericht, wie der Bildschirm aussah, nicht nur, dass ein Schritt fehlgeschlagen ist. Fordern Sie das mit der Variable `report` an, einer Liste mit einem oder beiden der zwei möglichen Werte:
+
+```yaml
+vars:
+  mobile:
+    url: http://127.0.0.1:4723
+    platform: android
+    device: emulator-5554
+    report: [snapshot, screenshot]
+```
+
+Jeder mobile Schritt hat dann im Bericht einen Tab **Attachments**, in der Reihenfolge `snapshot`, `screenshot`:
+
+* `snapshot`: die View-Hierarchie des Bildschirms nach dem Schritt, als Text (das XML, das der Server zurückgibt). Ein fehlgeschlagener Schritt hat sie ebenfalls.
+* `screenshot`: ein Bild des Geräts nach dem Schritt, als PNG in den Bericht eingebettet.
+
+Einen Wert `trace` gibt es nicht: Appium hat keine Trace von der Art, wie Playwright sie aufzeichnet. Ohne `report` wird nichts angehängt, und der JSON-Bericht hat keinen Schlüssel `attachments`. Der Executor fragt den Server dann nach nichts mehr als zuvor.
+
+Der Bericht bleibt eine einzige Datei, mit den Bildern darin. Ein echter Bildschirm kostet bei jedem Schritt mehr als eine kleine Seite; schalten Sie `screenshot` daher nur ein, solange Sie nach einem Fehler suchen.
+
+Was der Bildschirm zeigt, kann sensibel sein: Die Hierarchie und das Bild zeigen, was ein Schritt eingegeben hat und was die App anzeigt, und ein Bericht ist zum Weitergeben gedacht. venom maskiert die Secrets, die eine Suite deklariert (`secrets:`), im **Text** der Hierarchie, wie in der Ausgabe eines Schritts. Ein Bild kann es nicht maskieren. Veröffentlichen Sie nicht den Bericht einer Suite, die ein echtes Secret in eine App eingibt, oder einer App, die eines anzeigt. Das ist dieselbe Grenze wie bei den Fehlerdateien oben.
+
+Ein fehlgeschlagener Schritt fragt Hierarchie und Bild zweimal ab: einmal für die beiden Dateien oben, einmal für den Bericht.
+
+Eine Aufnahme, die fehlschlägt (ein Fehler des Servers, eine leere oder zu große Antwort, eine verschwundene Sitzung), wird mit einer Warnung im Log ausgelassen; die andere wird trotzdem aufgenommen, und der Schritt behält sein Ergebnis. Ein falscher Wert in `report` lässt den Testfall beim Öffnen fehlschlagen, vor jeder Anfrage an den Server. Eine Aufnahme verbraucht auch nie die Zeit des eigenen `timeout:` des Schritts: Bleibt dem Schritt dafür zu wenig Zeit, wird sie mit einer Warnung ausgelassen.
 
 ## Den Mac über SSH erreichen {#reaching-the-mac-through-ssh}
 
