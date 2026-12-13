@@ -147,7 +147,7 @@ You approve every command that downloads or runs something. It never puts a cred
 Install it at a release tag, never from the default branch:
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.3.1 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.2 --skill venom-pluries
 ```
 
 The tool sends anonymous usage data unless you set `DISABLE_TELEMETRY=1` first, and skills run with the permissions of your agent: read the `SKILL.md` in the installed folder before you use it. More on the page [Use it from Claude Code](https://venom.pluries.dev/skill.html).

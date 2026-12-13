@@ -153,9 +153,9 @@ func TestAutomation_FR006_RunsNothingOfTheSource(t *testing.T) {
 func TestAutomation_US4AS1_SkillLinksTheReferenceAndVersion(t *testing.T) {
 	skill := skillText(t, "SKILL.md")
 	require.Contains(t, skill, "references/convert-automation.md")
-	require.Contains(t, skill, "| Skill version | 1.3.1 |")
+	require.Contains(t, skill, "| Skill version | 1.3.2 |")
 	require.Contains(t, recordText(t), "convert-automation.md")
-	require.Contains(t, readFile(t, filepath.Join(repoRoot(t), "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.1")
+	require.Contains(t, readFile(t, filepath.Join(repoRoot(t), "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.2")
 }
 
 // US4-AS2, FR-007: the skill page names both approaches for web and mobile in the six languages, and the install command names skill-v1.3.0.
@@ -169,10 +169,10 @@ func TestAutomation_US4AS2_PagesInSixLanguages(t *testing.T) {
 		require.Contains(t, text, "Playwright", page)
 		require.Contains(t, text, "Appium", page)
 		require.Contains(t, text, "{#convert-automation}", page)
-		require.Contains(t, text, "skill-v1.3.1", page)
+		require.Contains(t, text, "skill-v1.3.2", page)
 		require.NotContains(t, text, "skill-v1.2", page)
 	}
-	require.Contains(t, readFile(t, filepath.Join(root, "README.md")), "skill-v1.3.1")
+	require.Contains(t, readFile(t, filepath.Join(root, "README.md")), "skill-v1.3.2")
 }
 
 // NFR-001: the new reference stays short, in the style of the others.

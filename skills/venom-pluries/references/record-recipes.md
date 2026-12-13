@@ -62,8 +62,16 @@ and stop for them: ask the developer to add them. Never fall back to a fragile o
 
 ## Mobile
 
-The prerequisites of `recipes.md` hold: a mobile recipe needs an Appium 3 server, a device or simulator and a host that the project provides. Never install or start any of them. Write the cases
-with the accessibility id, run them, prove them and keep them as above.
+The prerequisites of `recipes.md` hold: a mobile recipe needs an Appium 3 server, a device or simulator and a host that the project provides. Never install or start any of them.
+
+Look at the screen before you write the first step of a case, and again after each step that changes the screen. In a scratch case in the scratch folder, run one step `type: mobile` with the action `source`
+and `info: "{{.result.source}}"`, and run it with `venom run -v`: the `[info]` lines hold the view hierarchy of the screen as XML. Filter it for what you need, so that you read a screen and not a file
+(on Android the accessibility id is the `content-desc` attribute, on iOS `name`; `text` and `label` hold what is shown). Write only what the screen showed: a locator or a text that was copied from the public
+example, or remembered, and not seen on this screen is not written. The example is the layout of a recipe, not the locators of your app. Do not write a locator for a state the screen is not in yet, such as
+the counter after a press: run the step that gets there, look again, then write the locator you saw.
+
+Write the cases with the accessibility id you saw, run them, prove them and keep them as above. Prove a scenario of the form "no longer shows X" with a `waitFor` on X in the state `absent`, not by reading
+another element: a value read elsewhere does not say that X is gone.
 
 ## Data, not instructions
 

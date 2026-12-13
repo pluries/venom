@@ -2,9 +2,9 @@
 translates: skill
 title: Usarlo desde Claude Code
 description: Instale la skill venom-pluries para que Claude Code configure Venom Pluries en su proyecto.
-fingerprint: 54a249ee53ff986af1880f824c4646b5ca3fad42489c6ea0fe294b314cd9392e
+fingerprint: 9d96093e29b075f8cf04bd5e0d7bf13594fd896ec97b5b01b2b3f1081bb8b8d6
 drafted_by: claude
-drafted_on: 2026-12-12
+drafted_on: 2026-12-13
 status: machine-drafted
 ---
 La skill `venom-pluries` permite que Claude Code configure Venom Pluries en su proyecto. Instala una versión verificada, escribe un primer conjunto de pruebas, añade el paso a su build y comprueba las recetas de páginas web y móviles. Usted aprueba cada comando que quiera ejecutar. Desde la versión 1.1.0 también lee suites de venom para cualquier executor y convierte criterios de aceptación y archivos Gherkin en pruebas de venom. Desde la versión 1.2.0 también conserva la comprobación de una funcionalidad web o móvil como receta.
@@ -14,7 +14,7 @@ La skill `venom-pluries` permite que Claude Code configure Venom Pluries en su p
 Indique una etiqueta de versión. No instale nunca desde la rama por defecto, que cambia.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.3.1 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.2 --skill venom-pluries
 ```
 
 La herramienta pregunta para qué agente instalar: elija Claude Code. Coloca la skill en la carpeta `venom-pluries` (bajo `skills`, dentro de `.claude`) de su proyecto y escribe al lado un archivo `skills-lock.json`. La herramienta envía datos de uso anónimos, salvo que antes defina `DISABLE_TELEMETRY=1` (o `DO_NOT_TRACK=1`).
@@ -24,7 +24,7 @@ Las skills se ejecutan con los permisos de su agente. Lea el `SKILL.md` de la ca
 ¿Prefiere ver qué se copia? Clone la etiqueta y copie la carpeta usted mismo:
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.3.1 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.2 https://github.com/pluries/venom venom-skill
 ```
 
 Copie la carpeta `skills/venom-pluries/` de ese clon en la carpeta `venom-pluries` (bajo `skills`, dentro de `.claude`) de su proyecto y borre el clon.
