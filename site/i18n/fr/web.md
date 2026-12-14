@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Comment utiliser l'executor Web dans une suite de tests venom.
-fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
+fingerprint: 7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-14
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -716,7 +716,7 @@ comme dans la sortie d'une étape. Il ne peut masquer ni une image ni une trace.
 saisit un vrai secret dans une page.
 
 Tant qu'une boîte de dialogue attend une réponse, l'étape ne capture rien et journalise un avertissement. Une capture qui
-échoue est omise, avec un avertissement ; l'étape garde son résultat.
+échoue est omise, avec un avertissement ; l'étape garde son résultat. Une capture n'utilise pas non plus le temps du `timeout:` de l'étape : quand il ne reste pas assez de temps à l'étape, elle est omise, avec un avertissement.
 
 ## Pièges {#traps}
 * Un sélecteur mal saisi passe aussitôt `waitFor` avec l'état `hidden` ou `detached` : un élément qui n'existe pas est

@@ -4,9 +4,15 @@ import (
 	"context"
 	"encoding/base64"
 	"errors"
+	"io"
+	"os"
+	"strings"
 	"sync"
 	"testing"
+	"time"
 
+	"github.com/sirupsen/logrus"
+	logtest "github.com/sirupsen/logrus/hooks/test"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -241,4 +247,105 @@ func TestReport_FR008_NoCaptureWhileACallIsStillRunning(t *testing.T) {
 	assert.Empty(t, got)
 	assert.Empty(t, pw.seen())
 	assert.Contains(t, logged, "web - the report skips the snapshot and the screenshot while a call that timed out is still running")
+}
+
+// Spec 028: a capture never uses the time of the step's own timeout. The engine drops the result of a step that outlives it, so a
+// slow page asked for the tree after a passing step must not turn it into a timeout.
+
+type capturedLogs struct{ hook *logtest.Hook }
+
+// captureLogs collects what the executor logs for the length of the test, at every level.
+func captureLogs(t *testing.T) *capturedLogs {
+	t.Helper()
+	v := venom.New()
+	v.Verbose = 2
+	v.OutputDir = t.TempDir()
+	require.NoError(t, v.InitLogger())
+	hook := logtest.NewGlobal()
+	t.Cleanup(func() {
+		if closer, ok := v.LogOutput.(io.Closer); ok {
+			_ = closer.Close()
+		}
+		std := logrus.StandardLogger()
+		std.ReplaceHooks(make(logrus.LevelHooks))
+		std.SetOutput(os.Stderr)
+		std.SetLevel(logrus.InfoLevel)
+		std.SetFormatter(&logrus.TextFormatter{})
+		venom.InitTestLogger(t)
+	})
+	return &capturedLogs{hook: hook}
+}
+
+func (c *capturedLogs) text() string {
+	var b strings.Builder
+	for _, e := range c.hook.AllEntries() {
+		b.WriteString(e.Message)
+		b.WriteString("\n")
+	}
+	return b.String()
+}
+
+// shortenMargin sets captureMargin for the length of the test.
+func shortenMargin(t *testing.T, d time.Duration) {
+	t.Helper()
+	old := captureMargin
+	captureMargin = d
+	t.Cleanup(func() { captureMargin = old })
+}
+
+// US1-AS1, NFR-001: with a deadline of 800 ms and a tree that would take 2 s, the step returns before its deadline with its own
+// result; the tree is left out with a warning, and the picture is skipped because the tree's limit ended close to the deadline, so no time is
+// left for it.
+func TestReport_US1AS1_ACaptureNeverOutlivesTheStepsDeadline(t *testing.T) {
+	pw, ctx := reportFake(t, "snapshot", "screenshot")
+	logs := captureLogs(t) // after reportFake, which initialises the logger
+	shortenMargin(t, 100*time.Millisecond)
+	pw.hooks[treeCall] = func() {
+		select {
+		case <-time.After(2 * time.Second):
+		case <-pw.closed:
+		}
+	}
+	const deadline = 800 * time.Millisecond
+	stepCtx, cancel := context.WithTimeout(ctx, deadline)
+	defer cancel()
+
+	start := time.Now()
+	res, err := reportRun(stepCtx, t, venom.TestStep{})
+	elapsed := time.Since(start)
+
+	require.NoError(t, err)
+	assert.Less(t, elapsed, deadline, "the step ends before its deadline, so the engine reads its result")
+	assert.Empty(t, res.Attachments())
+	assert.Contains(t, logs.text(), "the report could not take the snapshot")
+	assert.Contains(t, logs.text(), "the report skips the screenshot")
+}
+
+// US1-AS2: a step with no deadline takes both captures as before, with no warning.
+func TestReport_US1AS2_NoDeadlineTakesBothCapturesAsBefore(t *testing.T) {
+	pw, ctx := reportFake(t, "snapshot", "screenshot")
+	logs := captureLogs(t)
+
+	res, err := reportRun(ctx, t, venom.TestStep{})
+
+	require.NoError(t, err)
+	assert.Equal(t, []venom.Attachment{treeAttachment, shotAttachment}, res.Attachments())
+	assert.Equal(t, append(pageTail(), treeCall, shotCall), pw.seen())
+	assert.NotContains(t, logs.text(), "the report")
+}
+
+// US1-AS3: a step that has no time left when its action ends asks the page for no capture; its result is unchanged.
+func TestReport_US1AS3_NoTimeLeftAsksNoCapture(t *testing.T) {
+	pw, ctx := reportFake(t, "snapshot", "screenshot")
+	logs := captureLogs(t)
+	shortenMargin(t, 200*time.Millisecond)
+	stepCtx, cancel := context.WithTimeout(ctx, 50*time.Millisecond)
+	defer cancel()
+
+	res, err := reportRun(stepCtx, t, venom.TestStep{})
+
+	require.NoError(t, err)
+	assert.Empty(t, res.Attachments())
+	assert.Equal(t, pageTail(), pw.seen(), "no request reached the page for a capture")
+	assert.Contains(t, logs.text(), "the report skips the snapshot and the screenshot")
 }

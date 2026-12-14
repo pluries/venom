@@ -712,7 +712,7 @@ to be shared. venom masks the secrets a suite declares (`secrets:`) in the **tex
 of a step. It cannot mask a picture or a trace. Do not publish the report of a suite that types a real secret into a page.
 
 While a dialog waits for an answer, the step captures nothing and logs a warning. A capture that fails is left out, with a
-warning; the step keeps its result.
+warning; the step keeps its result. A capture also never uses the time of the step's own `timeout:`: when the step has too little time left for it, it is left out with a warning.
 
 ## Traps
 * A mistyped selector passes `waitFor` with the state `hidden` or `detached` at once: an element that does not exist is

@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Cómo usar el executor Web en una suite de pruebas de venom.
-fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
+fingerprint: 7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-14
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -716,7 +716,7 @@ informe está hecho para compartirse. venom enmascara los secretos que declara u
 escribe un secreto real en una página.
 
 Mientras un diálogo espera una respuesta, el paso no captura nada y registra una advertencia. Una captura que falla se
-omite, con una advertencia; el paso conserva su resultado.
+omite, con una advertencia; el paso conserva su resultado. Una captura tampoco usa nunca el tiempo del `timeout:` del paso: cuando al paso le queda muy poco tiempo, se omite, con una advertencia.
 
 ## Trampas {#traps}
 * Un selector mal escrito pasa de inmediato `waitFor` con el estado `hidden` o `detached`: un elemento que no existe está

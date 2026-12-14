@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/ovh/venom"
 )
@@ -16,6 +17,10 @@ const (
 	reportScreenshot = "screenshot"
 	reportTrace      = "trace"
 )
+
+// captureMargin is the time a capture leaves a step before its own timeout, so that the engine reads the step's result and
+// not the timeout (spec 028).
+var captureMargin = 200 * time.Millisecond
 
 type reportConfig struct {
 	snapshot, screenshot, trace bool
@@ -67,14 +72,15 @@ func (r Result) Attachments() []venom.Attachment { return r.attachments }
 // capture is one thing web.report asks for after a step.
 type capture struct {
 	name string
-	take func() (venom.Attachment, error)
+	take func(budget time.Duration) (venom.Attachment, error)
 }
 
 // capturePage takes the page's accessibility tree and its picture, as web.report asks, after a step that passed or
 // failed. A capture that fails is left out with a warning: it never changes the step's result (FR-008). Before each
 // capture it checks that the page can answer: a dialog that opened while the one before ran is the next step's to
 // answer, and a second call would dismiss it (run refuses while a dialog is pending); a call a limit gave up on is
-// still running, and the capture would wait for it.
+// still running, and the capture would wait for it. Each capture is limited to the time the step has left, less captureMargin,
+// because the engine drops the result of a step that outlives its timeout: a capture that does not fit is left out (spec 028).
 func (w *WebContext) capturePage(ctx context.Context) []venom.Attachment {
 	var asked []capture
 	if w.report.snapshot {
@@ -85,11 +91,16 @@ func (w *WebContext) capturePage(ctx context.Context) []venom.Attachment {
 	}
 	var out []venom.Attachment
 	for i, c := range asked {
+		budget, ok := captureBudget(ctx)
+		if !ok {
+			venom.Warn(ctx, "web - the report skips %s: the step has no time left", capturesNamed(asked[i:]))
+			break
+		}
 		if reason := w.cannotCapture(); reason != "" {
 			venom.Warn(ctx, "web - the report skips %s while %s", capturesNamed(asked[i:]), reason)
 			break
 		}
-		out = appendCapture(ctx, out, c.name, c.take)
+		out = appendCapture(ctx, out, c, budget)
 	}
 	return out
 }
@@ -127,22 +138,41 @@ func capturesNamed(cs []capture) string {
 	return strings.Join(names, " and ")
 }
 
-func appendCapture(ctx context.Context, out []venom.Attachment, name string, take func() (venom.Attachment, error)) []venom.Attachment {
-	a, err := take()
+// captureBudget is how long the next capture may take: zero for a step with no deadline, else the time left less captureMargin;
+// ok is false when no time is left.
+func captureBudget(ctx context.Context) (budget time.Duration, ok bool) {
+	deadline, has := ctx.Deadline()
+	if !has {
+		return 0, true
+	}
+	left := time.Until(deadline) - captureMargin
+	return left, left > 0
+}
+
+func appendCapture(ctx context.Context, out []venom.Attachment, c capture, budget time.Duration) []venom.Attachment {
+	a, err := c.take(budget)
 	if err != nil {
-		venom.Warn(ctx, "web - the report could not take the %s, it is left out: %v", name, err)
+		venom.Warn(ctx, "web - the report could not take the %s, it is left out: %v", c.name, err)
 		return out
 	}
 	return append(out, a)
 }
 
-func (w *WebContext) snapshot() (venom.Attachment, error) {
-	tree, err := run(w, read("the snapshot"), func() (string, error) { return w.page.AriaSnapshot() })
+func (w *WebContext) snapshot(budget time.Duration) (venom.Attachment, error) {
+	limit := read("the snapshot")
+	if budget > 0 && budget < limit.timeout {
+		limit.timeout = budget
+	}
+	tree, err := run(w, limit, func() (string, error) { return w.page.AriaSnapshot() })
 	return venom.Attachment{Name: reportSnapshot, Kind: venom.AttachmentText, MediaType: "text/plain", Data: tree}, err
 }
 
-func (w *WebContext) screenshot() (venom.Attachment, error) {
-	png, err := run(w, ownTimeout, func() ([]byte, error) { return w.page.Screenshot() })
+func (w *WebContext) screenshot(budget time.Duration) (venom.Attachment, error) {
+	limit := ownTimeout
+	if budget > 0 {
+		limit = callLimit{call: "the screenshot", timeout: budget}
+	}
+	png, err := run(w, limit, func() ([]byte, error) { return w.page.Screenshot() })
 	return venom.Attachment{
 		Name: reportScreenshot, Kind: venom.AttachmentImage, MediaType: "image/png", Data: base64.StdEncoding.EncodeToString(png),
 	}, err

@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Come usare l'executor Web in una test suite di venom.
-fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
+fingerprint: 7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-14
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -717,7 +717,7 @@ dell'albero, come nell'output di uno step. Non può mascherare un'immagine né u
 suite che digita un vero secret in una pagina.
 
 Finché un dialogo attende una risposta, lo step non cattura nulla e scrive un avviso nel log. Una cattura che fallisce
-viene omessa, con un avviso; lo step mantiene il suo risultato.
+viene omessa, con un avviso; lo step mantiene il suo risultato. Una cattura non usa mai nemmeno il tempo del `timeout:` dello step: quando allo step resta troppo poco tempo, viene omessa, con un avviso.
 
 ## Insidie {#traps}
 * Un selettore scritto male supera subito `waitFor` con lo stato `hidden` o `detached`: un elemento che non esiste è

@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: 如何在 venom 测试套件中使用 Web executor。
-fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
+fingerprint: 7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-14
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -688,7 +688,7 @@ vars:
 
 页面显示的内容可能是敏感的：树和图片会显示 `fill` 和 `press` 输入的内容，而报告本来就是用来分享的。venom 会像处理步骤输出那样，在树的**文本**中屏蔽套件声明的密钥（`secrets:`）。它无法屏蔽图片或跟踪。不要公开那些把真实密钥输入页面的套件的报告。
 
-当对话框在等待回应时，步骤不会捕获任何内容，并记录一条警告。失败的捕获会被省略并给出警告；步骤保留其结果。
+当对话框在等待回应时，步骤不会捕获任何内容，并记录一条警告。失败的捕获会被省略并给出警告；步骤保留其结果。捕获也绝不会占用步骤自身 `timeout:` 的时间：当步骤剩余时间不足时，它会被省略，并给出警告。
 
 ## 陷阱 {#traps}
 * 拼错的选择器会让 `waitFor` 在状态为 `hidden` 或 `detached` 时立即通过：不存在的元素既是隐藏的，也是已分离的。

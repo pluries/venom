@@ -2,9 +2,9 @@
 translates: web
 title: Web
 description: Den Web-executor in einer venom-Test-Suite verwenden.
-fingerprint: 53dac69c817350e00310e7c96d55af096a07b21374217306093b9e777d4cf343
+fingerprint: 7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1
 drafted_by: claude
-drafted_on: 2026-12-11
+drafted_on: 2026-12-14
 status: machine-drafted
 ---
 # Venom - Executor Web {#venom---executor-web}
@@ -715,7 +715,7 @@ wie in der Ausgabe eines Schritts. Ein Bild oder einen Trace kann es nicht maski
 Bericht einer Suite, die ein echtes Secret in eine Seite tippt.
 
 Solange ein Dialog auf eine Antwort wartet, erfasst der Schritt nichts und schreibt eine Warnung ins Log. Eine
-fehlgeschlagene Erfassung wird mit einer Warnung weggelassen; der Schritt behält sein Ergebnis.
+fehlgeschlagene Erfassung wird mit einer Warnung weggelassen; der Schritt behält sein Ergebnis. Eine Erfassung verbraucht auch nie die Zeit des eigenen `timeout:` des Schritts: Bleibt dem Schritt dafür zu wenig Zeit, wird sie mit einer Warnung ausgelassen.
 
 ## Fallstricke {#traps}
 * Ein falsch geschriebener Selektor besteht `waitFor` mit dem Zustand `hidden` oder `detached` sofort: Ein Element, das nicht
