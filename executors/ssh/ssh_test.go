@@ -243,9 +243,10 @@ func TestRun_hostKeyStepErrors(t *testing.T) {
 			wantErr: `^hostkey is not a public key in authorized_keys format \("ssh-ed25519 AAAA…"\): ssh: no key found`,
 		},
 		{
-			name:    "a malformed known_hosts file names the file and the line",
-			extra:   venom.TestStep{"knownhosts": malformed},
-			wantErr: `^knownhosts file: knownhosts: ` + regexp.QuoteMeta(malformed) + `:1: `,
+			name:  "a malformed known_hosts file names the file and the line",
+			extra: venom.TestStep{"knownhosts": malformed},
+			// x/crypto v0.58 wrote "<path>:1: <reason>", v0.60 writes "<path>: no valid entries, line 1: <reason>": the file and the line are named either way.
+			wantErr: `^knownhosts file: knownhosts: ` + regexp.QuoteMeta(malformed) + `(:1: |: no valid entries, line 1: )`,
 		},
 		// A key set to nothing, such as a variable that expands to nothing, must not fall back to no check at all.
 		{name: "an empty hostkey", extra: venom.TestStep{"hostkey": ""}, wantErr: `^hostkey is set but empty$`},

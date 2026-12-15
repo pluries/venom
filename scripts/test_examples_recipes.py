@@ -99,7 +99,9 @@ class MobileRecipeExample(unittest.TestCase):
         for needle in ("iOS 26.5", "Android 14", "2026-11-18", "2026-12-13"):
             self.assertIn(needle, text)
         self.assertRegex(text, r"(?i)was not exercised")
-        self.assertRegex(text, r"(?i)on Android only")
+        # Spec 030 (D-005): the negative controls were run on iOS too, on 2026-12-15, so "on Android only" is no longer true.
+        self.assertRegex(text, r"(?i)on Android on 2026-12-13 and on iOS on 2026-12-15")
+        self.assertNotRegex(text, r"(?i)on Android only")
 
     def test_us2_as3_the_variable_examples_hold_placeholders_only(self):
         for name in ("android.vars.example.yml", "ios.vars.example.yml"):

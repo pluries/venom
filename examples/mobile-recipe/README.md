@@ -63,7 +63,7 @@ only a run against a device does.
 
 This recipe is the reference recipe of the project, adapted to its own spec. It was run on 2026-11-18 on iOS 26.5 (a simulator) and on Android 14 (an emulator), and each negative control failed as it
 should. It was run again for this example on 2026-12-13, from the files of this folder, on an Android 14 emulator and on an iOS 26.5 simulator, both behind a Mac, with Appium 3.9.0
-(`uiautomator2` 8.7.2, `xcuitest` 12.22.3): both cases passed on each. The two negative controls, one changed expected value per case, were run on Android only, and each failed on its own case.
+(`uiautomator2` 8.7.2, `xcuitest` 12.22.3): both cases passed on each. The two negative controls, one changed expected value per case, were run on Android on 2026-12-13 and on iOS on 2026-12-15 (spec 030), and on each platform each failed on its own case.
 
 What that run was not:
 
