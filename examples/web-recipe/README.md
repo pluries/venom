@@ -26,7 +26,9 @@ go run .                                   # the app, on 127.0.0.1:8081 (ADDR ch
 venom run tests/venom/items-page.yml --var appUrl=http://127.0.0.1:8081     # in a second terminal
 ```
 
-All four cases pass. Measured on one machine on 2026-12-10, the run took about 7 seconds once the app was up.
+All four cases pass. Measured on one machine on 2026-12-10 with the earlier block-style file, the run took about 7 seconds once the app was up.
+
+The recipe is written in YAML's flow style, the same way as the Angular example: a step is one line, not a block of six. It has 56 lines where the first version had 111, with the same four cases, steps and assertions (both files parse to equal structures). The steps are not any easier to run for it, only shorter to read; a long step is one line of up to about 130 characters.
 
 ## The HTML report
 
@@ -46,7 +48,7 @@ first, so that no user name or machine path shows.
 
 A recipe that passes proves nothing until you have seen it fail. This is the negative control: for each test case, copy the recipe, change one
 expected value that comes from the app (for example `result.text ShouldEqual milk` to `bread`), run the copy, and see it fail on that case.
-Leave the original file as it is. Each of the four cases was proven this way on 2026-12-10.
+Leave the original file as it is. Each of the four cases was proven this way on 2026-12-10 on the block-style file, and again on 2026-12-16 on this compact file, each on its own case, with `venom recipe check --specs-dir specs --coverage items-page tests/venom` reporting no finding. The report picture above is of the run of 2026-12-11 of the block-style file; it was not made again.
 
 ## Check the recipe
 
