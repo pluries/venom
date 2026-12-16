@@ -53,13 +53,13 @@ func TestMobileCI_US4AS1_VersionAndLength(t *testing.T) {
 	require.LessOrEqual(t, lines, 90, "record-recipes.md has %d lines", lines)
 }
 
-// US4-AS2: before the release the pages and the README still name the tag that exists on the public fork.
-func TestMobileCI_US4AS2_PagesAndReadmeStillNameTheReleasedTag(t *testing.T) {
+// US4-AS2: once the tag exists on the public fork (venom-publish 34, 2026-12-15) the pages and the README name it, and no longer the old one.
+func TestMobileCI_US4AS2_PagesAndReadmeNameTheReleasedTag(t *testing.T) {
 	root := repoRoot(t)
 	for _, rel := range []string{"README.md", filepath.Join("site", "pages", "skill.md")} {
 		text := readFile(t, filepath.Join(root, rel))
-		require.Contains(t, text, "skill-v1.3.2", rel)
-		require.NotContains(t, text, "skill-v1.3.3", rel)
+		require.Contains(t, text, "skill-v1.3.3", rel)
+		require.NotContains(t, text, "skill-v1.3.2", rel)
 	}
 }
 
