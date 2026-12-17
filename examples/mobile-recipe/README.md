@@ -17,6 +17,8 @@ Venom does not install or start any of this, and neither does the `venom-pluries
 - the app itself: run `flutter create venom_flutter` and build it for the simulator or the emulator. The recipe finds the button by the accessibility id `Increment`,
   which the template sets.
 
+A second recipe, for a notes app with five cases, follows the counter in the section "A second recipe: the notes app" below.
+
 The [mobile executor page](https://github.com/pluries/venom/tree/master/executors/mobile) lists every variable and how to set up the Mac.
 
 ## Run it
@@ -27,6 +29,27 @@ it names your host, your key and your app. Then, from this folder:
 ```bash
 venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 ```
+
+## A second recipe: the notes app
+
+The counter has two cases. The notes app has five, and each one starts the app again. Its source is one file, `app/main.dart`: an Add button that adds "Note 1", "Note 2", ..., a count ("0 notes", "1 note"), and a done toggle and a delete button on each note. Its scenarios are in `specs/notes-app/spec.md` (`US2-AS1` to `US2-AS5`, so that no id is used twice in this example) and its recipe is `tests/venom/notes.yml`:
+
+- **US2-AS1**: a new app shows "0 notes" and "No notes yet".
+- **US2-AS2**: one tap on Add shows "1 note" and "Note 1".
+- **US2-AS3**: two taps on Add show "2 notes".
+- **US2-AS4**: the done toggle makes the note read "Note 1 (done)".
+- **US2-AS5** *(negative)*: the delete button removes the note: "Note 1" is no longer on the screen (a `waitFor` in the state `absent`) and "No notes yet" is back.
+
+To build the app, make a project with `flutter create --org dev.venomtest --project-name venom_notes notes_app`, replace its `lib/main.dart` with `app/main.dart`, and build it for the emulator or the simulator as for the counter. The app ids are `dev.venomtest.venom_notes` (Android) and `dev.venomtest.venomNotes` (iOS): copy your variables file and set `mobile.appId` to the one of your platform. Then:
+
+```bash
+venom run --var-from-file android.vars.yml tests/venom/notes.yml
+venom recipe check --specs-dir specs --coverage notes-app tests/venom
+```
+
+**There is no text field in this app, on purpose.** The first version had one, and the recipe could not find it: Flutter exposes the label of a text field to Android as a hint, not as an accessibility id, so `accessibilityId` finds nothing (the view hierarchy showed `hint="New note"` and an empty `content-desc`). The buttons and the texts are found by the label of a `Semantics` or by the text they show, on both platforms. A recipe that must type into a Flutter field needs another locator, `uiautomator` or `xpath` on Android, and it is no longer the same recipe on both platforms.
+
+What was run, and when: the app was built with Flutter 3.47.8 on the Mac and installed by hand on an Android 14 emulator and an iOS 26.5 simulator; Appium 3.9.0 was reached through a port forward. On 2026-12-17 the recipe passed 5 of 5 cases on each platform, `venom recipe check` reported no finding with the five scenarios proven, and five negative controls, one changed expected value each, were run on each platform: each failed on its own case and the other four passed. The `mobile.ssh` staging of the app was not exercised, and no report picture was made for this recipe.
 
 ## The HTML report
 

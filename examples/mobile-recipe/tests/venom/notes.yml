@@ -1,0 +1,75 @@
+name: Notes app, add, count, done, delete
+# The recipe of the notes app (specs/notes-app/spec.md). Cases 2 to 5 restart the app, so that each starts with no notes; case 1 expects the app
+# to have just been started, so run the file on a device whose app has no notes (the first run after an install, or after the app was closed).
+#   venom run --var-from-file android.vars.yml tests/venom/notes.yml    (appId of the notes app: dev.venomtest.venom_notes on Android, dev.venomtest.venomNotes on iOS)
+# Check it without a device: venom recipe check --specs-dir specs --coverage notes-app tests/venom
+vars:
+  spec: notes-app
+testcases:
+  - name: US2-AS1 a new app shows no notes
+    steps:
+      - type: mobile
+        action: waitFor
+        accessibilityId: add-button
+        syncTimeout: 240
+        assertions: [result.found ShouldBeTrue]
+      - type: mobile
+        action: read
+        accessibilityId: 0 notes
+        assertions: [result.found ShouldBeTrue]
+      - type: mobile
+        action: read
+        accessibilityId: No notes yet
+        assertions: [result.found ShouldBeTrue]
+  - name: US2-AS2 one tap on Add shows one note
+    steps:
+      - {type: mobile, action: terminate}
+      - {type: mobile, action: launch}
+      - {type: mobile, action: tap, accessibilityId: add-button}
+      - type: mobile
+        action: waitFor
+        accessibilityId: 1 note
+        syncTimeout: 30
+        assertions: [result.found ShouldBeTrue]
+      - type: mobile
+        action: read
+        accessibilityId: Note 1
+        assertions: [result.found ShouldBeTrue]
+  - name: US2-AS3 two taps on Add show two notes
+    steps:
+      - {type: mobile, action: terminate}
+      - {type: mobile, action: launch}
+      - {type: mobile, action: tap, accessibilityId: add-button}
+      - {type: mobile, action: tap, accessibilityId: add-button}
+      - type: mobile
+        action: waitFor
+        accessibilityId: 2 notes
+        syncTimeout: 30
+        assertions: [result.found ShouldBeTrue]
+  - name: US2-AS4 the done toggle marks the note done
+    steps:
+      - {type: mobile, action: terminate}
+      - {type: mobile, action: launch}
+      - {type: mobile, action: tap, accessibilityId: add-button}
+      - {type: mobile, action: tap, accessibilityId: toggle-done}
+      - type: mobile
+        action: waitFor
+        accessibilityId: Note 1 (done)
+        syncTimeout: 30
+        assertions: [result.found ShouldBeTrue]
+  - name: US2-AS5 the delete button removes the note
+    steps:
+      - {type: mobile, action: terminate}
+      - {type: mobile, action: launch}
+      - {type: mobile, action: tap, accessibilityId: add-button}
+      - {type: mobile, action: tap, accessibilityId: delete}
+      - type: mobile
+        action: waitFor
+        accessibilityId: Note 1
+        state: absent
+        syncTimeout: 30
+        assertions: [result.found ShouldBeFalse]
+      - type: mobile
+        action: read
+        accessibilityId: No notes yet
+        assertions: [result.found ShouldBeTrue]

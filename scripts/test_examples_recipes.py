@@ -269,6 +269,56 @@ class CompactWebRecipe(unittest.TestCase):
         self.assertRegex(text, r"(?i)first version had 111")
 
 
+class NotesAppExample(unittest.TestCase):
+    """Spec 032: the mobile example has a second app, the notes app: a Dart file, a spec of five scenarios and a recipe of five cases.
+
+    Scenarios: US1-AS1 (the three files and the five cases, ids US2-AS1 to US2-AS5 so that none is used twice in the example),
+    US1-AS2 (the check: by hand, 2026-12-17, named in the README), US1-AS3 (the negative controls on both platforms: by hand,
+    named in the README), US1-AS4 (the README says what was run and what was not), US1-AS5 (the app has no text field, and the README says why)."""
+
+    APP = MOBILE / "app" / "main.dart"
+    SPEC = MOBILE / "specs" / "notes-app" / "spec.md"
+    RECIPE = MOBILE / "tests" / "venom" / "notes.yml"
+    README = MOBILE / "README.md"
+
+    def test_us1_as1_the_app_the_spec_and_the_recipe_exist_with_five_scenarios_and_five_cases(self):
+        for path in (self.APP, self.SPEC, self.RECIPE):
+            self.assertTrue(path.is_file(), path)
+        ids = [f"US2-AS{n}" for n in range(1, 6)]
+        for scenario in ids:
+            self.assertIn(f"**{scenario}**", read(self.SPEC))
+        self.assertEqual([n.split()[0] for n in case_names(self.RECIPE)], ids)
+
+    def test_us1_as1_nfr_001_the_app_has_at_most_100_lines_and_the_labels_the_recipe_uses(self):
+        text = read(self.APP)
+        self.assertLessEqual(len(text.splitlines()), 100)
+        for label in ("add-button", "toggle-done", "delete"):
+            self.assertIn(f"label: '{label}'", text)
+
+    def test_us1_as5_the_absent_wait_asserts_that_nothing_was_found(self):
+        # D-005: with ShouldBeTrue the case failed on the original and the negative control passed.
+        text = read(self.RECIPE)
+        self.assertRegex(text, r"state: absent\n\s+syncTimeout: \d+\n\s+assertions: \[result\.found ShouldBeFalse\]")
+
+    def test_us1_as1_the_scenario_ids_of_the_counter_and_the_notes_do_not_meet(self):
+        counter = {n.split()[0] for n in case_names(MOBILE / "tests" / "venom" / "counter.yml")}
+        notes = {n.split()[0] for n in case_names(self.RECIPE)}
+        self.assertFalse(counter & notes)
+
+    def test_us1_as5_the_app_has_no_text_field_and_the_readme_says_why(self):
+        self.assertNotIn("TextField(", read(self.APP))
+        text = read(self.README)
+        self.assertRegex(text, r"(?i)no text field in this app, on purpose")
+        self.assertIn("hint", text)
+
+    def test_us1_as4_the_readme_says_what_was_run_on_2026_12_17_and_what_was_not(self):
+        text = read(self.README)
+        self.assertIn("2026-12-17", text)
+        self.assertIn("5 of 5 cases on each platform", text)
+        self.assertRegex(text, r"(?i)negative controls, one changed expected value each, were run on each platform")
+        self.assertRegex(text, r"(?i)staging of the app was not exercised")
+
+
 class HtmlReportInTheExamples(unittest.TestCase):
     """Spec 021: every example says how to get venom's HTML report, the web recipe README shows a real one, and the page too.
 
