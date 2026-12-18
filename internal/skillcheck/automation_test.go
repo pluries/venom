@@ -153,9 +153,9 @@ func TestAutomation_FR006_RunsNothingOfTheSource(t *testing.T) {
 func TestAutomation_US4AS1_SkillLinksTheReferenceAndVersion(t *testing.T) {
 	skill := skillText(t, "SKILL.md")
 	require.Contains(t, skill, "references/convert-automation.md")
-	require.Contains(t, skill, "| Skill version | 1.3.4 |")
+	require.Contains(t, skill, "| Skill version | 1.3.6 |")
 	require.Contains(t, recordText(t), "convert-automation.md")
-	require.Contains(t, readFile(t, filepath.Join(repoRoot(t), "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.4")
+	require.Contains(t, readFile(t, filepath.Join(repoRoot(t), "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.6")
 }
 
 // US4-AS2, FR-007: the skill page names both approaches for web and mobile in the six languages, and the install command names skill-v1.3.0.

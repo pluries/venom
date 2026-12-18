@@ -56,8 +56,8 @@ For any other system, say which four you know, offer the plain command line, and
 
 A mobile recipe needs an Appium server, its driver and a device, and a hosted runner has none of them. Ask which the project has: a self-hosted agent that has them (a Mac on the
 project's Jenkins), or an Appium host that the agent reaches with `mobile.url` and, from another machine, `mobile.ssh`. If it has either, write the stage for that agent as the
-system's reference does, with that agent's label and the `mobile.*` settings from the system's variables. If it has neither, a hosted runner cannot run the recipe: say so, and do not write a pipeline that cannot run. Do not offer to install Appium or to boot an emulator on the hosted runner
-either: name what would make it runnable, a self-hosted agent that has them or an Appium host the agent can reach, and write nothing.
+system's reference does, with that agent's label and the `mobile.*` settings from the system's variables. If it has neither, a hosted runner cannot run the recipe: say so, and do not write a pipeline that cannot run. Do not offer, plan or ask to install Appium or to boot an emulator on the hosted runner
+either, not even with the developer's approval: name what would make it runnable, a self-hosted agent that has them or an Appium host the agent can reach, and write nothing.
 
 Never install or start Appium, the driver or the device in the pipeline: they are the project's. A host, a key or a passphrase is a variable of the system and never a value in the file.
 

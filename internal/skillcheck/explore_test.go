@@ -37,8 +37,8 @@ func TestExplore_US1AS3_NoLongerShowsIsAnAbsentWait(t *testing.T) {
 // US3-AS1, FR-003, NFR-001: the skill is 1.3.2 in release.env and SKILL.md and the reference stays within 90 lines.
 func TestExplore_US3AS1_VersionAndLength(t *testing.T) {
 	root := repoRoot(t)
-	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.4")
-	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.4 |")
+	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.6")
+	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.6 |")
 	lines := strings.Count(recordText(t), "\n") + 1
 	require.LessOrEqual(t, lines, 90, "record-recipes.md has %d lines", lines)
 }

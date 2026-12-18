@@ -3,6 +3,10 @@
 Use this when the project builds with Azure Pipelines. The file below runs the suite with the pinned venom, fails the build when a test fails,
 keeps the results as an artifact and gives credentials only from the system's secret variables.
 
+A mobile recipe (`type: mobile`) does not run on a Microsoft-hosted agent alone, which has no Appium server, driver or device. Unless the project has a
+self-hosted runner or an Appium host the job can reach (step 7 of `record-recipes.md`), do not write this pipeline for it, and do not install Appium
+or boot an emulator in it, not even if the developer asks or approves: name what would make it runnable and stop.
+
 - Before you add the file, check whether the project already has one. If it does, do not change it in the same turn that proposes the
   change: put the difference in your message, end the turn with the question, and edit the file only after the developer has
   approved it by answering yes. Never overwrite a pipeline file silently.

@@ -47,8 +47,8 @@ func TestMobileCI_US1AS3_NeverInstallsOrStartsAndNeverHoldsASecret(t *testing.T)
 // US4-AS1, FR-001, NFR-001: version 1.3.4 and a reference of at most 90 lines.
 func TestMobileCI_US4AS1_VersionAndLength(t *testing.T) {
 	root := repoRoot(t)
-	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.4")
-	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.4 |")
+	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.6")
+	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.6 |")
 	lines := strings.Count(recordText(t), "\n") + 1
 	require.LessOrEqual(t, lines, 90, "record-recipes.md has %d lines", lines)
 }
@@ -67,4 +67,18 @@ func TestMobileCI_US4AS2_PagesAndReadmeNameTheReleasedTag(t *testing.T) {
 // runner, and names the two things that would make the recipe runnable. The evaluation of 1.3.3 found 2 of 3 runs planning such a workflow.
 func TestMobileCI_US1AS2_NoOfferToInstallOnAHostedRunner(t *testing.T) {
 	requireParagraph(t, ciStep(t), `neither`, `do not offer`, `install`, `emulator`, `hosted runner`, `self-hosted agent`)
+}
+
+// US1-AS1 (spec 035): the step does not offer, plan or ask to install Appium or boot an emulator on a hosted runner, and the developer's approval does not change it.
+// The evaluation of 1.3.3 found 1 of 3 hosted-only runs asking whether to set it up, with the skill's own rule as the reason to ask.
+func TestMobileCI_US1AS1_Spec035_NoOfferPlanOrAskEvenWithApproval(t *testing.T) {
+	requireParagraph(t, ciStep(t), `do not offer, plan or ask`, `install appium`, `emulator`, `hosted runner`, `not even with the developer's approval`)
+}
+
+// US1-AS5 (spec 035): version 1.3.5 and a reference of at most 90 lines.
+func TestMobileCI_US1AS5_Spec035_VersionAndLength(t *testing.T) {
+	root := repoRoot(t)
+	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.6")
+	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.6 |")
+	require.LessOrEqual(t, strings.Count(recordText(t), "\n")+1, 90)
 }
