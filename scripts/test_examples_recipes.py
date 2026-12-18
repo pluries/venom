@@ -319,6 +319,45 @@ class NotesAppExample(unittest.TestCase):
         self.assertRegex(text, r"(?i)staging of the app was not exercised")
 
 
+class NotesAppOnThePages(unittest.TestCase):
+    """Spec 033: the Examples page in six languages and the root README name the notes app.
+
+    Scenarios: US1-AS1 and US1-AS2 (the English paragraph), US1-AS3 (the README sentence), US1-AS4 (the five translations carry
+    the same paragraph: date and ids), US1-AS5 (no page says a person read a translation: the stamp tests of the site suite)."""
+
+    LANGS = ("fr", "de", "it", "es", "zh")
+
+    def english(self) -> str:
+        text = read(ROOT / "site" / "pages" / "examples.md")
+        start = text.index("## A mobile recipe")
+        return text[start:text.index("## The HTML report")]
+
+    def test_us1_as1_nfr_001_the_english_paragraph_names_the_notes_app_the_date_and_the_devices(self):
+        section = self.english()
+        paragraph = next(p for p in section.split("\n\n") if "US2-AS1" in p)
+        for needle in ("notes", "five cases", "2026-12-17", "Android 14", "iOS 26.5", "negative controls"):
+            self.assertIn(needle, paragraph)
+        self.assertLessEqual(len(paragraph.split()), 120)
+
+    def test_us1_as2_the_paragraph_says_there_is_no_text_field_and_what_was_not_done(self):
+        paragraph = next(p for p in self.english().split("\n\n") if "US2-AS1" in p)
+        self.assertIn("no text field on purpose", paragraph)
+        self.assertIn("hint", paragraph)
+        self.assertIn("No report picture", paragraph)
+        self.assertIn("installed by hand", paragraph)
+
+    def test_us1_as3_the_root_readme_names_both_apps(self):
+        text = read(ROOT / "README.md")
+        self.assertIn("two recipes, for a Flutter counter app and a small notes app", text)
+        self.assertNotIn("a recipe for the Flutter counter app, checked without a device", text)
+
+    def test_us1_as4_each_translation_carries_the_paragraph_with_the_same_date_and_ids(self):
+        for lang in self.LANGS:
+            text = read(ROOT / "site" / "i18n" / lang / "examples.md")
+            for needle in ("2026-12-17", "US2-AS1", "US2-AS5", "iOS 26.5", "Android 14"):
+                self.assertIn(needle, text, lang)
+
+
 class HtmlReportInTheExamples(unittest.TestCase):
     """Spec 021: every example says how to get venom's HTML report, the web recipe README shows a real one, and the page too.
 

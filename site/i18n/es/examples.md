@@ -2,9 +2,9 @@
 translates: examples
 title: Ejemplos
 description: Ejemplos ejecutables de suites de Venom Pluries: una API HTTP, un servicio gRPC, una receta web, una receta de app Angular y una receta móvil.
-fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
+fingerprint: 42393b5e50e93ddfb2e66f1baa7d0e47f2d0e0f8276ddbd84197d66881261982
 drafted_by: claude
-drafted_on: 2026-12-13
+drafted_on: 2026-12-17
 status: machine-drafted
 ---
 Pequeños ejemplos muestran cómo son las suites de Venom Pluries: una primera suite para una API HTTP y para un servicio gRPC, y una receta para una página web, para una app Angular de una sola página y para una app móvil. Cada uno es su propia carpeta con un README que explica cómo ejecutarlo. Los datos son inventados.
@@ -73,6 +73,8 @@ La comprobación no necesita un dispositivo. La receta se ejecutó en iOS 26.5 y
 El informe de esa ejecución, con la pestaña Attachments de un paso abierta (la jerarquía de vistas de la pantalla y una imagen del dispositivo):
 
 ![El informe HTML de la receta móvil: la pestaña Attachments de un paso, con la jerarquía de vistas y una imagen del dispositivo](../../examples/mobile-recipe/report.png)
+
+El ejemplo también tiene una segunda app, una pequeña lista de notas: un botón Add, un contador y, en cada nota, un interruptor de «hecha» y un botón de borrar, con una especificación y una receta de cinco casos (`US2-AS1` a `US2-AS5`). El 2026-12-17 la receta pasó en un emulador Android 14 y en un simulador iOS 26.5, y cinco controles negativos por plataforma fallaron cada uno en su propio caso. La app no tiene un campo de texto a propósito: Flutter muestra un campo de texto a Android como una pista (hint) y no como un identificador de accesibilidad, así que la receta no puede encontrarlo. No se hizo ninguna imagen del informe para esta receta y la app se instaló a mano.
 
 ## El informe HTML {#the-html-report}
 

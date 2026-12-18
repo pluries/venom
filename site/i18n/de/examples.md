@@ -2,9 +2,9 @@
 translates: examples
 title: Beispiele
 description: Lauffähige Beispiele für Venom-Pluries-Suiten: eine HTTP-API, ein gRPC-Dienst, ein Web-Rezept, ein Rezept für eine Angular-App und ein Mobil-Rezept.
-fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
+fingerprint: 42393b5e50e93ddfb2e66f1baa7d0e47f2d0e0f8276ddbd84197d66881261982
 drafted_by: claude
-drafted_on: 2026-12-13
+drafted_on: 2026-12-17
 status: machine-drafted
 ---
 Kleine Beispiele zeigen, wie Venom-Pluries-Suiten aussehen: eine erste Suite für eine HTTP-API und für einen gRPC-Dienst sowie ein Rezept für eine Webseite, für eine Angular-Single-Page-App und für eine mobile App. Jedes ist ein eigener Ordner mit einer README, die erklärt, wie man es ausführt. Die Daten sind erfunden.
@@ -73,6 +73,8 @@ Die Prüfung braucht kein Gerät. Das Rezept lief am 2026-11-18 auf iOS 26.5 und
 Der Bericht dieses Laufs, mit geöffnetem Attachments-Tab eines Schritts (die View-Hierarchie des Bildschirms und ein Bild des Geräts):
 
 ![Der HTML-Bericht des Mobile-Rezepts: der Attachments-Tab eines Schritts, mit der View-Hierarchie und einem Bild des Geräts](../../examples/mobile-recipe/report.png)
+
+Das Beispiel hat außerdem eine zweite App, eine kleine Notizliste: eine Add-Schaltfläche, einen Zähler sowie an jeder Notiz einen Erledigt-Schalter und eine Löschen-Schaltfläche, mit einer Spezifikation und einem Rezept aus fünf Fällen (`US2-AS1` bis `US2-AS5`). Am 2026-12-17 lief das Rezept auf einem Android-14-Emulator und einem iOS-26.5-Simulator durch, und fünf negative Kontrollen je Plattform schlugen jeweils an ihrem eigenen Fall fehl. Die App hat absichtlich kein Textfeld: Flutter zeigt Android ein Textfeld als Hinweis (hint) und nicht als Accessibility-ID, das Rezept kann es also nicht finden. Für dieses Rezept wurde kein Berichtsbild erstellt, und die App wurde von Hand installiert.
 
 ## Der HTML-Bericht {#the-html-report}
 

@@ -2,9 +2,9 @@
 translates: examples
 title: 示例
 description: Venom Pluries 测试套件的可运行示例：一个 HTTP API、一个 gRPC 服务、一个 Web 配方、一个 Angular 应用配方和一个移动配方。
-fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
+fingerprint: 42393b5e50e93ddfb2e66f1baa7d0e47f2d0e0f8276ddbd84197d66881261982
 drafted_by: claude
-drafted_on: 2026-12-13
+drafted_on: 2026-12-17
 status: machine-drafted
 ---
 几个小示例展示了 Venom Pluries 测试套件的样子：针对 HTTP API 和 gRPC 服务的第一个测试套件，以及针对网页、Angular 单页应用和移动应用的配方。每个示例都是独立的文件夹，附带说明运行方法的 README。其中的数据都是虚构的。
@@ -73,6 +73,8 @@ $ venom run --var-from-file ios.vars.yml tests/venom/counter.yml
 该次运行的报告，其中打开了某一步骤的 Attachments 标签页（屏幕的视图层级和设备截图）：
 
 ![移动配方的 HTML 报告：某一步骤的 Attachments 标签页，含视图层级和设备截图](../../examples/mobile-recipe/report.png)
+
+该示例还有第二个应用，一个小型笔记列表：一个 Add 按钮、一个计数，以及每条笔记上的“完成”开关和删除按钮，配有一份规范和一份包含五个用例的配方（`US2-AS1` 至 `US2-AS5`）。2026-12-17，该配方在 Android 14 模拟器和 iOS 26.5 模拟器上通过，每个平台的五个反向对照都在各自的用例上失败。该应用有意不设文本框：Flutter 向 Android 暴露文本框的方式是提示（hint），而不是无障碍 ID，因此配方找不到它。没有为这份配方制作报告截图，应用是手动安装的。
 
 ## HTML 报告 {#the-html-report}
 

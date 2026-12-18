@@ -65,6 +65,8 @@ The report of that run, with the Attachments tab of one step open (the view hier
 
 ![The HTML report of the mobile recipe: the Attachments tab of one step, with the view hierarchy and a picture of the device](../../examples/mobile-recipe/report.png)
 
+The example also has a second app, a small notes list: an Add button, a count, and a done toggle and a delete button on each note, with a spec and a recipe of five cases (`US2-AS1` to `US2-AS5`). On 2026-12-17 the recipe passed on an Android 14 emulator and an iOS 26.5 simulator, and five negative controls on each platform failed on their own case. The app has no text field on purpose: Flutter shows a text field to Android as a hint, not as an accessibility id, so the recipe cannot find it. No report picture was made for this recipe, and the app was installed by hand.
+
 ## The HTML report
 
 Venom can write its result as one HTML file. Add `--html-report --output-dir results` to the run command and open `results/test_results.html` in a browser: the suites on the left, the cases with their result and the tabs of each step. One file is easy to send to a colleague or to keep with a build. The `--format` help does not list it, and `--format html` is refused: the report has its own flag.

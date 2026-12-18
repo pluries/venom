@@ -2,9 +2,9 @@
 translates: examples
 title: Exemples
 description: Exemples exécutables de suites Venom Pluries : une API HTTP, un service gRPC, une recette web, une recette d'application Angular et une recette mobile.
-fingerprint: 612cf9a8f60ec0cd39dc6d01f247471c0e0bef3fc47f70b752f7138bde9f8bf8
+fingerprint: 42393b5e50e93ddfb2e66f1baa7d0e47f2d0e0f8276ddbd84197d66881261982
 drafted_by: claude
-drafted_on: 2026-12-13
+drafted_on: 2026-12-17
 status: machine-drafted
 ---
 De petits exemples montrent à quoi ressemblent les suites Venom Pluries : une première suite pour une API HTTP et pour un service gRPC, et une recette pour une page web, pour une application Angular d'une seule page et pour une application mobile. Chacun est son propre dossier avec un README qui explique comment l'exécuter. Les données sont inventées.
@@ -73,6 +73,8 @@ La vérification n'a pas besoin d'appareil. La recette a été exécutée sur iO
 Le rapport de cette exécution, avec l'onglet Attachments d'une étape ouvert (la hiérarchie des vues de l'écran et une image de l'appareil) :
 
 ![Le rapport HTML de la recette mobile : l'onglet Attachments d'une étape, avec la hiérarchie des vues et une image de l'appareil](../../examples/mobile-recipe/report.png)
+
+L'exemple a aussi une seconde application, une petite liste de notes : un bouton Add, un compteur, et sur chaque note une bascule « fait » et un bouton de suppression, avec une spécification et une recette de cinq cas (`US2-AS1` à `US2-AS5`). Le 2026-12-17, la recette a réussi sur un émulateur Android 14 et un simulateur iOS 26.5, et cinq contrôles négatifs sur chaque plateforme ont échoué sur leur propre cas. L'application n'a volontairement pas de champ de texte : Flutter montre un champ de texte à Android comme une indication (hint) et non comme un identifiant d'accessibilité, donc la recette ne peut pas le trouver. Aucune capture de rapport n'a été faite pour cette recette, et l'application a été installée à la main.
 
 ## Le rapport HTML {#the-html-report}
 
