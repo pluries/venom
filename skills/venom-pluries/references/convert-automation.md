@@ -9,7 +9,7 @@ skill converts by reading. It writes venom YAML and nothing else.
 
 A Playwright or Appium session is the list of tool calls you made in this conversation, each with what the page or the screen showed after it. Take the steps from
 those tool calls and from nothing else: not from memory, and not from a plan you did not follow. Write one case for each scenario the developer names, name it with the
-scenario's id, then a short description, and write the steps in the order they ran. Where a tool call returned a page snapshot (roles and accessible names), read
+scenario's id, then a short description, and write the steps in the order they ran (a mobile case is the exception, see the Appium section). Where a tool call returned a page snapshot (roles and accessible names), read
 the locator from it. A step you retried is written once, as the version that worked.
 
 The Playwright tool waits on its own after an action, so the snapshot it returned already shows the page once its content arrived. The web executor does not wait for that:
@@ -87,6 +87,10 @@ A WebdriverIO or an Appium client script is read, not run:
 The mobile `waitFor` has only the states `present` (the default) and `absent`, and no displayed state, so it is weaker than `waitForDisplayed()`: follow it with a `read`
 and an assertion on `result.found`, and say in your list that the check is weaker. On iOS `back` is refused (there is no back key: tap the app's own back control), `swipe` and `scroll` with `percent` are refused (give a direction or points), and `launch` and
 `terminate` name the app by `bundleId`.
+
+Each `mobile` case opens its own session, and the app starts fresh in it, so a case does not continue from the case before. A session is one continuous run: in each case
+repeat the steps the session made before its check (the taps that brought the app to the state it checks), then write the check. A check on an element that the case's own
+steps never created or changed proves nothing: when a scenario removes or changes something, the case first makes it, as the session did, and then removes it.
 
 An `expect` becomes an assertion on `result.text`, on `result.value` for an attribute you read, or on `result.count`. Read the pinned version's `mobile` page for the exact
 keys and the differences between Android and iOS before you write them.

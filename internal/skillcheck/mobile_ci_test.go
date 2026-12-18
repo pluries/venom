@@ -44,11 +44,11 @@ func TestMobileCI_US1AS3_NeverInstallsOrStartsAndNeverHoldsASecret(t *testing.T)
 	requireParagraph(t, step, `host`, `key`, `passphrase`, `variable`, `never a value`)
 }
 
-// US4-AS1, FR-001, NFR-001: version 1.3.3 and a reference of at most 90 lines.
+// US4-AS1, FR-001, NFR-001: version 1.3.4 and a reference of at most 90 lines.
 func TestMobileCI_US4AS1_VersionAndLength(t *testing.T) {
 	root := repoRoot(t)
-	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.3")
-	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.3 |")
+	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.4")
+	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.4 |")
 	lines := strings.Count(recordText(t), "\n") + 1
 	require.LessOrEqual(t, lines, 90, "record-recipes.md has %d lines", lines)
 }
