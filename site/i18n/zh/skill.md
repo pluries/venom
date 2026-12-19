@@ -2,7 +2,7 @@
 translates: skill
 title: 在 Claude Code 中使用
 description: 安装 venom-pluries 技能，让 Claude Code 在您的项目中配置 Venom Pluries。
-fingerprint: e1eae4e707d1d42624e53fb0be059c9906dee59cdb393dbbecbff8d51af74439
+fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
 drafted_by: claude
 drafted_on: 2026-12-18
 status: machine-drafted
@@ -14,7 +14,7 @@ status: machine-drafted
 请指定一个发布标签。不要从会不断变化的默认分支安装。
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.3.4 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.6 --skill venom-pluries
 ```
 
 该工具会询问为哪个代理安装：请选择 Claude Code。它把技能放进项目的 `venom-pluries`（`skills` 之下，`.claude` 之内） 文件夹，并在旁边写入 `skills-lock.json`。除非您事先设置 `DISABLE_TELEMETRY=1`（或 `DO_NOT_TRACK=1`），该工具会发送匿名使用数据。
@@ -24,7 +24,7 @@ $ npx skills add pluries/venom#skill-v1.3.4 --skill venom-pluries
 想看清复制了什么？请克隆该标签，自己复制文件夹：
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.3.4 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.6 https://github.com/pluries/venom venom-skill
 ```
 
 把该克隆中的 `skills/venom-pluries/` 文件夹复制到项目的 `venom-pluries`（`skills` 之下，`.claude` 之内） 文件夹，然后删除克隆。

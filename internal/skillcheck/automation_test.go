@@ -169,10 +169,10 @@ func TestAutomation_US4AS2_PagesInSixLanguages(t *testing.T) {
 		require.Contains(t, text, "Playwright", page)
 		require.Contains(t, text, "Appium", page)
 		require.Contains(t, text, "{#convert-automation}", page)
-		require.Contains(t, text, "skill-v1.3.4", page)
+		require.Contains(t, text, "skill-v1.3.6", page)
 		require.NotContains(t, text, "skill-v1.2", page)
 	}
-	require.Contains(t, readFile(t, filepath.Join(root, "README.md")), "skill-v1.3.4")
+	require.Contains(t, readFile(t, filepath.Join(root, "README.md")), "skill-v1.3.6")
 }
 
 // NFR-001: the new reference stays short, in the style of the others.
