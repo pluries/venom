@@ -5,7 +5,10 @@ description: 如何在流水线中运行 venom。
 fingerprint: bc188979d8a80ca6b0e6bdf359e7d064b61169dbbd9b40a16c5bd7703adba768
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: bc188979d8a80ca6b0e6bdf359e7d064b61169dbbd9b40a16c5bd7703adba768
 ---
 # 在 CI/CD 流水线中使用 venom {#use-venom-in-cicd-pipelines}
 

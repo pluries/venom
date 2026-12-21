@@ -5,7 +5,10 @@ description: Vérifiez qu'une version est signée par le certificat du mainteneu
 fingerprint: 11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244
 drafted_by: claude
 drafted_on: 2026-11-24
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244
 ---
 Chaque version de ce fork est signée, et vous pouvez vérifier la signature sans faire confiance à la page de téléchargement. Cette page montre comment prouver qu'une version est bien celle du mainteneur : que la liste des sommes de contrôle est signée, que le signataire est le certificat du mainteneur et que votre fichier figure sur la liste. Il vous faut `openssl` 3 ou plus récent, `sha256sum` et `curl`. LibreSSL, fourni avec macOS, ne peut pas vérifier l'horodatage de la signature : installez d'abord OpenSSL 3 sur ce système.
 

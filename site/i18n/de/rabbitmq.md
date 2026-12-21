@@ -5,7 +5,10 @@ description: Den RabbitMQ-executor in einer venom-Test-Suite verwenden.
 fingerprint: 599ec2b85981637b67f72cdf17968f82fae0e2529d451982f8d88bad6bdf0118
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 599ec2b85981637b67f72cdf17968f82fae0e2529d451982f8d88bad6bdf0118
 ---
 # Venom - Executor RabbitMQ {#venom---executor-rabbitmq}
 

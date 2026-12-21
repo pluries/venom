@@ -5,7 +5,10 @@ description: 常见问题解答。
 fingerprint: dd2ea1a96488bc21ef4960ea695d9dad539eeceac367b25b58543ff4d256d0f4
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: dd2ea1a96488bc21ef4960ea695d9dad539eeceac367b25b58543ff4d256d0f4
 ---
 # 常见问题 {#faq}
 

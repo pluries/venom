@@ -5,7 +5,10 @@ description: Rezepte für Web und Mobile aufbauen, benennen, prüfen und absiche
 fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
 drafted_by: claude
 drafted_on: 2026-11-19
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
 ---
 Ein Rezept ist eine venom-Test-Suite, die eine Webseite oder eine mobile App steuert. Diese Seite zeigt, wie Sie Rezepte anlegen, benennen, beweisen, dass sie etwas testen, und wie Sie Geheimnisse und Ergebnisse von den falschen Orten fernhalten. Sie brauchen venom und, für Web-Rezepte, einen Browser, den Playwright installiert hat. Die Seiten zum [Web-Executor](web.html) und zum [Mobile-Executor](mobile.html) listen jede Aktion auf.
 

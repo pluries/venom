@@ -5,7 +5,10 @@ description: Comment utiliser l'executor OVHAPI dans une testsuite venom.
 fingerprint: 33b8b8e3e61e28e515ea5ca5ac5d85740f605d690b373504f4afcf4ea16ade0e
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 33b8b8e3e61e28e515ea5ca5ac5d85740f605d690b373504f4afcf4ea16ade0e
 ---
 # Venom - Executor OVHAPI {#venom---executor-ovhapi}
 

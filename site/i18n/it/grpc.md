@@ -5,7 +5,10 @@ description: Come usare l'executor Grpc in una test suite di venom.
 fingerprint: bc75454d8a0a9263d05f80a569e9e4373069e488aef05a31e37fabcb31c2c402
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: bc75454d8a0a9263d05f80a569e9e4373069e488aef05a31e37fabcb31c2c402
 ---
 # Venom - Executor Grpc {#venom---executor-grpc}
 

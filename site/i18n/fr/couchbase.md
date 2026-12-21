@@ -5,7 +5,10 @@ description: Comment utiliser l'executor couchbase dans une suite de tests venom
 fingerprint: e731f1a0163fb3e5b6411c0cd94c7b4bfebdc321ff26413506ce63f0145d372f
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: e731f1a0163fb3e5b6411c0cd94c7b4bfebdc321ff26413506ce63f0145d372f
 ---
 # Venom - Executor couchbase {#venom---executor-couchbase}
 

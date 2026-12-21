@@ -5,7 +5,10 @@ description: Comment utiliser l'executor Read file dans une testsuite venom.
 fingerprint: 8370675caf1915a0b8257d34f10772113674ba996cf21e009ccff6d505434aaa
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 8370675caf1915a0b8257d34f10772113674ba996cf21e009ccff6d505434aaa
 ---
 # Venom - Executor Read file {#venom---executor-read-file}
 

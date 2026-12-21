@@ -5,7 +5,10 @@ description: Comment travailler sur venom lui-même.
 fingerprint: 282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d
 drafted_by: claude
 drafted_on: 2026-12-10
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d
 ---
 # Hacking {#hacking}
 

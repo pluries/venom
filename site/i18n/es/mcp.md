@@ -5,7 +5,10 @@ description: Cómo usar el executor MCP en una suite de pruebas de venom.
 fingerprint: 8d470c5d14201b424e787037fbd21d3ce531fda24704df29703bb787038699e0
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 8d470c5d14201b424e787037fbd21d3ce531fda24704df29703bb787038699e0
 ---
 # Venom - Executor MCP {#venom---executor-mcp}
 

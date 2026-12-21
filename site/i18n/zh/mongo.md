@@ -5,7 +5,10 @@ description: 如何在 venom 测试套件中使用 Mongo executor。
 fingerprint: 06f23fc462b5feaf748ec60eb8983d082305404d10385ef51907b2975b7b62fa
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 06f23fc462b5feaf748ec60eb8983d082305404d10385ef51907b2975b7b62fa
 ---
 # Venom - Mongo Executor {#venom---executor-mongo}
 

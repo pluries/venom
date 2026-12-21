@@ -5,7 +5,10 @@ description: 如何在套件中定义和使用变量。
 fingerprint: 738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96
 drafted_by: claude
 drafted_on: 2026-12-10
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96
 ---
 # 变量 {#variables}
 

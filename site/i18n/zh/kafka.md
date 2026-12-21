@@ -5,7 +5,10 @@ description: 如何在 venom 测试套件中使用 Kafka executor。
 fingerprint: 203adcc0e76d3ba3ad8df723c65a5da8e70724008296460332cc56291fc47cd2
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 203adcc0e76d3ba3ad8df723c65a5da8e70724008296460332cc56291fc47cd2
 ---
 # Venom - Kafka Executor {#venom---executor-kafka}
 

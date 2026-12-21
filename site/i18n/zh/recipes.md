@@ -5,7 +5,10 @@ description: 把浏览器和移动端测试写成配方，并用检查和反向�
 fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
 drafted_by: claude
 drafted_on: 2026-11-19
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
 ---
 配方是一个驱动网页或移动应用的 venom 测试套件。本页说明如何组织配方、如何命名、如何证明它们确实在测试某些东西，以及如何不让密钥和结果出现在不该出现的地方。您需要 venom；如果是网页配方，还需要一个由 Playwright 安装的浏览器。[web executor](web.html) 和 [mobile executor](mobile.html) 两个页面列出了所有操作。
 

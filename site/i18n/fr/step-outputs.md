@@ -5,7 +5,10 @@ description: Comment une étape transmet son résultat à la suivante.
 fingerprint: 0b48c4fa6f51fc685b64e68b3c67da6261ca7863c29554e824ea525eac5d0679
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 0b48c4fa6f51fc685b64e68b3c67da6261ca7863c29554e824ea525eac5d0679
 ---
 # Utiliser la sortie d'une étape de test comme entrée d'une autre étape {#use-outputs-from-a-test-step-as-input-of-another-test-step}
 

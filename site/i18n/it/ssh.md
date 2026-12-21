@@ -5,7 +5,10 @@ description: Come usare l'executor SSH in una test suite di venom.
 fingerprint: 44c8a00c687f093c007b2632c39692ac92400c71c058513ec8972df353563c5d
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 44c8a00c687f093c007b2632c39692ac92400c71c058513ec8972df353563c5d
 ---
 # Venom - Executor SSH {#venom---executor-ssh}
 

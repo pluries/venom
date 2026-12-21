@@ -5,7 +5,10 @@ description: Come usare l'executor HTTP in una test suite di venom.
 fingerprint: 859e45938b22aae5cb32f1766961507301c17073180a5535014e3adc8f77cecb
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 859e45938b22aae5cb32f1766961507301c17073180a5535014e3adc8f77cecb
 ---
 # Venom - Executor HTTP {#venom---executor-http}
 

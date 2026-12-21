@@ -5,7 +5,10 @@ description: Verifica che una release sia firmata con il certificato del maintai
 fingerprint: 11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244
 drafted_by: claude
 drafted_on: 2026-11-24
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244
 ---
 Ogni release di questo fork è firmata e puoi verificare la firma senza fidarti della pagina di download. Questa pagina mostra come provare che una release è del maintainer: che l'elenco dei checksum è firmato, che il firmatario è il certificato del maintainer e che il tuo file è nell'elenco. Servono `openssl` 3 o successivo, `sha256sum` e `curl`. LibreSSL, fornito con macOS, non può verificare il timestamp della firma: installa prima OpenSSL 3 su quel sistema.
 

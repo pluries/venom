@@ -5,7 +5,10 @@ description: Escriba pruebas de navegador y de móvil como recetas que una compr
 fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
 drafted_by: claude
 drafted_on: 2026-11-19
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
 ---
 Una receta es una suite de venom que maneja una página web o una app móvil. Esta página muestra cómo organizar las recetas, nombrarlas, demostrar que prueban algo y mantener los secretos y los resultados fuera de los sitios equivocados. Necesita venom y, para las recetas web, un navegador que Playwright haya instalado. Las páginas del [executor web](web.html) y del [executor mobile](mobile.html) listan todas las acciones.
 

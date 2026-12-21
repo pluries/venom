@@ -5,7 +5,10 @@ description: 如何编写测试套件及其测试用例。
 fingerprint: 27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0
 drafted_by: claude
 drafted_on: 2026-12-10
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0
 ---
 # 测试套件 {#testsuites}
 

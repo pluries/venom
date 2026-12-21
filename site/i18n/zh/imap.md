@@ -5,7 +5,10 @@ description: 如何在 venom 测试套件中使用 IMAP executor。
 fingerprint: c71cd52180b824cdd8978dd27d199675ccde776d54bf93ad3fe5e475d251783f
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: c71cd52180b824cdd8978dd27d199675ccde776d54bf93ad3fe5e475d251783f
 ---
 # Venom - Executor IMAP {#venom---executor-imap}
 

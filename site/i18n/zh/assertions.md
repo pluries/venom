@@ -5,7 +5,10 @@ description: 可用于检查测试步骤结果的断言。
 fingerprint: 9174b07c64280e6b7901a9084de33d18ea32fb7507cea863c11adcdf714789ad
 drafted_by: claude
 drafted_on: 2026-12-10
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 9174b07c64280e6b7901a9084de33d18ea32fb7507cea863c11adcdf714789ad
 ---
 # 断言 {#assertions}
 

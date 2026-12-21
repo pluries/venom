@@ -5,7 +5,10 @@ description: So verwenden Sie den MQTT-executor in einer venom-Test-Suite.
 fingerprint: 9ae821f545fded1165c473e275c91dc01e721875681bba4d6c8f7a000da248fd
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 9ae821f545fded1165c473e275c91dc01e721875681bba4d6c8f7a000da248fd
 ---
 # Venom - Executor MQTT {#venom---executor-mqtt}
 

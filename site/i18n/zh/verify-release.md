@@ -5,7 +5,10 @@ description: 检查某个发布版本是否由维护者的证书签名。
 fingerprint: 11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244
 drafted_by: claude
 drafted_on: 2026-11-24
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244
 ---
 这个分支的每个发布版本都经过签名，您无需信任下载页面就能验证签名。本页说明如何证明某个发布版本确实来自维护者：校验和列表已签名，签名者是维护者的证书，并且您的文件在该列表中。您需要 `openssl` 3 或更高版本、`sha256sum` 和 `curl`。macOS 自带的 LibreSSL 无法验证签名的时间戳，请先在该系统上安装 OpenSSL 3。
 

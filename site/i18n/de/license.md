@@ -5,7 +5,10 @@ description: Die Lizenz von venom.
 fingerprint: 7fcf24ede379d2a77feb97d662b4bc0d50abbee6d38e49ad7f8ff4e961f242f7
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 7fcf24ede379d2a77feb97d662b4bc0d50abbee6d38e49ad7f8ff4e961f242f7
 ---
 # Lizenz {#license}
 

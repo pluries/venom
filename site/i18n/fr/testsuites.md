@@ -5,7 +5,10 @@ description: Comment écrire une suite de tests et ses cas de test.
 fingerprint: 27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0
 drafted_by: claude
 drafted_on: 2026-12-10
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0
 ---
 # Suites de tests {#testsuites}
 

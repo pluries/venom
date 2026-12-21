@@ -5,7 +5,10 @@ description: Cómo usar el executor Database Fixtures en una suite de pruebas de
 fingerprint: cd0aced2e2be5fb203dfe5bd8cbc08bc489220a9db58ed1b6a9a15db99717762
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: cd0aced2e2be5fb203dfe5bd8cbc08bc489220a9db58ed1b6a9a15db99717762
 ---
 # Venom - Executor Database Fixtures {#venom---executor-database-fixtures}
 

@@ -1,6 +1,78 @@
 [
   {
     "language": "de",
+    "slug": "advanced",
+    "fingerprint": "a7992da938eb488d1fc5fa9a37e1159081f4a0bf684768a8c2d34b4bb13924ff",
+    "translation_fingerprint": "21d1327fd622a66d2aa21e4e1ea634ff9ee74e1a96d3f50c06160123a2c31366",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "amqp",
+    "fingerprint": "e8acaa4b982c026fe5078d6f3f02f3913d9bba4cdd4e284f094732b9d4f17b78",
+    "translation_fingerprint": "9f25bbedd61ecd6107742f501526de9dbb3b5b317b6d6489328037e0193edef3",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "assertions",
+    "fingerprint": "9174b07c64280e6b7901a9084de33d18ea32fb7507cea863c11adcdf714789ad",
+    "translation_fingerprint": "633fdc0f1a815037d1cde5c00b9a69966f305cbde6c2da803248c3c624440607",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "builtin-variables",
+    "fingerprint": "57868302669e41f5bae786f964d1e4ad3735ca9dcc92970c85f06a769329fbae",
+    "translation_fingerprint": "5ca1774bd7dc4ec4852d36a884452877ce5e0d4814c2029249421fcf5b5b4e54",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "ci-cd",
+    "fingerprint": "bc188979d8a80ca6b0e6bdf359e7d064b61169dbbd9b40a16c5bd7703adba768",
+    "translation_fingerprint": "c1541c058c04599673de6ce39e92cafaf02bec3ece9b511fe91b0a40a848e456",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "cli-usage",
+    "fingerprint": "02ee0f4bbd022eb88342dc24560b249d66c272730ab0c8285af92241332fa21a",
+    "translation_fingerprint": "44a955cfbe82e34ae30683b6f30c9810942d3c10fdd910b14f7d4f713b7f5171",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "contributing",
+    "fingerprint": "0697dcef089c507469ff2eec4d800cba3c5835f38a44669c87c3dc8b868edb8c",
+    "translation_fingerprint": "1571e4cd3b235285684dc7b7c71e0c999f59a6c8d26183a367b214bc168c249f",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "couchbase",
+    "fingerprint": "e731f1a0163fb3e5b6411c0cd94c7b4bfebdc321ff26413506ce63f0145d372f",
+    "translation_fingerprint": "05c6545704f593c25e84a872135f6c81a5384edd8aaf4ef052b62248fe97f88c",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "dbfixtures",
+    "fingerprint": "cd0aced2e2be5fb203dfe5bd8cbc08bc489220a9db58ed1b6a9a15db99717762",
+    "translation_fingerprint": "2bdc4b852910084edd36df5573684bf4e3a114369fe3c23ee489ae89b7691bc9",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
     "slug": "docker",
     "fingerprint": "2a582d8f313a62df7f52aa3c1d0c781d3e9055563c3341da4603d4c31d0b18ed",
     "translation_fingerprint": "dfbbc2f61bc4fdf2b43ad896d3ed9268ae0b2b827b2c9f84854e01996ba8470e",
@@ -17,11 +89,67 @@
   },
   {
     "language": "de",
+    "slug": "exec",
+    "fingerprint": "fc1f5ab5e0397848ca237c08b3e7fd811ce670d0c6a309363d41c0481b77f07e",
+    "translation_fingerprint": "0d293613b0290e816518bfbc44139873bf3a284d38e45419002cf136916ac70f",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "executors-concept",
+    "fingerprint": "b94ed4c1fdd7ae181bd93adaa702254e8d427ad08e62a57b9f58d95761a5b7d0",
+    "translation_fingerprint": "27d1cbb1652f17a8bae8585beb538be9482c736d414ef09621c118fe6a2402db",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "faq",
+    "fingerprint": "dd2ea1a96488bc21ef4960ea695d9dad539eeceac367b25b58543ff4d256d0f4",
+    "translation_fingerprint": "8c215f03da6991aa29853e35bdc66e8de42faf56bcc3acbd4bcb2135de9a3b43",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
     "slug": "first-test",
     "fingerprint": "fda7e71e5e326bc03d72f8c9ef6f8b95feabec80763f205ae7362a10a3a571d1",
     "translation_fingerprint": "7616ee821d98a3dd95dda6a6c6766f68f9e60612dc9cfd35f71096c8d8bc269b",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "de",
+    "slug": "grpc",
+    "fingerprint": "bc75454d8a0a9263d05f80a569e9e4373069e488aef05a31e37fabcb31c2c402",
+    "translation_fingerprint": "834640b84a14f435d94b544c74e8e65ffbc765985e08ff68d5aa19f068b4f5a4",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "hacking",
+    "fingerprint": "282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d",
+    "translation_fingerprint": "c65341f27bbc4133128bf1cd37516db1ab5fa0268806f957df2741da7eaf3b07",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "http",
+    "fingerprint": "859e45938b22aae5cb32f1766961507301c17073180a5535014e3adc8f77cecb",
+    "translation_fingerprint": "3f58634d37eb1b08a08e51e88c7da114e2cb398c9bfe2e3f4973bd9a691804c1",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "imap",
+    "fingerprint": "c71cd52180b824cdd8978dd27d199675ccde776d54bf93ad3fe5e475d251783f",
+    "translation_fingerprint": "1307e488af16ea8ac5f9914624889f05aa537a35b3849ef3b282087565efceb4",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "de",
@@ -41,9 +169,49 @@
   },
   {
     "language": "de",
+    "slug": "kafka",
+    "fingerprint": "203adcc0e76d3ba3ad8df723c65a5da8e70724008296460332cc56291fc47cd2",
+    "translation_fingerprint": "285cadaf7e1ab57637ea73f77e7ad8fed48a2b9f97d68ef78e6d21cd1a9bbbc9",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "license",
+    "fingerprint": "7fcf24ede379d2a77feb97d662b4bc0d50abbee6d38e49ad7f8ff4e961f242f7",
+    "translation_fingerprint": "63181a98e9c30dd06cbe4d1defec1cb0b80f5219396e42b3ddf0a6037d4732b2",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "mcp",
+    "fingerprint": "8d470c5d14201b424e787037fbd21d3ce531fda24704df29703bb787038699e0",
+    "translation_fingerprint": "b6ddc5e3c01c379b778b4d6f505f8fa11bb809ded7c718cddb65922f19d940f6",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
     "slug": "mobile",
     "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
     "translation_fingerprint": "8286cf8792cbe0cf11a3dc4f2f2febe5a5d91cfa5b283dc67bfbbdcd14d0468a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "mongo",
+    "fingerprint": "06f23fc462b5feaf748ec60eb8983d082305404d10385ef51907b2975b7b62fa",
+    "translation_fingerprint": "890c8507b3eb14d05ba2d35e45f7d158401b4e1a4bf2a21febd9ab26cc2bb3d2",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "mqtt",
+    "fingerprint": "9ae821f545fded1165c473e275c91dc01e721875681bba4d6c8f7a000da248fd",
+    "translation_fingerprint": "9e62e97291296759db4dbfa433f52687866354a2adffef6d48b57997af9fd125",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -57,6 +225,22 @@
   },
   {
     "language": "de",
+    "slug": "ovhapi",
+    "fingerprint": "33b8b8e3e61e28e515ea5ca5ac5d85740f605d690b373504f4afcf4ea16ade0e",
+    "translation_fingerprint": "6e70f2b1e43725f4475fdfe3900895ae77a73e0cc3de45b32d4f01623d6e7ea9",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "plugins",
+    "fingerprint": "11ab477beeedc9a3ac11b44c97bd1e2a494af335641b1d51535992e059c9782a",
+    "translation_fingerprint": "a5807fcc95b2e9cad9170855d7ae56a4ae28de657a0190a8200ccb33711ffcf3",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
     "slug": "quickstart",
     "fingerprint": "ff09c7857b2e31620d2ae8d74003a0e186283bb52cf0d3334055d5d020980dc4",
     "translation_fingerprint": "0ee68ffa5fa1f41d4c57835726fed8bd9b0fdec962d66d4869181bf8a2759bda",
@@ -65,9 +249,89 @@
   },
   {
     "language": "de",
+    "slug": "rabbitmq",
+    "fingerprint": "599ec2b85981637b67f72cdf17968f82fae0e2529d451982f8d88bad6bdf0118",
+    "translation_fingerprint": "03a98429ed081a0a806eb94d6aecaae651ea0e834e219e486a994e4ddf4dc493",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "readfile",
+    "fingerprint": "8370675caf1915a0b8257d34f10772113674ba996cf21e009ccff6d505434aaa",
+    "translation_fingerprint": "16447b9083ff7fe58b50e65b5a1a91fe683adcd1522128433b0ad22b3bd18418",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "recipes",
+    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
+    "translation_fingerprint": "177fb38e33d2c6fbe2b9eaab20b7aeb30e611cdc6f65087efe340f4628fe80af",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "redis",
+    "fingerprint": "3a8eed14b8743bc49ac23050af8244dc6ba4e18034d1258c07373943dcc6a7ba",
+    "translation_fingerprint": "b10da7d5712ad89e2bb70875932b7261c89f49ee4b3ba45f3f968bc6b79c55b6",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "reports",
+    "fingerprint": "ddb2c03f51333e036451a070d587b91fd37fddc6fe592bb51e66a08e1e6e6454",
+    "translation_fingerprint": "1e8598badf97357835dba566609cb7cdbc7b06d0482ae9bb28a73e6e950d38de",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
     "slug": "skill",
     "fingerprint": "b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb",
     "translation_fingerprint": "b8582b6a652b1545d693254e8db7450cc3eee4003fcf51bfc27fc4bc916d02e8",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "smtp",
+    "fingerprint": "abcd87d7bf80d280db5eadb6c6eadc1b8cee31c1beb4c1e0abe1ccc6e0654d52",
+    "translation_fingerprint": "f70baba2e4f13e2dce2e17549ab7035df26896cbd2a8acb336893c50ff2f5ba7",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "sql",
+    "fingerprint": "3f894c972db9710614e251686e0fcdd4e79bbb0320842bd24c31aaeebbfd4b9d",
+    "translation_fingerprint": "ecf643f7b5d39d42afcda59d86a39cc1294f16eee88e819406ce1ecd10541753",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "ssh",
+    "fingerprint": "44c8a00c687f093c007b2632c39692ac92400c71c058513ec8972df353563c5d",
+    "translation_fingerprint": "f2abbeb715b0f369809a2c260c2eb601c5262f077d68477d510f3dd890efc75a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "step-outputs",
+    "fingerprint": "0b48c4fa6f51fc685b64e68b3c67da6261ca7863c29554e824ea525eac5d0679",
+    "translation_fingerprint": "ff8c3ab621c00757e9d1c61f2b52f3bc315f21d69b2637b07daac06a589afaf2",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "testsuites",
+    "fingerprint": "27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0",
+    "translation_fingerprint": "6ebd1dceca5042f60458d7b3bde21796f113e645c65cf2d6e7be2e3a5a721161",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -81,9 +345,105 @@
   },
   {
     "language": "de",
+    "slug": "variables",
+    "fingerprint": "738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96",
+    "translation_fingerprint": "920da4b19ba66547506ada62c15e93dfb028760b33bca9842ebf085be2f2c588",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "verify-release",
+    "fingerprint": "11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244",
+    "translation_fingerprint": "3010426dba5c70cbc8bd4e7d607fb8e306ad10e77cf22506acba3a0b32ebb0b3",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
     "slug": "web",
     "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
     "translation_fingerprint": "f79e0637e5825154e390e4da50dc54d5032837f15af3ef3bb8f16a12476926b7",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
+    "slug": "writing-executors",
+    "fingerprint": "5657ec73882903ce4f26906bdc21e94ded3d4d9616874ddcc1f4496b8bc206c1",
+    "translation_fingerprint": "9100332e28c57610e2baaae9b342a2dff2a5e09dcaf96141d886931f2519c594",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "advanced",
+    "fingerprint": "a7992da938eb488d1fc5fa9a37e1159081f4a0bf684768a8c2d34b4bb13924ff",
+    "translation_fingerprint": "ef7462bf17f2bdf3bdf2b0052b2e125358d3479cec4fe8b3159254f5c97b7aef",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "amqp",
+    "fingerprint": "e8acaa4b982c026fe5078d6f3f02f3913d9bba4cdd4e284f094732b9d4f17b78",
+    "translation_fingerprint": "ad2f51c29b61631214477a0af3967376fe2f09e5da4b95c5f8791bd6befbab56",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "assertions",
+    "fingerprint": "9174b07c64280e6b7901a9084de33d18ea32fb7507cea863c11adcdf714789ad",
+    "translation_fingerprint": "be41e815ad1deb3244a3a4ecf53a1f811f3659e14f6b82ef81727965c05975de",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "builtin-variables",
+    "fingerprint": "57868302669e41f5bae786f964d1e4ad3735ca9dcc92970c85f06a769329fbae",
+    "translation_fingerprint": "21a1440bb99d8b8af171ac6b9256eb106c92e645994c109b8ac669586a9f5c9a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "ci-cd",
+    "fingerprint": "bc188979d8a80ca6b0e6bdf359e7d064b61169dbbd9b40a16c5bd7703adba768",
+    "translation_fingerprint": "0c4a1998cb4d1bf71fe2c4a0aec72626b0b8a72d7c02bbd1abcf53aa0c1c0a5d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "cli-usage",
+    "fingerprint": "02ee0f4bbd022eb88342dc24560b249d66c272730ab0c8285af92241332fa21a",
+    "translation_fingerprint": "bce80ed2a9d27c4adaca921fc68718557cb12addb742aec03af1a2693f7a479a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "contributing",
+    "fingerprint": "0697dcef089c507469ff2eec4d800cba3c5835f38a44669c87c3dc8b868edb8c",
+    "translation_fingerprint": "09f4254f0d98df58765f7b7959bab6f2438390260bcb3b228cf5ff6912a59bd0",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "couchbase",
+    "fingerprint": "e731f1a0163fb3e5b6411c0cd94c7b4bfebdc321ff26413506ce63f0145d372f",
+    "translation_fingerprint": "c6e810005c8ef5cab200b277d6b65a3d8fbe7f114d067ba967dc9a471603b01d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "dbfixtures",
+    "fingerprint": "cd0aced2e2be5fb203dfe5bd8cbc08bc489220a9db58ed1b6a9a15db99717762",
+    "translation_fingerprint": "163edddc4f0d031eb6f2b2edd43bd5489a93cc00948fce7c4cad09c9fb7fb4b5",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -105,11 +465,67 @@
   },
   {
     "language": "es",
+    "slug": "exec",
+    "fingerprint": "fc1f5ab5e0397848ca237c08b3e7fd811ce670d0c6a309363d41c0481b77f07e",
+    "translation_fingerprint": "28d7b7de2371b698a8d0ee03119baf765fcb229638c3e61c6b02b9ad6964814f",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "executors-concept",
+    "fingerprint": "b94ed4c1fdd7ae181bd93adaa702254e8d427ad08e62a57b9f58d95761a5b7d0",
+    "translation_fingerprint": "5d1cacc596c4f9ff3f435990f9145f27ad59eacd027b452255895d8d512c4f91",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "faq",
+    "fingerprint": "dd2ea1a96488bc21ef4960ea695d9dad539eeceac367b25b58543ff4d256d0f4",
+    "translation_fingerprint": "c96785d228bc24513edee56a1422923b422d2283bd98cd683ba98ac4f51a0d2a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
     "slug": "first-test",
     "fingerprint": "fda7e71e5e326bc03d72f8c9ef6f8b95feabec80763f205ae7362a10a3a571d1",
     "translation_fingerprint": "d9699292a9d7760b0f5d56327c7a987e8d0cda16f437f185b8302fa14a72f774",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "es",
+    "slug": "grpc",
+    "fingerprint": "bc75454d8a0a9263d05f80a569e9e4373069e488aef05a31e37fabcb31c2c402",
+    "translation_fingerprint": "d55e751b44cb7db10617f06cf4a6199fc2769c6f2c5dd97fe0320dc9c19c5b74",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "hacking",
+    "fingerprint": "282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d",
+    "translation_fingerprint": "f0d5a7c3768c423d4cc04bbc871e5847f6e6c089d3ab81381377717d7a36de2a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "http",
+    "fingerprint": "859e45938b22aae5cb32f1766961507301c17073180a5535014e3adc8f77cecb",
+    "translation_fingerprint": "392e6ea658041b33d5a8ecc83993f4aedb3996b3e3a6f20d4a31b4c97ede3c14",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "imap",
+    "fingerprint": "c71cd52180b824cdd8978dd27d199675ccde776d54bf93ad3fe5e475d251783f",
+    "translation_fingerprint": "b2e1b4dbfd383a5b22f34d07bf559b3ef2925cd954a1d794c45f2c843c0e9107",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "es",
@@ -129,9 +545,49 @@
   },
   {
     "language": "es",
+    "slug": "kafka",
+    "fingerprint": "203adcc0e76d3ba3ad8df723c65a5da8e70724008296460332cc56291fc47cd2",
+    "translation_fingerprint": "47393eb58dfe8069de16eab3df36f12efee3f445767cfac92d9685cc6705ae32",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "license",
+    "fingerprint": "7fcf24ede379d2a77feb97d662b4bc0d50abbee6d38e49ad7f8ff4e961f242f7",
+    "translation_fingerprint": "1b8f20cd1390ca5adf5db8eeb67bc966f7de70b785fc2b4e7f77e523a48068bc",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "mcp",
+    "fingerprint": "8d470c5d14201b424e787037fbd21d3ce531fda24704df29703bb787038699e0",
+    "translation_fingerprint": "bc4bd90485c5d6b4d783b2037748a346a8b323a70c4d14e4736dd496c3689473",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
     "slug": "mobile",
     "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
     "translation_fingerprint": "a90cbbc150fca4971f3dcce32f2953b4fe8aa77c1541207c7ed26218515254a4",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "mongo",
+    "fingerprint": "06f23fc462b5feaf748ec60eb8983d082305404d10385ef51907b2975b7b62fa",
+    "translation_fingerprint": "543b961c1eb344e9ada326af0d52bf9983faedd7bfd1ac77a84d8cb3240fea17",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "mqtt",
+    "fingerprint": "9ae821f545fded1165c473e275c91dc01e721875681bba4d6c8f7a000da248fd",
+    "translation_fingerprint": "a3cdd2791fd5b8670881ed17a11edc933f6014a2c15e8127d2e42e21916fcdb7",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -145,6 +601,22 @@
   },
   {
     "language": "es",
+    "slug": "ovhapi",
+    "fingerprint": "33b8b8e3e61e28e515ea5ca5ac5d85740f605d690b373504f4afcf4ea16ade0e",
+    "translation_fingerprint": "8056b1ea9209ba12f52f23b864d6ee83d175e921b4b7b9761a17520b532a0d55",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "plugins",
+    "fingerprint": "11ab477beeedc9a3ac11b44c97bd1e2a494af335641b1d51535992e059c9782a",
+    "translation_fingerprint": "81527b592ce4d0448ede6b6f7a96ca1a1d3731bf22e6b48dd3dd8065108f0253",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
     "slug": "quickstart",
     "fingerprint": "ff09c7857b2e31620d2ae8d74003a0e186283bb52cf0d3334055d5d020980dc4",
     "translation_fingerprint": "89e0a515335836533bfd3869a4fa5ebb6578d5203f487251f46899d1e7ea43a5",
@@ -153,9 +625,89 @@
   },
   {
     "language": "es",
+    "slug": "rabbitmq",
+    "fingerprint": "599ec2b85981637b67f72cdf17968f82fae0e2529d451982f8d88bad6bdf0118",
+    "translation_fingerprint": "c5a27676c5c111b39b8565f7acab8e57388a3cc4781d1b59a5a60015c05c86b1",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "readfile",
+    "fingerprint": "8370675caf1915a0b8257d34f10772113674ba996cf21e009ccff6d505434aaa",
+    "translation_fingerprint": "808476ff8522efb0e5784ada55adb2b1147687f2cad7a0e94df4090f80b9d8dc",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "recipes",
+    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
+    "translation_fingerprint": "bbbe6a87a7fca97c99b3107fff42cdee0cc06beaf4eaaa795d383aab671a2e4d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "redis",
+    "fingerprint": "3a8eed14b8743bc49ac23050af8244dc6ba4e18034d1258c07373943dcc6a7ba",
+    "translation_fingerprint": "1be91567dbbb3fffe9af234ec6b29882e66337d7cb96feccbc418d9e22285cbe",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "reports",
+    "fingerprint": "ddb2c03f51333e036451a070d587b91fd37fddc6fe592bb51e66a08e1e6e6454",
+    "translation_fingerprint": "5e328aad25dc4d841913caddd87cfbf22eed6e242c400b5b2d7683a7f5bf9d21",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
     "slug": "skill",
     "fingerprint": "b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb",
     "translation_fingerprint": "2c5c12dc62aa1cfe87d258cc46ec95934451c6246bf0773b06bb3aae74035d79",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "smtp",
+    "fingerprint": "abcd87d7bf80d280db5eadb6c6eadc1b8cee31c1beb4c1e0abe1ccc6e0654d52",
+    "translation_fingerprint": "0a0df13cd85aa3cd769af378e8d3af1b935cb5942483762e86bb7ef79afbff18",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "sql",
+    "fingerprint": "3f894c972db9710614e251686e0fcdd4e79bbb0320842bd24c31aaeebbfd4b9d",
+    "translation_fingerprint": "7b3fbadba729b2f6b1eab54e03de41ca6758e9294377d53a6825295003f66c5c",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "ssh",
+    "fingerprint": "44c8a00c687f093c007b2632c39692ac92400c71c058513ec8972df353563c5d",
+    "translation_fingerprint": "93ac5bceaf6d6c2666c7f5d6001114c7f089246cbdc25822ce030c8b81a6bf7d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "step-outputs",
+    "fingerprint": "0b48c4fa6f51fc685b64e68b3c67da6261ca7863c29554e824ea525eac5d0679",
+    "translation_fingerprint": "8b7dd8afd2d1aaa147a85c750fe5cc30550e0452249c994eca79733dd8415dd9",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "testsuites",
+    "fingerprint": "27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0",
+    "translation_fingerprint": "95ce10e015f8c5bff7b463e7a397e2b55af5ca3a6f44b79309d9616dc4d16db0",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -169,9 +721,105 @@
   },
   {
     "language": "es",
+    "slug": "variables",
+    "fingerprint": "738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96",
+    "translation_fingerprint": "38939ecd83afaa8d187fa555a803989a74c0641c395a22035c81733715ea4be0",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "verify-release",
+    "fingerprint": "11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244",
+    "translation_fingerprint": "ac399cd1be5af77c7c572615d72ef50ad8b8ccbdcad17bbffbe34f6486e758b1",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
     "slug": "web",
     "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
     "translation_fingerprint": "69f2a07571299c72e7a84e6cefad80f3aa26dbeb7af77805260d4ab35e4f285d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
+    "slug": "writing-executors",
+    "fingerprint": "5657ec73882903ce4f26906bdc21e94ded3d4d9616874ddcc1f4496b8bc206c1",
+    "translation_fingerprint": "ac83009e244c0ce789c8586c308729e0f0df80ad8398f72e4ab4358655c87900",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "advanced",
+    "fingerprint": "a7992da938eb488d1fc5fa9a37e1159081f4a0bf684768a8c2d34b4bb13924ff",
+    "translation_fingerprint": "1fc22592e2d4f1fe17dae9e503baea5e4e6cd9303906361fae0aa6da1e0ca77c",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "amqp",
+    "fingerprint": "e8acaa4b982c026fe5078d6f3f02f3913d9bba4cdd4e284f094732b9d4f17b78",
+    "translation_fingerprint": "a4f4d7d2a64a021fe82b6513c2ba48ad1c8ff97106c9b8f37c6102668dcd1c42",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "assertions",
+    "fingerprint": "9174b07c64280e6b7901a9084de33d18ea32fb7507cea863c11adcdf714789ad",
+    "translation_fingerprint": "cdbae79a70b75e9a686acc054480e5894c4f2e5344f7876fc48cab5a71d7fe8c",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "builtin-variables",
+    "fingerprint": "57868302669e41f5bae786f964d1e4ad3735ca9dcc92970c85f06a769329fbae",
+    "translation_fingerprint": "129386ef1730782b22dfe2e587a2d8cb76a9195c1b879dc966d55d9cf0dce00b",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "ci-cd",
+    "fingerprint": "bc188979d8a80ca6b0e6bdf359e7d064b61169dbbd9b40a16c5bd7703adba768",
+    "translation_fingerprint": "64421da89e8a99cc94407c3f8696874e628880f9bdbf4f719107032ca6678786",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "cli-usage",
+    "fingerprint": "02ee0f4bbd022eb88342dc24560b249d66c272730ab0c8285af92241332fa21a",
+    "translation_fingerprint": "5c691134d36dca1a19b0e273895526d8c8a1e9ff7a89e4a670f677fe44833030",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "contributing",
+    "fingerprint": "0697dcef089c507469ff2eec4d800cba3c5835f38a44669c87c3dc8b868edb8c",
+    "translation_fingerprint": "c3af1849acd47cbd8c3194da491297cc57c14baf754ae2b4f3e1caa699a04efd",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "couchbase",
+    "fingerprint": "e731f1a0163fb3e5b6411c0cd94c7b4bfebdc321ff26413506ce63f0145d372f",
+    "translation_fingerprint": "c67f77945659ffbf1b1698fe2c2fb5424e84268b340f5be125c8d391416d499d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "dbfixtures",
+    "fingerprint": "cd0aced2e2be5fb203dfe5bd8cbc08bc489220a9db58ed1b6a9a15db99717762",
+    "translation_fingerprint": "963794e361e99a5a4b3252be8d1a3720b8330eb154335a3e15043f58c9ee42ad",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -193,11 +841,67 @@
   },
   {
     "language": "fr",
+    "slug": "exec",
+    "fingerprint": "fc1f5ab5e0397848ca237c08b3e7fd811ce670d0c6a309363d41c0481b77f07e",
+    "translation_fingerprint": "229e6aac85449cd71eecb090fbeb3d512f4eaaaff36113cad47e10eda441d79c",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "executors-concept",
+    "fingerprint": "b94ed4c1fdd7ae181bd93adaa702254e8d427ad08e62a57b9f58d95761a5b7d0",
+    "translation_fingerprint": "bbf6532e647600ab9aaa5d6e6346e978ea4fb8778cd35e47d23b888abbd59b1c",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "faq",
+    "fingerprint": "dd2ea1a96488bc21ef4960ea695d9dad539eeceac367b25b58543ff4d256d0f4",
+    "translation_fingerprint": "ddc5a80a25e3d612c817267082edb3afc0aa281e4fef9855b0acf946a56ebaf0",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
     "slug": "first-test",
     "fingerprint": "fda7e71e5e326bc03d72f8c9ef6f8b95feabec80763f205ae7362a10a3a571d1",
     "translation_fingerprint": "186d8c5034c6ef7f28ddc9429f80b9a100bc688f3f4034efe3b75cc440ecbbd2",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "fr",
+    "slug": "grpc",
+    "fingerprint": "bc75454d8a0a9263d05f80a569e9e4373069e488aef05a31e37fabcb31c2c402",
+    "translation_fingerprint": "3ce701ca2dea1fc174e3e5f3c2ffa865f475e0a0b5d073eaacd3cedae2199801",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "hacking",
+    "fingerprint": "282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d",
+    "translation_fingerprint": "ccda6b16d93318a6dc39ed032ebf778480afff8c720503e159c8c2f02efea7e4",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "http",
+    "fingerprint": "859e45938b22aae5cb32f1766961507301c17073180a5535014e3adc8f77cecb",
+    "translation_fingerprint": "0b86a9e263af07e804b251665e0b8be37a457c98f8f5669f660850829b48e891",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "imap",
+    "fingerprint": "c71cd52180b824cdd8978dd27d199675ccde776d54bf93ad3fe5e475d251783f",
+    "translation_fingerprint": "cbfca2eb363022716e3e84797c6b46230fac8ea48d861aecd67fd45b9f9a5186",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "fr",
@@ -217,9 +921,49 @@
   },
   {
     "language": "fr",
+    "slug": "kafka",
+    "fingerprint": "203adcc0e76d3ba3ad8df723c65a5da8e70724008296460332cc56291fc47cd2",
+    "translation_fingerprint": "cc14c102f2444ae91fb3d10a7486ba0dae1a8d30a42bfda78c7584b6bc2a251e",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "license",
+    "fingerprint": "7fcf24ede379d2a77feb97d662b4bc0d50abbee6d38e49ad7f8ff4e961f242f7",
+    "translation_fingerprint": "ddcda7b8d0708f40a6adb20dad6971201c079b4dcfd46ecb6dd0dacf4593c7d5",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "mcp",
+    "fingerprint": "8d470c5d14201b424e787037fbd21d3ce531fda24704df29703bb787038699e0",
+    "translation_fingerprint": "f4bd383e19b00c319c07b604ac49bd87c933535d27cd9ad05408a182b6a3ea38",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
     "slug": "mobile",
     "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
     "translation_fingerprint": "760f0b8e218d106fb98793e98781097e9478bcd5c28912dfb31861d3ff80a989",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "mongo",
+    "fingerprint": "06f23fc462b5feaf748ec60eb8983d082305404d10385ef51907b2975b7b62fa",
+    "translation_fingerprint": "a18082788397cccda70bdab53f78c86017d7227c3817c58c5a9c34b3a9ab126e",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "mqtt",
+    "fingerprint": "9ae821f545fded1165c473e275c91dc01e721875681bba4d6c8f7a000da248fd",
+    "translation_fingerprint": "464a98271e56605b845640101338b89ac331aada3114c9b5b0031c59d1951eff",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -233,6 +977,22 @@
   },
   {
     "language": "fr",
+    "slug": "ovhapi",
+    "fingerprint": "33b8b8e3e61e28e515ea5ca5ac5d85740f605d690b373504f4afcf4ea16ade0e",
+    "translation_fingerprint": "9ed7268d99640672247af98402980dd949bdb54a22c64833415c51e3c50e311d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "plugins",
+    "fingerprint": "11ab477beeedc9a3ac11b44c97bd1e2a494af335641b1d51535992e059c9782a",
+    "translation_fingerprint": "037018e3e48736b9286004d39f13bbf9d71aeb88fb9e827a1392a4b0a39d1873",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
     "slug": "quickstart",
     "fingerprint": "ff09c7857b2e31620d2ae8d74003a0e186283bb52cf0d3334055d5d020980dc4",
     "translation_fingerprint": "f3b324a8071b4d4edd3ce8ffbb9a0a7c584c848a9a108cb9597b261e9e1c97c6",
@@ -241,9 +1001,89 @@
   },
   {
     "language": "fr",
+    "slug": "rabbitmq",
+    "fingerprint": "599ec2b85981637b67f72cdf17968f82fae0e2529d451982f8d88bad6bdf0118",
+    "translation_fingerprint": "eabcffc6130afab0208a9cb6a56120b3a81bf0e367206fd8f87413381781e36c",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "readfile",
+    "fingerprint": "8370675caf1915a0b8257d34f10772113674ba996cf21e009ccff6d505434aaa",
+    "translation_fingerprint": "5704b4cfb7dc5db81b8744a37ecf3fcbe10eade77830cf1f98e2370c0a5f2c24",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "recipes",
+    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
+    "translation_fingerprint": "8b1bc4c9d344b9987501c61efa7902b4e5b0e622180b1b615b586975e148b13e",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "redis",
+    "fingerprint": "3a8eed14b8743bc49ac23050af8244dc6ba4e18034d1258c07373943dcc6a7ba",
+    "translation_fingerprint": "c742730befcdbbf1e11a29a7ca40d889f2b42abe0f14bab5bf321508fc6165fa",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "reports",
+    "fingerprint": "ddb2c03f51333e036451a070d587b91fd37fddc6fe592bb51e66a08e1e6e6454",
+    "translation_fingerprint": "ba50782ce21272671b9a4c9ea3f591ce204259339256094ba0cf2c79b8a05859",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
     "slug": "skill",
     "fingerprint": "b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb",
     "translation_fingerprint": "49b46d976be53c4eb5faae3b6c1341d902bbf36ecac598a12badb2a0b17cb23a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "smtp",
+    "fingerprint": "abcd87d7bf80d280db5eadb6c6eadc1b8cee31c1beb4c1e0abe1ccc6e0654d52",
+    "translation_fingerprint": "7b9c889fb63c6411cd7a9a5fef31c220c96eb86e403755142a67bfb6a075ccce",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "sql",
+    "fingerprint": "3f894c972db9710614e251686e0fcdd4e79bbb0320842bd24c31aaeebbfd4b9d",
+    "translation_fingerprint": "dc4b38109678fbabb42d7843b611f63f68deaa59fbd89c73f30f198595967ed3",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "ssh",
+    "fingerprint": "44c8a00c687f093c007b2632c39692ac92400c71c058513ec8972df353563c5d",
+    "translation_fingerprint": "d98918258ac4c64119fd68db97ba61d64d4b4f317fe045eef5fabf407f7c933e",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "step-outputs",
+    "fingerprint": "0b48c4fa6f51fc685b64e68b3c67da6261ca7863c29554e824ea525eac5d0679",
+    "translation_fingerprint": "838e4492c86b467913d9ced485c45d27336aba434601e302e512c59a2dafc841",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "testsuites",
+    "fingerprint": "27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0",
+    "translation_fingerprint": "ddff2c641f85787b7a3bbc013c217587425995c8279d7cb8ebdfe8afb4d92df3",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -257,9 +1097,105 @@
   },
   {
     "language": "fr",
+    "slug": "variables",
+    "fingerprint": "738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96",
+    "translation_fingerprint": "fd58614247bcbf2f38362833330e883766f414041617013e375c1b073c034318",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "verify-release",
+    "fingerprint": "11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244",
+    "translation_fingerprint": "9ded215040146781ca538eed3c8831e8941d235bb47e7eb15f49135cb239393d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
     "slug": "web",
     "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
     "translation_fingerprint": "794e42c779a76bc7ad13adc5b8210ae3b4fa3f4a787eed34840bf2e3cb3d19a1",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
+    "slug": "writing-executors",
+    "fingerprint": "5657ec73882903ce4f26906bdc21e94ded3d4d9616874ddcc1f4496b8bc206c1",
+    "translation_fingerprint": "1e00b18838147e5a5b0042051bb86891f4d7c215133943ac1b09f3b1d56268e1",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "advanced",
+    "fingerprint": "a7992da938eb488d1fc5fa9a37e1159081f4a0bf684768a8c2d34b4bb13924ff",
+    "translation_fingerprint": "49f037002a98f521488364a6271ea71185b09457e10e6fdd5c519a66d430d6a2",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "amqp",
+    "fingerprint": "e8acaa4b982c026fe5078d6f3f02f3913d9bba4cdd4e284f094732b9d4f17b78",
+    "translation_fingerprint": "093968c5ca6829da359f8a531cc850c6334d265c05b0adc4543e8b935b9ccd15",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "assertions",
+    "fingerprint": "9174b07c64280e6b7901a9084de33d18ea32fb7507cea863c11adcdf714789ad",
+    "translation_fingerprint": "48077c28d1d7d67bcf63cdba62e4f21e4fa1e452366e8fa3ba575c06c8cc149a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "builtin-variables",
+    "fingerprint": "57868302669e41f5bae786f964d1e4ad3735ca9dcc92970c85f06a769329fbae",
+    "translation_fingerprint": "9c06b10c43b161bcb5d7dd2340e295d20dc87e34eabbe72269b15a71cf849fed",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "ci-cd",
+    "fingerprint": "bc188979d8a80ca6b0e6bdf359e7d064b61169dbbd9b40a16c5bd7703adba768",
+    "translation_fingerprint": "336c8ffe48f35556ff1b6087a72c2b66de6a0151cd997eca8540392e53dcd092",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "cli-usage",
+    "fingerprint": "02ee0f4bbd022eb88342dc24560b249d66c272730ab0c8285af92241332fa21a",
+    "translation_fingerprint": "8bf00f198d8d628d61589e3907e9822e7a9e1510d94065a0c3fb82878c19c349",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "contributing",
+    "fingerprint": "0697dcef089c507469ff2eec4d800cba3c5835f38a44669c87c3dc8b868edb8c",
+    "translation_fingerprint": "50c85ee9d7e6de2f694c4cb68e485fe337660440feb320ac782cf8f6dbff42a9",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "couchbase",
+    "fingerprint": "e731f1a0163fb3e5b6411c0cd94c7b4bfebdc321ff26413506ce63f0145d372f",
+    "translation_fingerprint": "c9eea460de5aaaa5ea71a5a14bc4b1c8cef1f273cbdb67a2e9992526a90d27c7",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "dbfixtures",
+    "fingerprint": "cd0aced2e2be5fb203dfe5bd8cbc08bc489220a9db58ed1b6a9a15db99717762",
+    "translation_fingerprint": "bac5ec355955730d1f567299c28a63c865f3bb9938722b4fc2fcd1f102f9f630",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -281,11 +1217,67 @@
   },
   {
     "language": "it",
+    "slug": "exec",
+    "fingerprint": "fc1f5ab5e0397848ca237c08b3e7fd811ce670d0c6a309363d41c0481b77f07e",
+    "translation_fingerprint": "ac25d07105994b2b55b2c60b38e6f675da2f458978e62543904a0a5afcdd2d71",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "executors-concept",
+    "fingerprint": "b94ed4c1fdd7ae181bd93adaa702254e8d427ad08e62a57b9f58d95761a5b7d0",
+    "translation_fingerprint": "77526316929a577f57514e0d1b392a7cdec7a819e6a7afe3c087e0bc0ae13fd4",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "faq",
+    "fingerprint": "dd2ea1a96488bc21ef4960ea695d9dad539eeceac367b25b58543ff4d256d0f4",
+    "translation_fingerprint": "fbb8217f43ad2598a7428dd21df9cf8d59d10c9ce482a58b438cc8323077f5c6",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
     "slug": "first-test",
     "fingerprint": "fda7e71e5e326bc03d72f8c9ef6f8b95feabec80763f205ae7362a10a3a571d1",
     "translation_fingerprint": "5b266b638144920c92d0faa368dab9c6243baa614b655bd21c14b794e89da585",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "it",
+    "slug": "grpc",
+    "fingerprint": "bc75454d8a0a9263d05f80a569e9e4373069e488aef05a31e37fabcb31c2c402",
+    "translation_fingerprint": "f1187ae0fe93e26d86f917359880a775b1b2e570b68bd2d40ab14be2c1058e85",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "hacking",
+    "fingerprint": "282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d",
+    "translation_fingerprint": "512d2b768de9bf567279bdcdf1d0e12ab2a22a898ed85e22a9acd7a0a981cf31",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "http",
+    "fingerprint": "859e45938b22aae5cb32f1766961507301c17073180a5535014e3adc8f77cecb",
+    "translation_fingerprint": "fdbfa645ccf28b4c4b6a12ce737cfcbf35429798177189ccfbe398f0260e8361",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "imap",
+    "fingerprint": "c71cd52180b824cdd8978dd27d199675ccde776d54bf93ad3fe5e475d251783f",
+    "translation_fingerprint": "d889a1455dfb1a46212e2c8c25143a06e12dbdd67b2ff7681928200bce178e95",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "it",
@@ -305,9 +1297,49 @@
   },
   {
     "language": "it",
+    "slug": "kafka",
+    "fingerprint": "203adcc0e76d3ba3ad8df723c65a5da8e70724008296460332cc56291fc47cd2",
+    "translation_fingerprint": "f248595b3130c338bb7e9f5a6e5027cefa40890a7078e76cc2b26596c351ca53",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "license",
+    "fingerprint": "7fcf24ede379d2a77feb97d662b4bc0d50abbee6d38e49ad7f8ff4e961f242f7",
+    "translation_fingerprint": "014163bdb045e1755822b5b1b22069fa0a457a26c57ed1aa4466dbe51d1dd10e",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "mcp",
+    "fingerprint": "8d470c5d14201b424e787037fbd21d3ce531fda24704df29703bb787038699e0",
+    "translation_fingerprint": "35e1d33335f61dabee8dde4d904003ea061346a99ba1a95b7547ab1b181b70e0",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
     "slug": "mobile",
     "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
     "translation_fingerprint": "b3cb292cdde35e4785c1a6d6d72921072fd970fe0b25fdde3458a9bad1b004cf",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "mongo",
+    "fingerprint": "06f23fc462b5feaf748ec60eb8983d082305404d10385ef51907b2975b7b62fa",
+    "translation_fingerprint": "63933f06475d0c36b0e42fe144368a33c9ed10dd2574b76926eb25be40377d72",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "mqtt",
+    "fingerprint": "9ae821f545fded1165c473e275c91dc01e721875681bba4d6c8f7a000da248fd",
+    "translation_fingerprint": "402b08639aad21ffa5d596aa0197ac6fcc62531e69b661060d877896d666082a",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -321,6 +1353,22 @@
   },
   {
     "language": "it",
+    "slug": "ovhapi",
+    "fingerprint": "33b8b8e3e61e28e515ea5ca5ac5d85740f605d690b373504f4afcf4ea16ade0e",
+    "translation_fingerprint": "9612a480e8648b30d3c2c3deb0d43907670bedb19940c20fae253e5badaa6199",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "plugins",
+    "fingerprint": "11ab477beeedc9a3ac11b44c97bd1e2a494af335641b1d51535992e059c9782a",
+    "translation_fingerprint": "23b6969bb7cdd41428451a7ca3d9ab458ab7827887636146a10c9ef3efa160b4",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
     "slug": "quickstart",
     "fingerprint": "ff09c7857b2e31620d2ae8d74003a0e186283bb52cf0d3334055d5d020980dc4",
     "translation_fingerprint": "232690288a872e09d538e8f30908f85ab15f958891cc806815a52430315f0288",
@@ -329,9 +1377,89 @@
   },
   {
     "language": "it",
+    "slug": "rabbitmq",
+    "fingerprint": "599ec2b85981637b67f72cdf17968f82fae0e2529d451982f8d88bad6bdf0118",
+    "translation_fingerprint": "c7f8ea6bc36e97f2b27f8bcc455536f0b893d6c0103ca48bc156e67c25669ccb",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "readfile",
+    "fingerprint": "8370675caf1915a0b8257d34f10772113674ba996cf21e009ccff6d505434aaa",
+    "translation_fingerprint": "7e0e304d7d4da3c30e3f4aa7d779d30c58ea49b77fefcef0750d353012f3187f",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "recipes",
+    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
+    "translation_fingerprint": "c10b65402c6a3363fcf6113c225ede60c921648c327f95fcbf337bc21508708b",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "redis",
+    "fingerprint": "3a8eed14b8743bc49ac23050af8244dc6ba4e18034d1258c07373943dcc6a7ba",
+    "translation_fingerprint": "cd5e76713a242c8981591e6c9f164e7c7331f8ec62c444b322ee16cc7b98b7f9",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "reports",
+    "fingerprint": "ddb2c03f51333e036451a070d587b91fd37fddc6fe592bb51e66a08e1e6e6454",
+    "translation_fingerprint": "4e2daea28b08290131343f72833a172693aa12a3e5d76b5e669de6acb2cb2ead",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
     "slug": "skill",
     "fingerprint": "b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb",
     "translation_fingerprint": "0222fa25a980cf2f85b6c29bd31e3b43ff170b8ccbc06808b8bb9f9e4d2a667e",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "smtp",
+    "fingerprint": "abcd87d7bf80d280db5eadb6c6eadc1b8cee31c1beb4c1e0abe1ccc6e0654d52",
+    "translation_fingerprint": "8a4d5ee039d07a35c922a92888ed86c23523722b2304e8db0edfd2aaa0409eae",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "sql",
+    "fingerprint": "3f894c972db9710614e251686e0fcdd4e79bbb0320842bd24c31aaeebbfd4b9d",
+    "translation_fingerprint": "2dff91ea29dc839b913d6a3cfe774f337b1a1618db8c4bad379f16b4a71ebb05",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "ssh",
+    "fingerprint": "44c8a00c687f093c007b2632c39692ac92400c71c058513ec8972df353563c5d",
+    "translation_fingerprint": "44e4a1ff1faad56f053e46d15103b95e7a72fab859a9a1f64eec06586c94831a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "step-outputs",
+    "fingerprint": "0b48c4fa6f51fc685b64e68b3c67da6261ca7863c29554e824ea525eac5d0679",
+    "translation_fingerprint": "59fc5221b4896ccdc8ce62f8b31988e90ac841cf24d78b6e91a024340978c9d5",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "testsuites",
+    "fingerprint": "27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0",
+    "translation_fingerprint": "eea4929bca838479735196a528fe557f911ef751a7a3f51ba7365b6a33bbd5da",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -345,9 +1473,105 @@
   },
   {
     "language": "it",
+    "slug": "variables",
+    "fingerprint": "738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96",
+    "translation_fingerprint": "58495541f1bb09dbd2717cf05a1354ffc994defa88cf9df59dce2118d7da238e",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "verify-release",
+    "fingerprint": "11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244",
+    "translation_fingerprint": "a47d27ebaee7a4ed4b5b22b4519b192177df74630701e338daf62118d6755bad",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
     "slug": "web",
     "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
     "translation_fingerprint": "667e5022dea2134cdc6d5315faab23d8cc107716b2ffee6b394219e514167ac5",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
+    "slug": "writing-executors",
+    "fingerprint": "5657ec73882903ce4f26906bdc21e94ded3d4d9616874ddcc1f4496b8bc206c1",
+    "translation_fingerprint": "8b8a61c25935b29a93f5e94b0703d0c6e4279803637dc0ab2bf6a380552c4fdc",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "advanced",
+    "fingerprint": "a7992da938eb488d1fc5fa9a37e1159081f4a0bf684768a8c2d34b4bb13924ff",
+    "translation_fingerprint": "553ef45df3197f9ee41244a2bafab681929cbe331fb13d9e546ff11329a29c3b",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "amqp",
+    "fingerprint": "e8acaa4b982c026fe5078d6f3f02f3913d9bba4cdd4e284f094732b9d4f17b78",
+    "translation_fingerprint": "6e659d13c9c22e9a4294a38417a61d23605050947e3b0305c6e06e239fe14278",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "assertions",
+    "fingerprint": "9174b07c64280e6b7901a9084de33d18ea32fb7507cea863c11adcdf714789ad",
+    "translation_fingerprint": "fb648bfebc81437c0ff844917376785dd1ffa5d29a2fb5e1651db8af2eb7040c",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "builtin-variables",
+    "fingerprint": "57868302669e41f5bae786f964d1e4ad3735ca9dcc92970c85f06a769329fbae",
+    "translation_fingerprint": "26afe12c3df0525b0a52609b105ac7444e560c24c8d801e31d790efa425d1f4a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "ci-cd",
+    "fingerprint": "bc188979d8a80ca6b0e6bdf359e7d064b61169dbbd9b40a16c5bd7703adba768",
+    "translation_fingerprint": "84d1cda0af82e339a99bbdb3808e67e71bddede2a9af4ca3b2646f83cf1031f1",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "cli-usage",
+    "fingerprint": "02ee0f4bbd022eb88342dc24560b249d66c272730ab0c8285af92241332fa21a",
+    "translation_fingerprint": "160b373d6c8d101e78be028384ac065ed8f394138656917864d3133aaab724a2",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "contributing",
+    "fingerprint": "0697dcef089c507469ff2eec4d800cba3c5835f38a44669c87c3dc8b868edb8c",
+    "translation_fingerprint": "edf168a1f9e3162316d60e1f1df4de6feaadc5dca6bb1e1c06bdd8913b052ac5",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "couchbase",
+    "fingerprint": "e731f1a0163fb3e5b6411c0cd94c7b4bfebdc321ff26413506ce63f0145d372f",
+    "translation_fingerprint": "6a9048da0181731cf007c3aefe64df32316870a5231dc915ce1f780468647114",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "dbfixtures",
+    "fingerprint": "cd0aced2e2be5fb203dfe5bd8cbc08bc489220a9db58ed1b6a9a15db99717762",
+    "translation_fingerprint": "be35c76ae3c4a42d3f3a2617debef1e9bc149db79584477aea4d63e206ceabcd",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -369,11 +1593,67 @@
   },
   {
     "language": "zh",
+    "slug": "exec",
+    "fingerprint": "fc1f5ab5e0397848ca237c08b3e7fd811ce670d0c6a309363d41c0481b77f07e",
+    "translation_fingerprint": "e4ebeff76141ee00dff351dbcf33f65b78e01cd522840444fa392707c6417a7e",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "executors-concept",
+    "fingerprint": "b94ed4c1fdd7ae181bd93adaa702254e8d427ad08e62a57b9f58d95761a5b7d0",
+    "translation_fingerprint": "cae2a2e07f885f726acfab66569bd10686a4d74e5263b3808eaef59bad9d0781",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "faq",
+    "fingerprint": "dd2ea1a96488bc21ef4960ea695d9dad539eeceac367b25b58543ff4d256d0f4",
+    "translation_fingerprint": "3ca8546b03fbde46bcb755778154b3ac42ba5375f2d528fa621002f0f1624d2d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
     "slug": "first-test",
     "fingerprint": "fda7e71e5e326bc03d72f8c9ef6f8b95feabec80763f205ae7362a10a3a571d1",
     "translation_fingerprint": "acdd4323cdb34da39e218d6ede8961bb6066866aefddd9e45103de384566419e",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "zh",
+    "slug": "grpc",
+    "fingerprint": "bc75454d8a0a9263d05f80a569e9e4373069e488aef05a31e37fabcb31c2c402",
+    "translation_fingerprint": "f853a82432dcdc271e3595e2a42bad39cf16b9c2c981e9fdceb9d5e80d65b420",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "hacking",
+    "fingerprint": "282b84b94c07c163f88f7d46c5f11e4f24a1c8f70f5d606401eaf7c6d39b211d",
+    "translation_fingerprint": "5bc2e616c27f3e3e5808bf1b31809e47af37af99b67ca8fd664ab5c44d715733",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "http",
+    "fingerprint": "859e45938b22aae5cb32f1766961507301c17073180a5535014e3adc8f77cecb",
+    "translation_fingerprint": "263fd19f42783cb0b0b745162a823bed50c428514bdc79ed6d9267ae08882182",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "imap",
+    "fingerprint": "c71cd52180b824cdd8978dd27d199675ccde776d54bf93ad3fe5e475d251783f",
+    "translation_fingerprint": "472299eccde406925a8aa90bac705037058cc53ec2886364de84fea202ba0586",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "zh",
@@ -393,9 +1673,49 @@
   },
   {
     "language": "zh",
+    "slug": "kafka",
+    "fingerprint": "203adcc0e76d3ba3ad8df723c65a5da8e70724008296460332cc56291fc47cd2",
+    "translation_fingerprint": "76124f1b4a11f14e8c05e2d015a45da56f723e109391b5c63034e33ac3711bd3",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "license",
+    "fingerprint": "7fcf24ede379d2a77feb97d662b4bc0d50abbee6d38e49ad7f8ff4e961f242f7",
+    "translation_fingerprint": "3a58b0c906d1f5beb37d0a56e8f74ac555df14bf45bef8888e5b48617b8f929a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "mcp",
+    "fingerprint": "8d470c5d14201b424e787037fbd21d3ce531fda24704df29703bb787038699e0",
+    "translation_fingerprint": "aa3d291afbc980d7a5c220c8b60509e44615d07778e5a3158624646e8971faaf",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
     "slug": "mobile",
     "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
     "translation_fingerprint": "92f6dcf5ecf87333912ac7dec0ce9e939d4c2774dcc4e3739631a30829254c71",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "mongo",
+    "fingerprint": "06f23fc462b5feaf748ec60eb8983d082305404d10385ef51907b2975b7b62fa",
+    "translation_fingerprint": "de12b7750be829057dc7b20cd6ffab6fe67651d1b54c7b2d4d4205b38fb54672",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "mqtt",
+    "fingerprint": "9ae821f545fded1165c473e275c91dc01e721875681bba4d6c8f7a000da248fd",
+    "translation_fingerprint": "32215901951ab4603f39869ff342cf2a02d5d8329020723690014521e77136e6",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -409,6 +1729,22 @@
   },
   {
     "language": "zh",
+    "slug": "ovhapi",
+    "fingerprint": "33b8b8e3e61e28e515ea5ca5ac5d85740f605d690b373504f4afcf4ea16ade0e",
+    "translation_fingerprint": "7cdd037b5434987851049a05e895157079a9d7e48edfad355d141ceb41beb3e4",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "plugins",
+    "fingerprint": "11ab477beeedc9a3ac11b44c97bd1e2a494af335641b1d51535992e059c9782a",
+    "translation_fingerprint": "19c857aa8f0eafe53862d370ece331f7b78e8a6d36394526cae612d71a8df730",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
     "slug": "quickstart",
     "fingerprint": "ff09c7857b2e31620d2ae8d74003a0e186283bb52cf0d3334055d5d020980dc4",
     "translation_fingerprint": "b43ca85ef74676a73ffe1c4500e55be3585759abd5eb82f05b958bc388df7bd0",
@@ -417,9 +1753,89 @@
   },
   {
     "language": "zh",
+    "slug": "rabbitmq",
+    "fingerprint": "599ec2b85981637b67f72cdf17968f82fae0e2529d451982f8d88bad6bdf0118",
+    "translation_fingerprint": "346ac0a57a87deb918f253509018324f2d25dea7be38561746fa449618918038",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "readfile",
+    "fingerprint": "8370675caf1915a0b8257d34f10772113674ba996cf21e009ccff6d505434aaa",
+    "translation_fingerprint": "33acb80464d0b069acd1de4d2c52481e4fe3f376e60a83afa7ac6bda6e0cd23f",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "recipes",
+    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
+    "translation_fingerprint": "24e4a8470b807b5911a0a9cdf366a484f0020863522f50ad5c00f2bfe1c901f6",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "redis",
+    "fingerprint": "3a8eed14b8743bc49ac23050af8244dc6ba4e18034d1258c07373943dcc6a7ba",
+    "translation_fingerprint": "8647e185877e2a95d638af9e49e0e76f3870367852b33561e8e51a1f35de0863",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "reports",
+    "fingerprint": "ddb2c03f51333e036451a070d587b91fd37fddc6fe592bb51e66a08e1e6e6454",
+    "translation_fingerprint": "977209002fcbf251e81140ae3d1b497d12ff918106072902b5adf82be98f5229",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
     "slug": "skill",
     "fingerprint": "b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb",
     "translation_fingerprint": "8a40cbe0109acc5da65724190a9b7b62eab9ae8277ad8d50b045cc68771a8555",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "smtp",
+    "fingerprint": "abcd87d7bf80d280db5eadb6c6eadc1b8cee31c1beb4c1e0abe1ccc6e0654d52",
+    "translation_fingerprint": "883d6d0046a2653a166340120a6d1665050de695ea876ab87a7007f70dc4d37b",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "sql",
+    "fingerprint": "3f894c972db9710614e251686e0fcdd4e79bbb0320842bd24c31aaeebbfd4b9d",
+    "translation_fingerprint": "70a8967751d5c734b7ec6af709492f5e4cae7197df9da10ba319ee7bf6ea42e2",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "ssh",
+    "fingerprint": "44c8a00c687f093c007b2632c39692ac92400c71c058513ec8972df353563c5d",
+    "translation_fingerprint": "56c2f189ac3ae725f0205d24e0382e46da990f33cfb6eadfdfb679db8645324f",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "step-outputs",
+    "fingerprint": "0b48c4fa6f51fc685b64e68b3c67da6261ca7863c29554e824ea525eac5d0679",
+    "translation_fingerprint": "9702933b2f1d883f09b7e110ea330ce6968c26c81bb46a6988343c09f3b381b7",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "testsuites",
+    "fingerprint": "27723226abd600064e221fb1e10aadc414f2d2d7dba10227abc6cd13d007b1a0",
+    "translation_fingerprint": "105bcee7ae8ce9d1f9e9ead34c365542709ab5c02cb6b2fc8e762ac990a11e09",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   },
@@ -433,9 +1849,33 @@
   },
   {
     "language": "zh",
+    "slug": "variables",
+    "fingerprint": "738647bb28b0d8aad79f175cfc53a9377a3d542c4ee6f25501605e7e240b3e96",
+    "translation_fingerprint": "8b5ad6a58ff348183883a0f7abb0a732098d60fe238c72844ae326113f9ccd44",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "verify-release",
+    "fingerprint": "11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244",
+    "translation_fingerprint": "590ce0dd0d22495dc7cf9e56495835a9a2c7b7e0a6a93a744ca325c7c07b4007",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
     "slug": "web",
     "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
     "translation_fingerprint": "b271a2ab141cced5e1cf282a58914dfb1c1fb3fdd41a6d10a66b16f7b43c530d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
+    "slug": "writing-executors",
+    "fingerprint": "5657ec73882903ce4f26906bdc21e94ded3d4d9616874ddcc1f4496b8bc206c1",
+    "translation_fingerprint": "e6e78160dc09de586ceb9b0d3dc1f834abb66320d169fe61cb08b3e3ffa3b925",
     "reviewer": "Christian Stephan",
     "date": "2026-12-21"
   }

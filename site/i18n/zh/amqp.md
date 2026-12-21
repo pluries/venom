@@ -5,7 +5,10 @@ description: 如何在 venom 测试套件中使用 AMQP executor。
 fingerprint: e8acaa4b982c026fe5078d6f3f02f3913d9bba4cdd4e284f094732b9d4f17b78
 drafted_by: claude
 drafted_on: 2026-11-16
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: e8acaa4b982c026fe5078d6f3f02f3913d9bba4cdd4e284f094732b9d4f17b78
 ---
 # Venom - AMQP Executor {#venom---executor-amqp}
 

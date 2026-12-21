@@ -5,7 +5,10 @@ description: Écrivez des tests de navigateur et de mobile sous forme de recette
 fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
 drafted_by: claude
 drafted_on: 2026-11-19
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
 ---
 Une recette est une suite de tests venom qui pilote une page web ou une application mobile. Cette page montre comment organiser les recettes, les nommer, prouver qu'elles testent quelque chose, et garder les secrets et les résultats hors des mauvais endroits. Il vous faut venom et, pour les recettes web, un navigateur installé par Playwright. Les pages du [executor web](web.html) et du [executor mobile](mobile.html) listent chaque action.
 

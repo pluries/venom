@@ -5,7 +5,10 @@ description: Compruebe que una versión está firmada con el certificado del man
 fingerprint: 11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244
 drafted_by: claude
 drafted_on: 2026-11-24
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 11141e8943d763bea06a3462db682b51480988aa7bd53a6b320de816db989244
 ---
 Cada versión de este fork está firmada, y puede comprobar la firma sin fiarse de la página de descargas. Esta página muestra cómo demostrar que una versión es la del mantenedor: que la lista de sumas de verificación está firmada, que el firmante es el certificado del mantenedor y que su archivo figura en la lista. Necesita `openssl` 3 o posterior, `sha256sum` y `curl`. LibreSSL, que se entrega con macOS, no puede comprobar la marca de tiempo de la firma: instale antes OpenSSL 3 en ese sistema.
 
