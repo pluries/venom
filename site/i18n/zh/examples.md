@@ -5,7 +5,10 @@ description: Venom Pluries 测试套件的可运行示例：一个 HTTP API、�
 fingerprint: 42393b5e50e93ddfb2e66f1baa7d0e47f2d0e0f8276ddbd84197d66881261982
 drafted_by: claude
 drafted_on: 2026-12-17
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 42393b5e50e93ddfb2e66f1baa7d0e47f2d0e0f8276ddbd84197d66881261982
 ---
 几个小示例展示了 Venom Pluries 测试套件的样子：针对 HTTP API 和 gRPC 服务的第一个测试套件，以及针对网页、Angular 单页应用和移动应用的配方。每个示例都是独立的文件夹，附带说明运行方法的 README。其中的数据都是虚构的。
 

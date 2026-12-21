@@ -5,7 +5,10 @@ description: Exemples exécutables de suites Venom Pluries : une API HTTP, un se
 fingerprint: 42393b5e50e93ddfb2e66f1baa7d0e47f2d0e0f8276ddbd84197d66881261982
 drafted_by: claude
 drafted_on: 2026-12-17
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: 42393b5e50e93ddfb2e66f1baa7d0e47f2d0e0f8276ddbd84197d66881261982
 ---
 De petits exemples montrent à quoi ressemblent les suites Venom Pluries : une première suite pour une API HTTP et pour un service gRPC, et une recette pour une page web, pour une application Angular d'une seule page et pour une application mobile. Chacun est son propre dossier avec un README qui explique comment l'exécuter. Les données sont inventées.
 

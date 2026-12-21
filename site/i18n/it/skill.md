@@ -5,7 +5,10 @@ description: Installate la skill venom-pluries perché Claude Code configuri Ven
 fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
 drafted_by: claude
 drafted_on: 2026-12-18
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
 ---
 La skill `venom-pluries` permette a Claude Code di configurare Venom Pluries nel vostro progetto. Installa una versione verificata, scrive una prima suite di test, aggiunge il passaggio alla vostra build e controlla le ricette per le pagine web e mobili. Voi approvate ogni comando che vuole eseguire. Dalla versione 1.1.0 legge anche suite venom per qualsiasi executor e converte criteri di accettazione e file Gherkin in test venom. Dalla versione 1.2.0 conserva anche la verifica di una funzionalità web o mobile come ricetta.
 

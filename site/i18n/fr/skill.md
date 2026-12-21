@@ -5,7 +5,10 @@ description: Installez la compétence venom-pluries pour que Claude Code configu
 fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
 drafted_by: claude
 drafted_on: 2026-12-18
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
 ---
 La compétence `venom-pluries` permet à Claude Code de configurer Venom Pluries dans votre projet. Elle installe une version vérifiée, écrit une première suite de tests, ajoute l'étape à votre build et vérifie les recettes des pages web et mobiles. Vous approuvez chaque commande qu'elle veut exécuter. Depuis la version 1.1.0, elle lit aussi des suites venom pour n'importe quel executor et convertit des critères d'acceptation et des fichiers Gherkin en tests venom. Depuis la version 1.2.0, elle conserve aussi la vérification d'une fonctionnalité web ou mobile comme recette.
 

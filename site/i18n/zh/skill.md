@@ -5,7 +5,10 @@ description: 安装 venom-pluries 技能，让 Claude Code 在您的项目中配
 fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
 drafted_by: claude
 drafted_on: 2026-12-18
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
 ---
 `venom-pluries` 技能让 Claude Code 在您的项目中配置 Venom Pluries。它会安装经过校验的版本，编写第一个测试套件，把这一步加入您的构建，并检查网页和移动页面的 recipe。它要运行的每条命令都由您批准。从 1.1.0 版本起，它还会阅读任何 executor 的 venom 测试套件，并把验收标准和 Gherkin feature 文件转换成 venom 测试。从 1.2.0 版本起，它还会把对网页或移动功能的检查保留为配方。
 
