@@ -41,6 +41,14 @@
   },
   {
     "language": "de",
+    "slug": "mobile",
+    "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
+    "translation_fingerprint": "8286cf8792cbe0cf11a3dc4f2f2febe5a5d91cfa5b283dc67bfbbdcd14d0468a",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "de",
     "slug": "overview",
     "fingerprint": "faf2593150cb4767a598a4183a06a215b68307ec7c26da0cc429744c250d4622",
     "translation_fingerprint": "24b0992e05b151b2f77fe80c0ab54f18493183a73b8f60f467ceecb61b1bae19",
@@ -70,6 +78,14 @@
     "translation_fingerprint": "8f7ec471997889bbabdef3f16c0d2e7e13658889993a1b36f1f002e52d923c49",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "de",
+    "slug": "web",
+    "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
+    "translation_fingerprint": "f79e0637e5825154e390e4da50dc54d5032837f15af3ef3bb8f16a12476926b7",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "es",
@@ -113,6 +129,14 @@
   },
   {
     "language": "es",
+    "slug": "mobile",
+    "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
+    "translation_fingerprint": "a90cbbc150fca4971f3dcce32f2953b4fe8aa77c1541207c7ed26218515254a4",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "es",
     "slug": "overview",
     "fingerprint": "faf2593150cb4767a598a4183a06a215b68307ec7c26da0cc429744c250d4622",
     "translation_fingerprint": "b700bd97797159d1f661b9e450dc30384d0d96c87d71819e5aac9274ba847156",
@@ -142,6 +166,14 @@
     "translation_fingerprint": "51f5dbb839dc42c6dd7047f4a59b166b8cbbca1e4421bb00c9a0fbfe448ba417",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "es",
+    "slug": "web",
+    "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
+    "translation_fingerprint": "69f2a07571299c72e7a84e6cefad80f3aa26dbeb7af77805260d4ab35e4f285d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "fr",
@@ -185,6 +217,14 @@
   },
   {
     "language": "fr",
+    "slug": "mobile",
+    "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
+    "translation_fingerprint": "760f0b8e218d106fb98793e98781097e9478bcd5c28912dfb31861d3ff80a989",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "fr",
     "slug": "overview",
     "fingerprint": "faf2593150cb4767a598a4183a06a215b68307ec7c26da0cc429744c250d4622",
     "translation_fingerprint": "603c1475e9cc0651e6f445b19547df81d948ff0433e939394fdaa70c99e5d120",
@@ -214,6 +254,14 @@
     "translation_fingerprint": "22d94aa83897ca12a9ae3c2c617cfd94519e82b2a964a47307b0f2e5d5cb4365",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "fr",
+    "slug": "web",
+    "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
+    "translation_fingerprint": "794e42c779a76bc7ad13adc5b8210ae3b4fa3f4a787eed34840bf2e3cb3d19a1",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "it",
@@ -257,6 +305,14 @@
   },
   {
     "language": "it",
+    "slug": "mobile",
+    "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
+    "translation_fingerprint": "b3cb292cdde35e4785c1a6d6d72921072fd970fe0b25fdde3458a9bad1b004cf",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "it",
     "slug": "overview",
     "fingerprint": "faf2593150cb4767a598a4183a06a215b68307ec7c26da0cc429744c250d4622",
     "translation_fingerprint": "7bd248908e26bb5f98a18fe35cbe14d206c0b53b5237923dd80c0e831a24350c",
@@ -286,6 +342,14 @@
     "translation_fingerprint": "8eeb2116bc5770c0b9d19f7cf4596dc304174a68165b922de4874a2552113013",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "it",
+    "slug": "web",
+    "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
+    "translation_fingerprint": "667e5022dea2134cdc6d5315faab23d8cc107716b2ffee6b394219e514167ac5",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   },
   {
     "language": "zh",
@@ -329,6 +393,14 @@
   },
   {
     "language": "zh",
+    "slug": "mobile",
+    "fingerprint": "f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be",
+    "translation_fingerprint": "92f6dcf5ecf87333912ac7dec0ce9e939d4c2774dcc4e3739631a30829254c71",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
+  },
+  {
+    "language": "zh",
     "slug": "overview",
     "fingerprint": "faf2593150cb4767a598a4183a06a215b68307ec7c26da0cc429744c250d4622",
     "translation_fingerprint": "35b9a57768a5208448be519c8895acf740dff4d31e5cb7bef56d98cd791185ae",
@@ -358,5 +430,13 @@
     "translation_fingerprint": "ef640cf01397445cb58ecbb6f3cf873b2d4cd4cd018902e190c347b2adea65fe",
     "reviewer": "Christian Stephan",
     "date": "2026-11-16"
+  },
+  {
+    "language": "zh",
+    "slug": "web",
+    "fingerprint": "7571b1d9ae7c3cfef51f700ae7cc1a276993ff3ad881f3ac3c1a49e2443828d1",
+    "translation_fingerprint": "b271a2ab141cced5e1cf282a58914dfb1c1fb3fdd41a6d10a66b16f7b43c530d",
+    "reviewer": "Christian Stephan",
+    "date": "2026-12-21"
   }
 ]

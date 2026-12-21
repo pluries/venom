@@ -5,7 +5,10 @@ description: Come usare l'executor Mobile in una test suite di venom.
 fingerprint: f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be
 drafted_by: claude
 drafted_on: 2026-12-12
-status: machine-drafted
+status: reviewed
+reviewed_by: Christian Stephan
+reviewed_on: 2026-12-21
+reviewed_fingerprint: f654a18fe8846080a7d94736f62c680cf9740bdc862de48a8265531d92c2e8be
 ---
 # Venom - Executor Mobile {#venom---executor-mobile}
 
