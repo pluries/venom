@@ -58,8 +58,8 @@ func TestMobileCI_US4AS2_PagesAndReadmeNameTheReleasedTag(t *testing.T) {
 	root := repoRoot(t)
 	for _, rel := range []string{"README.md", filepath.Join("site", "pages", "skill.md")} {
 		text := readFile(t, filepath.Join(root, rel))
-		require.Contains(t, text, "skill-v1.3.6", rel)
-		require.NotContains(t, text, "skill-v1.3.4", rel)
+		require.Contains(t, text, "skill-v1.3.7", rel)
+		require.NotContains(t, text, "skill-v1.3.6", rel)
 	}
 }
 

@@ -49,11 +49,11 @@ func TestExplore_US3AS1_VersionAndLength(t *testing.T) {
 func TestExplore_US3AS2_PagesAndReadmeNameTheTagOfTheReleasedVersion(t *testing.T) {
 	root := repoRoot(t)
 	readme := readFile(t, filepath.Join(root, "README.md"))
-	require.Contains(t, readme, "skill-v1.3.6")
-	require.NotContains(t, readme, "skill-v1.3.4")
+	require.Contains(t, readme, "skill-v1.3.7")
+	require.NotContains(t, readme, "skill-v1.3.6")
 	page := readFile(t, filepath.Join(root, "site", "pages", "skill.md"))
-	require.Contains(t, page, "skill-v1.3.6")
-	require.NotContains(t, page, "skill-v1.3.4")
+	require.Contains(t, page, "skill-v1.3.7")
+	require.NotContains(t, page, "skill-v1.3.6")
 }
 
 // US1-AS2 (the evaluation of 2026-12-13): a locator for a state the screen is not in yet, such as the counter after a press, is written only

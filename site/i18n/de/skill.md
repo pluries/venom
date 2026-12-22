@@ -2,13 +2,13 @@
 translates: skill
 title: Aus Claude Code nutzen
 description: Installieren Sie den Skill venom-pluries, damit Claude Code Venom Pluries in Ihrem Projekt einrichtet.
-fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
+fingerprint: 761f6c9d3ed8a8491fe2f10400a176f972cf062d7cde7399f45b9196cbf09fed
 drafted_by: claude
-drafted_on: 2026-12-18
+drafted_on: 2026-12-22
 status: reviewed
 reviewed_by: Christian Stephan
-reviewed_on: 2026-12-21
-reviewed_fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
+reviewed_on: 2026-12-22
+reviewed_fingerprint: 761f6c9d3ed8a8491fe2f10400a176f972cf062d7cde7399f45b9196cbf09fed
 ---
 Der Skill `venom-pluries` lässt Claude Code Venom Pluries in Ihrem Projekt einrichten. Er installiert eine geprüfte Version, schreibt eine erste Testsuite, fügt den Schritt zu Ihrem Build hinzu und prüft Rezepte für Web- und Mobilseiten. Sie genehmigen jeden Befehl, den er ausführen will. Ab Version 1.1.0 liest er außerdem venom-Suiten für jeden executor und wandelt Akzeptanzkriterien und Gherkin-Feature-Dateien in venom-Tests um. Ab Version 1.2.0 behält er außerdem die Prüfung eines Web- oder Mobil-Features als Rezept.
 
@@ -17,7 +17,7 @@ Der Skill `venom-pluries` lässt Claude Code Venom Pluries in Ihrem Projekt einr
 Nennen Sie ein Release-Tag. Installieren Sie nie vom Standardzweig, der sich ständig ändert.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.3.6 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.7 --skill venom-pluries
 ```
 
 Das Werkzeug fragt, für welchen Agenten installiert werden soll; wählen Sie Claude Code. Es legt den Skill im Ordner `venom-pluries` (unter `skills`, innerhalb von `.claude`) Ihres Projekts ab und schreibt daneben eine Datei `skills-lock.json`. Das Werkzeug sendet anonyme Nutzungsdaten, außer Sie setzen vorher `DISABLE_TELEMETRY=1` (oder `DO_NOT_TRACK=1`).
@@ -27,7 +27,7 @@ Skills laufen mit den Rechten Ihres Agenten. Lesen Sie die `SKILL.md` im install
 Möchten Sie sehen, was kopiert wird? Klonen Sie das Tag und kopieren Sie den Ordner selbst:
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.3.6 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.7 https://github.com/pluries/venom venom-skill
 ```
 
 Kopieren Sie den Ordner `skills/venom-pluries/` dieses Klons in den Ordner `venom-pluries` (unter `skills`, innerhalb von `.claude`) Ihres Projekts und löschen Sie danach den Klon.

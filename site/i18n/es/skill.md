@@ -2,13 +2,13 @@
 translates: skill
 title: Usarlo desde Claude Code
 description: Instale la skill venom-pluries para que Claude Code configure Venom Pluries en su proyecto.
-fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
+fingerprint: 761f6c9d3ed8a8491fe2f10400a176f972cf062d7cde7399f45b9196cbf09fed
 drafted_by: claude
-drafted_on: 2026-12-18
+drafted_on: 2026-12-22
 status: reviewed
 reviewed_by: Christian Stephan
-reviewed_on: 2026-12-21
-reviewed_fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
+reviewed_on: 2026-12-22
+reviewed_fingerprint: 761f6c9d3ed8a8491fe2f10400a176f972cf062d7cde7399f45b9196cbf09fed
 ---
 La skill `venom-pluries` permite que Claude Code configure Venom Pluries en su proyecto. Instala una versión verificada, escribe un primer conjunto de pruebas, añade el paso a su build y comprueba las recetas de páginas web y móviles. Usted aprueba cada comando que quiera ejecutar. Desde la versión 1.1.0 también lee suites de venom para cualquier executor y convierte criterios de aceptación y archivos Gherkin en pruebas de venom. Desde la versión 1.2.0 también conserva la comprobación de una funcionalidad web o móvil como receta.
 
@@ -17,7 +17,7 @@ La skill `venom-pluries` permite que Claude Code configure Venom Pluries en su p
 Indique una etiqueta de versión. No instale nunca desde la rama por defecto, que cambia.
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.3.6 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.7 --skill venom-pluries
 ```
 
 La herramienta pregunta para qué agente instalar: elija Claude Code. Coloca la skill en la carpeta `venom-pluries` (bajo `skills`, dentro de `.claude`) de su proyecto y escribe al lado un archivo `skills-lock.json`. La herramienta envía datos de uso anónimos, salvo que antes defina `DISABLE_TELEMETRY=1` (o `DO_NOT_TRACK=1`).
@@ -27,7 +27,7 @@ Las skills se ejecutan con los permisos de su agente. Lea el `SKILL.md` de la ca
 ¿Prefiere ver qué se copia? Clone la etiqueta y copie la carpeta usted mismo:
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.3.6 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.7 https://github.com/pluries/venom venom-skill
 ```
 
 Copie la carpeta `skills/venom-pluries/` de ese clon en la carpeta `venom-pluries` (bajo `skills`, dentro de `.claude`) de su proyecto y borre el clon.

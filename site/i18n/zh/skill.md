@@ -2,13 +2,13 @@
 translates: skill
 title: 在 Claude Code 中使用
 description: 安装 venom-pluries 技能，让 Claude Code 在您的项目中配置 Venom Pluries。
-fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
+fingerprint: 761f6c9d3ed8a8491fe2f10400a176f972cf062d7cde7399f45b9196cbf09fed
 drafted_by: claude
-drafted_on: 2026-12-18
+drafted_on: 2026-12-22
 status: reviewed
 reviewed_by: Christian Stephan
-reviewed_on: 2026-12-21
-reviewed_fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7bccbfb
+reviewed_on: 2026-12-22
+reviewed_fingerprint: 761f6c9d3ed8a8491fe2f10400a176f972cf062d7cde7399f45b9196cbf09fed
 ---
 `venom-pluries` 技能让 Claude Code 在您的项目中配置 Venom Pluries。它会安装经过校验的版本，编写第一个测试套件，把这一步加入您的构建，并检查网页和移动页面的 recipe。它要运行的每条命令都由您批准。从 1.1.0 版本起，它还会阅读任何 executor 的 venom 测试套件，并把验收标准和 Gherkin feature 文件转换成 venom 测试。从 1.2.0 版本起，它还会把对网页或移动功能的检查保留为配方。
 
@@ -17,7 +17,7 @@ reviewed_fingerprint: b758b140a8a47820cea04dd3c268b4ddd039802ced1c3afc454341e8c7
 请指定一个发布标签。不要从会不断变化的默认分支安装。
 
 ```bash
-$ npx skills add pluries/venom#skill-v1.3.6 --skill venom-pluries
+$ npx skills add pluries/venom#skill-v1.3.7 --skill venom-pluries
 ```
 
 该工具会询问为哪个代理安装：请选择 Claude Code。它把技能放进项目的 `venom-pluries`（`skills` 之下，`.claude` 之内） 文件夹，并在旁边写入 `skills-lock.json`。除非您事先设置 `DISABLE_TELEMETRY=1`（或 `DO_NOT_TRACK=1`），该工具会发送匿名使用数据。
@@ -27,7 +27,7 @@ $ npx skills add pluries/venom#skill-v1.3.6 --skill venom-pluries
 想看清复制了什么？请克隆该标签，自己复制文件夹：
 
 ```bash
-$ git clone --depth 1 --branch skill-v1.3.6 https://github.com/pluries/venom venom-skill
+$ git clone --depth 1 --branch skill-v1.3.7 https://github.com/pluries/venom venom-skill
 ```
 
 把该克隆中的 `skills/venom-pluries/` 文件夹复制到项目的 `venom-pluries`（`skills` 之下，`.claude` 之内） 文件夹，然后删除克隆。
