@@ -38,8 +38,11 @@ recipe that the pinned venom cannot run.
 4. Check every recipe you write, with approval of the command:
 
    ```bash
-   venom recipe check tests/recipes
+   venom recipe check tests/recipes/<feature>
    ```
+
+   The path is the folder that holds the recipe files (`tests/recipes/<feature>/` by default). The command reads the YAML files directly in it and
+   not in its sub-folders, so a parent folder is reported as `RC10`. A pipeline uses the same folder.
 
    Add `--specs-dir <folder>` when the project keeps its specs in a folder. Report each finding. Exit code 0 means no finding,
    1 means findings, 2 means the input could not be used.

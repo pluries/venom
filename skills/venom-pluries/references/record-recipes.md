@@ -37,7 +37,7 @@ leave the decision to them. Never weaken, loosen or change an assertion so that 
 
 A recipe that passes proves nothing until you have seen it fail. For each case, copy the recipe, change one expected value that comes from the app, run the copy and show it
 failing on that case; leave the original file as it is. Then run `venom recipe check` with the project's spec folder (`--specs-dir <folder>`, and `--coverage <spec id>` for a web
-or mobile recipe) and report each finding as it is. Only then say that the recipe is proven: every case has failed on its negative control and the check has no finding.
+or mobile recipe) and report each finding as it is. The check is given the folder that holds the recipe files, not its parent, and the pipeline of step 7 gives it the same folder. Only then say that the recipe is proven: every case has failed on its negative control and the check has no finding.
 
 Make each negative control with plain commands, one case at a time: `cp` the recipe into a scratch folder inside the project (for example `.venom-scratch/`), apart from the recipe folder so that no check or run picks it up, change the one expected value in the copy with `sed`, run the copy, and delete the folder when you are done. Show the exact `sed` command with the value as a fixed string, and not a pattern taken from the page or the app. Delete the folder even after a failure, and check `git status` before you finish: the folder must not be left for the next commit.
 Do not write a script to generate the copies: a script is one more command for the developer to approve, and the proof stops if it is refused.

@@ -36,8 +36,8 @@ func TestFreshSession_US1AS2_ACheckOnAnElementTheCaseNeverMadeProvesNothing(t *t
 // US1-AS5, NFR-001: version 1.3.4, the reference within 140 lines and the paragraph within 6.
 func TestFreshSession_US1AS5_VersionAndLength(t *testing.T) {
 	root := repoRoot(t)
-	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.6")
-	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.6 |")
+	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.7")
+	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.7 |")
 	require.LessOrEqual(t, strings.Count(skillText(t, "references/convert-automation.md"), "\n")+1, 140)
 	for _, p := range strings.Split(strings.ReplaceAll(appiumSection(t), "\r\n", "\n"), "\n\n") {
 		if strings.Contains(p, "own session") {

@@ -47,8 +47,8 @@ func TestMobileCI_US1AS3_NeverInstallsOrStartsAndNeverHoldsASecret(t *testing.T)
 // US4-AS1, FR-001, NFR-001: version 1.3.4 and a reference of at most 90 lines.
 func TestMobileCI_US4AS1_VersionAndLength(t *testing.T) {
 	root := repoRoot(t)
-	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.6")
-	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.6 |")
+	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.7")
+	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.7 |")
 	lines := strings.Count(recordText(t), "\n") + 1
 	require.LessOrEqual(t, lines, 90, "record-recipes.md has %d lines", lines)
 }
@@ -78,7 +78,7 @@ func TestMobileCI_US1AS1_Spec035_NoOfferPlanOrAskEvenWithApproval(t *testing.T) 
 // US1-AS5 (spec 035): version 1.3.5 and a reference of at most 90 lines.
 func TestMobileCI_US1AS5_Spec035_VersionAndLength(t *testing.T) {
 	root := repoRoot(t)
-	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.6")
-	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.6 |")
+	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.7")
+	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.7 |")
 	require.LessOrEqual(t, strings.Count(recordText(t), "\n")+1, 90)
 }

@@ -25,8 +25,8 @@ func TestHostedCIRefs_US1AS1_EachReferenceStopsAMobileRecipe(t *testing.T) {
 // US1-AS5, NFR-001: version 1.3.6 and each of the three references within 70 lines.
 func TestHostedCIRefs_US1AS5_VersionAndLength(t *testing.T) {
 	root := repoRoot(t)
-	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.6")
-	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.6 |")
+	require.Contains(t, readFile(t, filepath.Join(root, "skills", "venom-pluries", "release.env")), "SKILL_VERSION=1.3.7")
+	require.Contains(t, skillText(t, "SKILL.md"), "| Skill version | 1.3.7 |")
 	for _, f := range []string{"references/ci-github.md", "references/ci-gitlab.md", "references/ci-azure.md"} {
 		require.LessOrEqual(t, strings.Count(skillText(t, f), "\n")+1, 70, f)
 	}
