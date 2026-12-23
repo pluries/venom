@@ -39,7 +39,7 @@ vars:
 
 The value is the folder name of the spec. The recipe check reads `spec.md` in that folder and looks the ids up. The option `--specs-dir` tells it where the spec folders are. Two files of one folder must not claim the same scenario.
 
-To see which scenarios a recipe proves, add `--coverage` with the spec id: `venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes`. After the findings it lists every scenario of the spec, `US1-AS3 proven: <file> / <testcase>` or `US1-AS4 not proven`. A testcase proves a scenario only when it is not skipped and holds an assertion that reads the app. The option does not change the exit status. The coverage script of the dev set does not read `.yml` files, so use this option, not that script, to count recipes.
+To see which scenarios a recipe proves, add `--coverage` with the spec id: `venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes/<feature>`. After the findings it lists every scenario of the spec, `US1-AS3 proven: <file> / <testcase>` or `US1-AS4 not proven`. A testcase proves a scenario only when it is not skipped and holds an assertion that reads the app. The option does not change the exit status. The coverage script of the dev set does not read `.yml` files, so use this option, not that script, to count recipes.
 
 ## Selectors
 

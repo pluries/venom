@@ -2,13 +2,13 @@
 translates: recipes
 title: Ricette
 description: Scrivi test per browser e app mobile come ricette che un controllo e un controllo negativo possono dimostrare.
-fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
+fingerprint: 8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f
 drafted_by: claude
-drafted_on: 2026-11-19
+drafted_on: 2026-12-23
 status: reviewed
 reviewed_by: Christian Stephan
-reviewed_on: 2026-12-21
-reviewed_fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
+reviewed_on: 2026-12-23
+reviewed_fingerprint: 8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f
 ---
 Una ricetta è una test suite di venom che pilota una pagina web o un'app mobile. Questa pagina mostra come organizzare le ricette, come darle un nome, come dimostrare che testano qualcosa e come tenere segreti e risultati fuori dai posti sbagliati. Ti servono venom e, per le ricette web, un browser installato da Playwright. Le pagine dell'[executor web](web.html) e dell'[executor mobile](mobile.html) elencano ogni azione.
 
@@ -51,7 +51,7 @@ vars:
 
 Il valore è il nome della cartella della specifica. Il controllo delle ricette legge `spec.md` in quella cartella e cerca gli id. L'opzione `--specs-dir` gli dice dove si trovano le cartelle delle specifiche. Due file della stessa cartella non devono rivendicare lo stesso scenario.
 
-Per vedere quali scenari dimostra una ricetta, aggiungi `--coverage` con l'id della specifica: `venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes`. Dopo i rilievi elenca ogni scenario della specifica, `US1-AS3 proven: <file> / <testcase>` oppure `US1-AS4 not proven`. Un testcase dimostra uno scenario solo se non è saltato e contiene un'asserzione che legge l'app. L'opzione non cambia lo stato di uscita. Lo script di copertura del dev set non legge i file `.yml`: per contare le ricette usa quindi questa opzione, non quello script.
+Per vedere quali scenari dimostra una ricetta, aggiungi `--coverage` con l'id della specifica: `venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes/<feature>`. Dopo i rilievi elenca ogni scenario della specifica, `US1-AS3 proven: <file> / <testcase>` oppure `US1-AS4 not proven`. Un testcase dimostra uno scenario solo se non è saltato e contiene un'asserzione che legge l'app. L'opzione non cambia lo stato di uscita. Lo script di copertura del dev set non legge i file `.yml`: per contare le ricette usa quindi questa opzione, non quello script.
 
 ## Selettori {#selectors}
 

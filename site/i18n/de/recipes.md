@@ -2,13 +2,13 @@
 translates: recipes
 title: Rezepte
 description: Rezepte für Web und Mobile aufbauen, benennen, prüfen und absichern.
-fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
+fingerprint: 8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f
 drafted_by: claude
-drafted_on: 2026-11-19
+drafted_on: 2026-12-23
 status: reviewed
 reviewed_by: Christian Stephan
-reviewed_on: 2026-12-21
-reviewed_fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
+reviewed_on: 2026-12-23
+reviewed_fingerprint: 8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f
 ---
 Ein Rezept ist eine venom-Test-Suite, die eine Webseite oder eine mobile App steuert. Diese Seite zeigt, wie Sie Rezepte anlegen, benennen, beweisen, dass sie etwas testen, und wie Sie Geheimnisse und Ergebnisse von den falschen Orten fernhalten. Sie brauchen venom und, für Web-Rezepte, einen Browser, den Playwright installiert hat. Die Seiten zum [Web-Executor](web.html) und zum [Mobile-Executor](mobile.html) listen jede Aktion auf.
 
@@ -51,7 +51,7 @@ vars:
 
 Der Wert ist der Ordnername der Spec. Die Rezeptprüfung liest `spec.md` in diesem Ordner und schlägt die IDs nach. Die Option `--specs-dir` sagt ihr, wo die Spec-Ordner liegen. Zwei Dateien eines Ordners dürfen nicht dasselbe Szenario beanspruchen.
 
-Um zu sehen, welche Szenarien ein Rezept beweist, fügen Sie `--coverage` mit der Spec-ID hinzu: `venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes`. Nach den Befunden listet die Prüfung jedes Szenario der Spec auf, `US1-AS3 proven: <file> / <testcase>` oder `US1-AS4 not proven`. Ein Testfall beweist ein Szenario nur, wenn er nicht übersprungen wird und eine Assertion enthält, die die App liest. Die Option ändert den Exit-Status nicht. Das Coverage-Skript des Dev-Sets liest keine `.yml`-Dateien; verwenden Sie daher diese Option und nicht jenes Skript, um Rezepte zu zählen.
+Um zu sehen, welche Szenarien ein Rezept beweist, fügen Sie `--coverage` mit der Spec-ID hinzu: `venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes/<feature>`. Nach den Befunden listet die Prüfung jedes Szenario der Spec auf, `US1-AS3 proven: <file> / <testcase>` oder `US1-AS4 not proven`. Ein Testfall beweist ein Szenario nur, wenn er nicht übersprungen wird und eine Assertion enthält, die die App liest. Die Option ändert den Exit-Status nicht. Das Coverage-Skript des Dev-Sets liest keine `.yml`-Dateien; verwenden Sie daher diese Option und nicht jenes Skript, um Rezepte zu zählen.
 
 ## Selektoren {#selectors}
 

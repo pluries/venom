@@ -2,13 +2,13 @@
 translates: recipes
 title: 配方
 description: 把浏览器和移动端测试写成配方，并用检查和反向对照来证明它们。
-fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
+fingerprint: 8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f
 drafted_by: claude
-drafted_on: 2026-11-19
+drafted_on: 2026-12-23
 status: reviewed
 reviewed_by: Christian Stephan
-reviewed_on: 2026-12-21
-reviewed_fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
+reviewed_on: 2026-12-23
+reviewed_fingerprint: 8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f
 ---
 配方是一个驱动网页或移动应用的 venom 测试套件。本页说明如何组织配方、如何命名、如何证明它们确实在测试某些东西，以及如何不让密钥和结果出现在不该出现的地方。您需要 venom；如果是网页配方，还需要一个由 Playwright 安装的浏览器。[web executor](web.html) 和 [mobile executor](mobile.html) 两个页面列出了所有操作。
 
@@ -51,7 +51,7 @@ vars:
 
 该值是规格所在文件夹的名称。配方检查会读取该文件夹中的 `spec.md`，并在其中查找编号。选项 `--specs-dir` 告诉检查规格文件夹在哪里。同一个文件夹中的两个文件不得声明同一个场景。
 
-要查看某个配方证明了哪些场景，请加上 `--coverage` 并给出规格编号：`venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes`。在列出发现之后，它会列出规格中的每个场景，格式为 `US1-AS3 proven: <file> / <testcase>` 或 `US1-AS4 not proven`。只有当测试用例没有被跳过，并且包含读取应用的断言时，它才算证明了一个场景。该选项不会改变退出状态。开发集的覆盖率脚本不读取 `.yml` 文件，因此统计配方时请使用此选项，而不是该脚本。
+要查看某个配方证明了哪些场景，请加上 `--coverage` 并给出规格编号：`venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes/<feature>`。在列出发现之后，它会列出规格中的每个场景，格式为 `US1-AS3 proven: <file> / <testcase>` 或 `US1-AS4 not proven`。只有当测试用例没有被跳过，并且包含读取应用的断言时，它才算证明了一个场景。该选项不会改变退出状态。开发集的覆盖率脚本不读取 `.yml` 文件，因此统计配方时请使用此选项，而不是该脚本。
 
 ## 选择器 {#selectors}
 

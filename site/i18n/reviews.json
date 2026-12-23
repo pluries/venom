@@ -266,10 +266,10 @@
   {
     "language": "de",
     "slug": "recipes",
-    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
-    "translation_fingerprint": "177fb38e33d2c6fbe2b9eaab20b7aeb30e611cdc6f65087efe340f4628fe80af",
+    "fingerprint": "8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f",
+    "translation_fingerprint": "32f5c23a2bd3d76ef0d9e61f3777d3cb35123649b081314118b989d298557cde",
     "reviewer": "Christian Stephan",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   {
     "language": "de",
@@ -642,10 +642,10 @@
   {
     "language": "es",
     "slug": "recipes",
-    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
-    "translation_fingerprint": "bbbe6a87a7fca97c99b3107fff42cdee0cc06beaf4eaaa795d383aab671a2e4d",
+    "fingerprint": "8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f",
+    "translation_fingerprint": "88e0d13e45004326177f044dc667c8fb78d52ea79409ae78d8a1e44ccef8617d",
     "reviewer": "Christian Stephan",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   {
     "language": "es",
@@ -1018,10 +1018,10 @@
   {
     "language": "fr",
     "slug": "recipes",
-    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
-    "translation_fingerprint": "8b1bc4c9d344b9987501c61efa7902b4e5b0e622180b1b615b586975e148b13e",
+    "fingerprint": "8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f",
+    "translation_fingerprint": "ff434152e7531def78478cd6079304b8f6d581a43cfc3e5b4a2fbf3cb09fc296",
     "reviewer": "Christian Stephan",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   {
     "language": "fr",
@@ -1394,10 +1394,10 @@
   {
     "language": "it",
     "slug": "recipes",
-    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
-    "translation_fingerprint": "c10b65402c6a3363fcf6113c225ede60c921648c327f95fcbf337bc21508708b",
+    "fingerprint": "8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f",
+    "translation_fingerprint": "70dfe35bd2eb4be9afbe919143e9a7c6e698e55682f74b41b6599113cfc34803",
     "reviewer": "Christian Stephan",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   {
     "language": "it",
@@ -1770,10 +1770,10 @@
   {
     "language": "zh",
     "slug": "recipes",
-    "fingerprint": "82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a",
-    "translation_fingerprint": "24e4a8470b807b5911a0a9cdf366a484f0020863522f50ad5c00f2bfe1c901f6",
+    "fingerprint": "8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f",
+    "translation_fingerprint": "f91633579623dcad603f076814ab800ead12a21d111559e58486ccaea9020964",
     "reviewer": "Christian Stephan",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   {
     "language": "zh",

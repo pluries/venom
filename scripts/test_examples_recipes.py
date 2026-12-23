@@ -358,6 +358,25 @@ class NotesAppOnThePages(unittest.TestCase):
                 self.assertIn(needle, text, lang)
 
 
+class RecipesPageCheckPath(unittest.TestCase):
+    """Spec 038: the --coverage example of the recipes page, in six languages, gives the check the feature folder, not its parent.
+
+    Scenarios: US1-AS1 (English), US1-AS2 (the five translations), US1-AS3 (no `venom recipe check` example ends with the bare parent)."""
+
+    PAGES = {"en": ROOT / "site" / "pages" / "recipes.md", **{l: ROOT / "site" / "i18n" / l / "recipes.md" for l in ("fr", "de", "it", "es", "zh")}}
+
+    def test_us1_as1_as2_every_page_gives_the_feature_folder_in_the_coverage_example(self):
+        for lang, path in self.PAGES.items():
+            line = next(l for l in read(path).splitlines() if "--coverage 014-web-mobile-recipes" in l)
+            self.assertIn("tests/recipes/<feature>", line, lang)
+
+    def test_us1_as3_no_check_example_ends_with_the_bare_parent_folder(self):
+        for lang, path in self.PAGES.items():
+            for line in read(path).splitlines():
+                if "venom recipe check" in line:
+                    self.assertNotRegex(line, r"tests/recipes(?![/\w<-])", f"{lang}: {line[:80]}")
+
+
 class HtmlReportInTheExamples(unittest.TestCase):
     """Spec 021: every example says how to get venom's HTML report, the web recipe README shows a real one, and the page too.
 

@@ -2,13 +2,13 @@
 translates: recipes
 title: Recettes
 description: Écrivez des tests de navigateur et de mobile sous forme de recettes qu'un contrôle et un contrôle négatif peuvent prouver.
-fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
+fingerprint: 8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f
 drafted_by: claude
-drafted_on: 2026-11-19
+drafted_on: 2026-12-23
 status: reviewed
 reviewed_by: Christian Stephan
-reviewed_on: 2026-12-21
-reviewed_fingerprint: 82005e3722eb38017980efc2b70ccd792894888e52d1846d5c7918662e03d91a
+reviewed_on: 2026-12-23
+reviewed_fingerprint: 8aa2392347bac56631947d68a17ee06f95086807e8ad429f0dddfe4535127a2f
 ---
 Une recette est une suite de tests venom qui pilote une page web ou une application mobile. Cette page montre comment organiser les recettes, les nommer, prouver qu'elles testent quelque chose, et garder les secrets et les résultats hors des mauvais endroits. Il vous faut venom et, pour les recettes web, un navigateur installé par Playwright. Les pages du [executor web](web.html) et du [executor mobile](mobile.html) listent chaque action.
 
@@ -51,7 +51,7 @@ vars:
 
 La valeur est le nom du dossier de la spec. Le contrôle des recettes lit `spec.md` dans ce dossier et y cherche les identifiants. L'option `--specs-dir` lui indique où se trouvent les dossiers de specs. Deux fichiers d'un même dossier ne doivent pas revendiquer le même scénario.
 
-Pour voir quels scénarios une recette prouve, ajoutez `--coverage` avec l'identifiant de la spec : `venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes`. Après les constats, il liste chaque scénario de la spec, `US1-AS3 proven: <file> / <testcase>` ou `US1-AS4 not proven`. Un cas de test ne prouve un scénario que s'il n'est pas ignoré et contient une assertion qui lit l'application. L'option ne change pas le code de sortie. Le script de couverture du jeu de développement ne lit pas les fichiers `.yml` : utilisez donc cette option, et non ce script, pour compter les recettes.
+Pour voir quels scénarios une recette prouve, ajoutez `--coverage` avec l'identifiant de la spec : `venom recipe check --specs-dir <specs folder> --coverage 014-web-mobile-recipes tests/recipes/<feature>`. Après les constats, il liste chaque scénario de la spec, `US1-AS3 proven: <file> / <testcase>` ou `US1-AS4 not proven`. Un cas de test ne prouve un scénario que s'il n'est pas ignoré et contient une assertion qui lit l'application. L'option ne change pas le code de sortie. Le script de couverture du jeu de développement ne lit pas les fichiers `.yml` : utilisez donc cette option, et non ce script, pour compter les recettes.
 
 ## Sélecteurs {#selectors}
 
